@@ -1784,10 +1784,13 @@
        súper rápido trackeando al avión y en vez de balas normales
        lanza chocolate starfish que giran como estrella ninja,
        más bolitas moradas. */
-    function setupBoss(forceKind){
-      var rush = wave % 20 === 0;
+    /* solo = pelea directa por código (sk8/sk9/sk10): entra ese
+       jefe solito, sin mini rush aunque sea la oleada 20, y con
+       su nivel 1 de siempre */
+    function setupBoss(forceKind, solo){
+      var rush = !solo && wave % 20 === 0;
       var kind = forceKind || (rush ? "tavio" : wave % 10 === 0 ? "ese" : "tavio");
-      var level = rush
+      var level = solo ? 1 : rush
         ? (kind === "bread" ? wave / 20 : kind === "ese" ? wave / 10 : wave / 10 + 1)
         : (kind === "ese" ? wave / 10 : (wave + 5) / 10);
       var rushStep = rush ? (kind === "tavio" ? 1 : kind === "ese" ? 2 : 3) : 0;
@@ -1839,13 +1842,17 @@
         tone({f:147, to:73, type:"square", d:.6, v:.06, cut:700, at:.18});
         noise({d:.5, f:500, v:.05, q:.6});
       }
+      boss.solo = !!solo;
       enemyCd = 1.4; diveCd = 2.8;
     }
-    function setupWave(){
+    function setupWave(forceKind){
       P = waveParams(wave);
       invaders = []; bullets = []; ebullets = []; particles = [];
       rowAlive = []; dir = 1;
       boss = null; bossRush = [];
+      if(forceKind){ /* código sk8/sk9/sk10: directo contra ese jefe */
+        setupBoss(forceKind, true); return;
+      }
       if(wave % 5 === 0){
         /* oleada 20 (y cada 20): mini rush TAVIO → ESE PA NUEVE
            → BREAD DURST, seguidos y sin cubitos en medio */
@@ -2122,7 +2129,8 @@
       hud();
     }
     function bossDefeated(){
-      var kind = boss.kind, level = boss.level, bx = boss.x, by = boss.y + boss.h/2;
+      var kind = boss.kind, level = boss.level, solo = !!boss.solo,
+          bx = boss.x, by = boss.y + boss.h/2;
       var bonus = kind === "bread" ? 2000 + 750 * (level - 1)
         : kind === "ese" ? 900 + 300 * (level - 1) : 750 + 250 * (level - 1);
       boss = null;
@@ -2151,6 +2159,26 @@
       }
       wave++;
       setupWave(); hud();
+      if(solo){
+        /* pelea directa por código: cayó el jefe y el juego sigue
+           normal desde la oleada siguiente, sin fingir un rush */
+        say(kind === "bread"
+          ? "<b>¡BREAD DURST CAYÓ!</b> THE CHOCOLATE STARFISH, derrotado directo con el código <b>sk10</b>. Bono de +" + bonus + " criddpoints" +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
+            ". Oleada " + wave + ": vuelven los cubitos… TAVIO en la " + (wave + 4) +
+            ", ESE PA NUEVE en la " + (wave + 9) + " y el mini rush en la " + (wave + 19) +
+            ". Manden ese récord."
+          : kind === "ese"
+          ? "<b>¡ESE PA NUEVE CAYÓ!</b> Las 2 fases, completitas, directo con el código <b>sk9</b>. Bono de +" + bonus + " criddpoints" +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
+            ". Oleada " + wave + ": vuelven los cubitos… TAVIO llega en la " + (wave + 4) +
+            " y el mini rush en la " + (wave + 9) + "."
+          : "<b>¡TAVIO CAYÓ!</b> Directo con el código <b>sk8</b>. Bono de +" + bonus + " criddpoints" +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
+            ". Oleada " + wave + ": vuelven los cubitos… en la " + (wave + 4) +
+            " llega ESE PA NUEVE. JAJA.");
+        return;
+      }
       say(kind === "bread"
         ? "<b>¡BREAD DURST CAYÓ!</b> THE CHOCOLATE STARFISH, derrotado. Bono de +" + bonus + " criddpoints" +
           (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
@@ -2508,10 +2536,14 @@
         if(boss.intro <= 0){
           boss.y = boss.baseY;
           if(boss.kind === "bread"){
-            say("<i>introducing, the chocolate starfish</i> — <b>¡BREAD DURST!</b> El último jefe del mini rush, con <b>" + boss.hp + " de vida</b> (1.5x la de TAVIO). Se mueve <b>súper rápido y te trackea</b>, y en vez de balas normales lanza <b>chocolate starfish que giran como estrella ninja</b>, más <b>bolitas moradas</b>. No te quedes quieto.");
+            say("<i>introducing, the chocolate starfish</i> — <b>¡BREAD DURST!</b> " +
+              (boss.solo ? "Directo, sin mini rush de por medio" : "El último jefe del mini rush") +
+              ", con <b>" + boss.hp + " de vida</b> (1.5x la de TAVIO). Se mueve <b>súper rápido y te trackea</b>, y en vez de balas normales lanza <b>chocolate starfish que giran como estrella ninja</b>, más <b>bolitas moradas</b>. No te quedes quieto.");
           }else if(boss.kind === "ese"){
             say(boss.rushStep
               ? "<b>¡ESE PA NUEVE!</b> Jefe <b>2 de 3</b> del mini rush de la oleada " + wave + ", pegadito después de TAVIO. Trae <b>2 fases y 2 barras de vida</b> (" + boss.maxHp + " por fase) y <b>no suelta power-ups</b>. Dispara <b>2 bolitas al doble de rápido que TAVIO</b>. Cuando prepare su ráfaga, agarra un escudo de los lados… y si lo tumbas, sigue <b>BREAD DURST</b>."
+              : boss.solo
+              ? "<b>¡ESE PA NUEVE!</b> Directo, sin pasar por TAVIO. Trae <b>2 fases y 2 barras de vida</b> (" + boss.maxHp + " por fase) y <b>no suelta power-ups</b>. Dispara <b>2 bolitas al doble de rápido que TAVIO</b>. Cuando prepare su ráfaga, agarra un escudo de los lados: te la dispara él mismo como un rayo de bolitas azules de izquierda a derecha… y prepárate para su fase 2."
               : "<b>¡ESE PA NUEVE!</b> Llegó en la oleada " + wave + ", 5 después de TAVIO, como cada 10 oleadas. Trae <b>2 fases y 2 barras de vida</b> (" + boss.maxHp + " por fase) y <b>no suelta power-ups</b>. Dispara <b>2 bolitas al doble de rápido que TAVIO</b>. Cuando prepare su ráfaga, agarra un escudo de los lados: te la dispara él mismo como un rayo de bolitas azules de izquierda a derecha… y prepárate para su fase 2.");
           }else{
             say(boss.rushStep
@@ -3478,7 +3510,9 @@
           g.fillText(breadBanner, 0, -11);
           g.font = "500 15px 'IBM Plex Mono', monospace";
           g.fillStyle = "#e9d5ff";
-          g.fillText("BREAD DURST · último jefe del mini rush · " + boss.maxHp + " de vida", 0, 24);
+          g.fillText(boss.solo
+            ? "BREAD DURST · directo, sin mini rush · " + boss.maxHp + " de vida"
+            : "BREAD DURST · último jefe del mini rush · " + boss.maxHp + " de vida", 0, 24);
           g.font = "500 13px 'IBM Plex Mono', monospace";
           g.fillStyle = "#c9a7f5";
           g.fillText("se mueve súper rápido y te trackea · chocolate starfish + bolitas moradas", 0, 45);
@@ -3682,7 +3716,10 @@
 
     /* Puerta trasera para los códigos de contacto (la ranurita "?"):
        RUSH te avienta directo a la oleada 20 con 10,000 criddpoints,
-       y el pantallazo azul pausa la partida mientras "reinicia". */
+       sk8/sk9/sk10 te avientan directo contra TAVIO / ESE PA NUEVE /
+       BREAD DURST en su oleada de siempre (5/10/20) pero solitos,
+       sin cubitos ni mini rush, y el pantallazo azul pausa la
+       partida mientras "reinicia". */
     window.__criddInvaders = {
       rush: function(){
         reset();
@@ -3691,6 +3728,19 @@
         bgmPlay();
         sfxPower();
         say("<b>CÓDIGO RUSH.</b> Directo a la <b>oleada 20</b> con <b>10,000 criddpoints</b>: mini rush de jefes, primero <b>TAVIO</b>, después <b>ESE PA NUEVE</b> y al final <b>BREAD DURST</b>. Suerte, la vas a necesitar.");
+        play();
+      },
+      bossFight: function(kind){
+        reset();
+        wave = kind === "bread" ? 20 : kind === "ese" ? 10 : 5;
+        setupWave(kind); hud();
+        bgmPlay();
+        sfxPower();
+        say(kind === "bread"
+          ? "<b>CÓDIGO SK10.</b> Directo contra <b>BREAD DURST</b>, sin TAVIO ni ESE PA NUEVE de por medio. <i>introducing, the chocolate starfish</i>… suerte jajaa."
+          : kind === "ese"
+          ? "<b>CÓDIGO SK9.</b> Directo contra <b>ESE PA NUEVE</b>, sin cubitos de por medio: <b>2 fases, 2 barras de vida</b> y no suelta power-ups. Suerte jajaa."
+          : "<b>CÓDIGO SK8.</b> Directo contra <b>TAVIO</b>, sin cubitos de por medio: <b>5 bolitas verdes</b> y un <b>rayo azul</b> que quita 2 corazones. Suerte jajaa.");
         play();
       },
       pause: pause
@@ -3708,6 +3758,9 @@
      códigos. Los códigos (no se los digas a nadie):
        RUSH          → directo a la oleada 20 de ISOFOBIA INVADERS
                        con 10,000 criddpoints (mini rush de jefes)
+       sk8           → directo contra TAVIO en ISOFOBIA INVADERS
+       sk9           → directo contra ESE PA NUEVE
+       sk10          → directo contra BREAD DURST
        isofobia      → ISOFOBIA 8-bit suena en la pantalla principal
                        (otra vez el código y se apaga)
        invertir      → invierte los colores de toda la página
@@ -3828,6 +3881,20 @@
         location.hash = "#/juego";
         /* un respiro para que la subpágina se muestre y luego, al rush */
         setTimeout(function(){ window.__criddInvaders.rush(); }, 90);
+      }else if(code === "sk8" || code === "sk 8" ||
+               code === "sk9" || code === "sk 9" ||
+               code === "sk10" || code === "sk 10"){
+        if(!window.__criddInvaders){
+          say("el juego no cargó. recarga la página e inténtalo otra vez.", true);
+          return;
+        }
+        var bossKind = (code === "sk10" || code === "sk 10") ? "bread"
+          : (code === "sk9" || code === "sk 9") ? "ese" : "tavio";
+        input.value = "";
+        closeMenu();
+        location.hash = "#/juego";
+        /* un respiro para que la subpágina se muestre y luego, al jefe */
+        setTimeout(function(){ window.__criddInvaders.bossFight(bossKind); }, 90);
       }else if(code === "isofobia"){
         input.value = "";
         if(isofobiaCodeOn){
