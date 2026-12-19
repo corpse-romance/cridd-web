@@ -711,13 +711,14 @@
   <section class="game-page">
     <p class="sec-label">Archivo no autorizado · No le digas a nadie</p>
     <h2>wow,<br />lo encontraste</h2>
-    <p class="lede"><b>toma un flappy bird</b> JAJA. Es el <b>FLAPPY CRIDD</b>: un avioncito de papel súper minimalista sobre fondo negro, esquivando tubos de portadas de ISOFOBIA. Cada tubo que pasas, el siguiente viene <b>más rápido y con el hueco más chico</b>. No hay premio. Bueno, sí: el rango.</p>
+    <p class="lede"><b>toma un flappy bird</b> JAJA. Es el <b>FLAPPY CRIDD</b>: un avioncito de papel súper minimalista sobre fondo negro, esquivando tubos de portadas de ISOFOBIA. De fondo suena <b>ISOFOBIA en 8-bit</b>, en loop y bajito, igual que en el INVADERS. Cada tubo que pasas, el siguiente viene <b>más rápido y con el hueco más chico</b>. No hay premio. Bueno, sí: el rango.</p>
 
     <div class="game-wrap">
       <div class="game-hud">
         <span>Puntos <b id="flapScore">0</b></span>
         <span>Récord sesión <b id="flapBest">0</b></span>
         <span class="rank" id="flapRank">rango: ese pa ocho</span>
+        <span class="bgm-state" id="flapBgmState">♪ ISOFOBIA 8-bit: toca «Jugar» y entra</span>
         <button class="game-start" id="flapStart" type="button">▶ Jugar</button>
       </div>
       <div class="game-stage">
@@ -730,7 +731,7 @@
     <div class="flap-controls">
       <button type="button" id="btnFlap" aria-label="Volar">¡VUELA!</button>
     </div>
-    <p class="game-keys">// en compu: ESPACIO, flecha arriba o W. en celular: toca donde sea. los rangos son los mismos del INVADERS, pero aquí cuestan más: 5, 10, 20, 35 y 50 tubos.</p>
+    <p class="game-keys">// en compu: ESPACIO, flecha arriba o W. en celular: toca donde sea. los rangos son los mismos del INVADERS, pero aquí cuestan más: 5, 10, 20, 35 y 50 tubos. la música es ISOFOBIA 8-bit en loop bajito; con el botón «sonido» la apagas.</p>
 
     <div class="records-cta">
       <p><b>★ MANDEN SUS RÉCORDS</b><br />Si llegas a FLAMA.BAND en el flappy secreto, captura y mándala por DM. Nadie te va a creer, pero mándala.</p>
@@ -820,17 +821,23 @@
     sfxPluck(110 * Math.pow(2, semi / 12));
   }
 
-  /* ---- ISOFOBIA 8-bit de fondo en el juego: loop bajito, sin hostigar ----
-     El <audio> vive en el DOM (#bgmAudio) y el HUD dice si está sonando,
-     para que nadie se quede adivinando. Arranca con el toque en «Jugar»
-     (gesto directo = el navegador no lo bloquea) y el volumen final es
-     audible en bocina de celular sin tapar los soniditos. */
+  /* ---- ISOFOBIA 8-bit de fondo en los juegos: loop bajito, sin hostigar ----
+     Suena en ISOFOBIA INVADERS (#/juego) y en el FLAPPY CRIDD secreto
+     (#/secreto): es el mismo <audio> del DOM (#bgmAudio) y el HUD de
+     cada juego dice si está sonando, para que nadie se quede adivinando.
+     Arranca con el toque en «Jugar» (gesto directo = el navegador no lo
+     bloquea) y el volumen final es audible en bocina de celular sin
+     tapar los soniditos. Al salir de ambos juegos se apaga suave. */
   var bgm = document.getElementById("bgmAudio");
   var bgmState = document.getElementById("bgmState");
+  var flapBgmState = document.getElementById("flapBgmState");
   var bgmWanted = false, bgmFade = null, bgmFadeTarget = null;
   var BGM_VOL = 0.35; /* bajito, pero que sí se escuche */
   if(bgm) bgm.volume = 0;
-  function bgmSay(txt){ if(bgmState) bgmState.textContent = txt; }
+  function bgmSay(txt){
+    if(bgmState) bgmState.textContent = txt;
+    if(flapBgmState) flapBgmState.textContent = txt;
+  }
   function bgmFadeTo(target, thenPause){
     if(!bgm) return;
     /* No reiniciar el fade si ya va hacia el mismo destino: antes cada
@@ -862,7 +869,7 @@
     }
     bgmFadeTo(BGM_VOL, false);
   }
-  function bgmStop(){ /* sales del juego: se apaga suave */
+  function bgmStop(){ /* sales de los juegos: se apaga suave */
     bgmWanted = false;
     bgmFadeTo(0, true);
   }
@@ -1505,6 +1512,10 @@
     function inGameView(){
       return document.documentElement.classList.contains("in-game");
     }
+    function inBgmView(){ /* la 8-bit suena en INVADERS y en el FLAPPY secreto */
+      var cl = document.documentElement.classList;
+      return cl.contains("in-game") || cl.contains("in-secret");
+    }
     document.addEventListener("keydown", function(e){
       if(!inGameView()) return;
       var k = e.key;
@@ -1570,13 +1581,13 @@
     }
     document.addEventListener("visibilitychange", function(){
       if(document.hidden){ pause(); bgmSuspend(); }
-      else if(inGameView() && bgmWanted) bgmPlay();
+      else if(inBgmView() && bgmWanted) bgmPlay();
     });
     document.addEventListener("pointerdown", function(){
-      if(inGameView()) bgmPlay();
+      if(inBgmView()) bgmPlay();
     });
     document.addEventListener("keydown", function(e){
-      if(!e.repeat && inGameView()) bgmPlay();
+      if(!e.repeat && inBgmView()) bgmPlay();
     });
 
     /* ---- Ruta de la subpágina: #/juego muestra el juego, cualquier
@@ -1591,7 +1602,10 @@
         draw(performance.now());
         bgmPlay(); /* ISOFOBIA 8-bit en loop bajito */
       }else{
-        bgmStop();
+        /* la 8-bit también suena en el FLAPPY secreto: solo se apaga
+           cuando sales de los dos juegos */
+        var isSecret = location.hash === "#/secreto" || location.hash === "#secreto" || location.hash === "#/flappy";
+        if(!isSecret) bgmStop();
         pause();
         keys.left = keys.right = keys.fire = false;
         if(location.hash === "#inicio") window.scrollTo(0, 0);
@@ -1610,7 +1624,9 @@
      con el puntito del pie de página, o sabiendo la dirección.
      Fondo completamente negro y un avión de papel súper
      minimalista esquivando tubos de portadas de ISOFOBIA;
-     cada tubo acelera el juego y achica el hueco. */
+     cada tubo acelera el juego y achica el hueco. De fondo
+     suena ISOFOBIA 8-bit en loop bajito (el mismo #bgmAudio
+     del INVADERS; entra al llegar o con el primer toque). */
   (function(){
     var canvas = document.getElementById("flapCanvas");
     if(!canvas || !canvas.getContext) return;
@@ -1874,6 +1890,7 @@
         window.scrollTo(0, 0);
         draw(performance.now());
         ensureLoop();
+        bgmPlay(); /* ISOFOBIA 8-bit en loop bajito, igual que en INVADERS */
       }else if(mode === "running"){
         mode = "paused";
         startBtn.textContent = "▶ Seguir";
