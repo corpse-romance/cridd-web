@@ -1784,28 +1784,21 @@
 
     function drawPipe(x, y, h, capAtBottom){
       if(h <= 0) return;
+      /* solo las portadas de ISOFOBIA, sin contorno ni tapa:
+         se apilan una sobre otra y ya, para que no todo
+         parezca lo mismo que en INVADERS */
       g.save();
       g.beginPath(); g.rect(x, y, PIPE_W, h); g.clip();
-      g.fillStyle = "#07130d"; g.fillRect(x, y, PIPE_W, h);
+      g.fillStyle = "#000"; g.fillRect(x, y, PIPE_W, h);
       if(coverImg.complete && coverImg.naturalWidth){
-        g.globalAlpha = .5;
+        g.globalAlpha = .85;
         for(var ty = y - (y % PIPE_W); ty < y + h; ty += PIPE_W)
           g.drawImage(coverImg, x, ty, PIPE_W, PIPE_W);
         g.globalAlpha = 1;
-        g.fillStyle = "rgba(3,10,7,.45)"; g.fillRect(x, y, PIPE_W, h);
+      } else {
+        g.fillStyle = "#1a1a1a"; g.fillRect(x, y, PIPE_W, h);
       }
-      g.fillStyle = "rgba(0,0,0,.35)";
-      for(var sy = y; sy < y + h; sy += 6) g.fillRect(x, sy, PIPE_W, 2);
       g.restore();
-      g.strokeStyle = "rgba(255,46,63,.55)"; g.lineWidth = 2;
-      g.strokeRect(x + 3, y, PIPE_W, h);
-      g.strokeStyle = "#37ff9a";
-      g.strokeRect(x, y, PIPE_W, h);
-      /* la tapa del tubo */
-      var capY = capAtBottom ? y + h - 26 : y;
-      g.fillStyle = "#0a1a11"; g.fillRect(x - 5, capY, PIPE_W + 10, 26);
-      g.strokeStyle = "#37ff9a"; g.strokeRect(x - 5, capY, PIPE_W + 10, 26);
-      g.fillStyle = "rgba(55,255,154,.25)"; g.fillRect(x - 5, capY, PIPE_W + 10, 4);
     }
 
     function drawPlane(){
