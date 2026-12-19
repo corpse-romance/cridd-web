@@ -638,7 +638,7 @@
         <span class="lives">Vidas <b id="gameLives">♥♥♥</b></span>
         <span>Oleada <b id="gameWave">1</b></span>
         <span>Cuadrados <b id="gameSize">64px</b></span>
-        <span class="rank" id="gameRank">rango: cadáver en entrenamiento</span>
+        <span class="rank" id="gameRank">rango: ese pa ocho</span>
         <span class="bgm-state" id="bgmState">♪ ISOFOBIA 8-bit: toca «Jugar» y entra</span>
         <button class="game-start" id="gameStart" type="button">▶ Jugar</button>
       </div>
@@ -986,16 +986,12 @@
     }
 
     function rank(){
-      if(score >= 22000) return "la señal misma";
-      if(score >= 14000) return "leyenda infinita de CRIDD";
-      if(score >= 9000) return "entidad del archivo MTTS";
-      if(score >= 6000) return "pesadilla de CDC";
-      if(score >= 4000) return "leyenda del found footage";
-      if(score >= 2800) return "terror de CDC";
-      if(score >= 1700) return "señal peligrosa";
-      if(score >= 1000) return "cadáver certificado";
-      if(score >= 450) return "autista nivel 01";
-      return "cadáver en entrenamiento";
+      if(score >= 12000) return "FLAMA.BAND";
+      if(score >= 7000) return "flamoso";
+      if(score >= 3500) return "maquina de autismo";
+      if(score >= 1500) return "autista";
+      if(score >= 500) return "criddkoso";
+      return "ese pa ocho";
     }
     function hud(){
       scoreEl.textContent = score;
