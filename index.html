@@ -181,9 +181,17 @@
   .game-controls .fire:active,.game-controls .fire.held{border-color:var(--red);color:#fff;
     background:rgba(255,46,63,.22)}
   .game-keys{font-family:var(--mono);font-size:.75rem;color:#6f8a7a;letter-spacing:.08em;margin-top:.9rem;line-height:1.7}
+  .records-cta{margin-top:1.4rem;border:1px solid #2c4638;padding:1.1rem 1.2rem;
+    display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;
+    background:linear-gradient(135deg,rgba(55,255,154,.10),rgba(84,224,255,.05) 55%,rgba(255,46,63,.08)),var(--bg2);
+    box-shadow:6px 6px 0 rgba(55,255,154,.16)}
+  .records-cta p{margin:0;font-family:var(--mono);font-size:.88rem;line-height:1.65;color:#cfe0d5;max-width:52ch}
+  .records-cta p b{color:var(--green);letter-spacing:.14em}
+  .records-cta .btn{min-height:48px}
   @media(max-width:560px){
     .game-start{margin-left:0;width:100%}
     .game-hud{gap:.45rem 1rem}
+    .records-cta .btn{width:100%;justify-content:center}
   }
 
   /* ---- Subpágina del juego (#/juego) ---- */
@@ -517,11 +525,12 @@
   <section id="juego" class="game-page">
     <p class="sec-label">Zona secreta · Minijuego</p>
     <h2>ISOFOBIA<br />INVADERS</h2>
-    <p class="lede">Las portadas bajan en formación y <b>no dejan de mirarte</b>. Tú eres la navecita negra. Y ojo: cada vez que limpias una oleada, <b>los cuadrados se hacen más pequeños, son más, y se mueven por todos lados</b>. Desde la oleada 2, algunos hasta se lanzan en picada contra ti. Suerte, JAJA.</p>
+    <p class="lede">Las portadas bajan en formación y <b>no dejan de mirarte</b>. Tú eres la nave negra de ojo verde, recién pulida porque la anterior estaba acartonada, JAJA. Esto es <b>modo infinito</b>: no hay oleada final. Cada vez que limpias una zona, <b>los cuadrados se hacen más pequeños, son más y se mueven por todos lados</b>; desde la oleada 2 algunos se lanzan en picada contra ti, y cada 5 oleadas ganas una vida extra. Aguanta lo que puedas… y <b>manden sus récords</b>.</p>
 
     <div class="game-wrap">
       <div class="game-hud">
         <span>Puntos <b id="gameScore">0</b></span>
+        <span>Récord sesión <b id="gameBest">0</b></span>
         <span class="lives">Vidas <b id="gameLives">♥♥♥</b></span>
         <span>Oleada <b id="gameWave">1</b></span>
         <span>Cuadrados <b id="gameSize">64px</b></span>
@@ -530,9 +539,9 @@
       </div>
       <div class="game-stage">
         <canvas id="gameCanvas" width="720" height="520" role="img"
-          aria-label="Minijuego ISOFOBIA INVADERS: una nave negra dispara a portadas de ISOFOBIA que bajan moviéndose por toda la pantalla y se hacen más pequeñas en cada oleada"></canvas>
+          aria-label="Minijuego ISOFOBIA INVADERS en modo infinito: una nave negra con ojo verde dispara a portadas de ISOFOBIA que bajan moviéndose por toda la pantalla y se hacen más pequeñas en cada oleada"></canvas>
       </div>
-      <p class="game-status" id="gameStatus" aria-live="polite"><b>SEÑAL EN ESPERA.</b> Toca «Jugar» y que empiece la invasión.</p>
+      <p class="game-status" id="gameStatus" aria-live="polite"><b>SEÑAL EN ESPERA.</b> Modo infinito: toca «Jugar», aguanta lo que puedas y manden sus récords.</p>
     </div>
 
     <div class="game-controls" aria-label="Controles del minijuego">
@@ -540,7 +549,12 @@
       <button type="button" id="btnFire" class="fire" aria-label="Disparar">¡FUEGO!</button>
       <button type="button" id="btnRight" aria-label="Mover la nave a la derecha">▶</button>
     </div>
-    <p class="game-keys">// en compu: flechas o A/D para moverte, ESPACIO para disparar, P para pausa. en celular: botones o arrastra la nave. la fila de arriba es material de MTTS y vale más puntos. cada oleada: cuadrados más chicos, más rápidos y con más desmadre.</p>
+    <p class="game-keys">// en compu: flechas o A/D para moverte, ESPACIO para disparar, P para pausa. en celular: botones o arrastra la nave. la fila de arriba es material de MTTS y vale más puntos. cada oleada: cuadrados más chicos, más rápidos y con más desmadre. cada 5 oleadas: vida extra. si las portadas te alcanzan pierdes una vida y la señal las rebobina arriba.</p>
+
+    <div class="records-cta">
+      <p><b>★ MANDEN SUS RÉCORDS</b><br />Cuando caigas, captura tus puntos y la oleada a la que llegaste, y mándala por DM. A ver quién aguanta más en modo infinito.</p>
+      <a class="btn ghost" href="https://www.instagram.com/corpse_romance_in_decay/" target="_blank" rel="noopener">Mandar mi récord por DM ↗</a>
+    </div>
 
     <p class="game-back-bottom"><a class="back-link" href="#inicio">← Volver a la página principal</a></p>
   </section>
@@ -746,16 +760,20 @@
     ul.appendChild(li);
   });
 
-  /* ---- ISOFOBIA INVADERS (subpágina #/juego) ----
-     Cada oleada: cuadrados más pequeños, más numerosos, más rápidos
-     y moviéndose cada uno por su lado. Desde la oleada 2 algunos
-     se lanzan en picada contra la nave. */
+  /* ---- ISOFOBIA INVADERS (subpágina #/juego) · MODO INFINITO ----
+     No hay oleada final: la dificultad sube siempre, pero cada vez
+     más despacio (curvas que se acercan a un tope sin llegar), para
+     que una buena partida pueda durar y durar. Cada oleada los
+     cuadrados se encogen, son más y se mueven por todos lados;
+     desde la oleada 2 algunos se lanzan en picada contra la nave.
+     Vida extra cada 5 oleadas. Manden sus récords. */
   (function(){
     var canvas = document.getElementById("gameCanvas");
     if(!canvas || !canvas.getContext) return;
     var g = canvas.getContext("2d");
     var W = 720, H = 520;
     var scoreEl = document.getElementById("gameScore");
+    var bestEl = document.getElementById("gameBest");
     var livesEl = document.getElementById("gameLives");
     var waveEl = document.getElementById("gameWave");
     var sizeEl = document.getElementById("gameSize");
@@ -772,6 +790,7 @@
 
     var player, invaders, bullets, ebullets, particles, rowAlive;
     var score = 0, lives = 3, wave = 1, combo = 0, shots = 0;
+    var best = 0, prevBest = 0, newRecord = false, exhaustCd = 0;
     var running = false, paused = false, over = false, started = false;
     var dir = 1, fireCd = 0, enemyCd = 1, diveCd = 2.5, raf = 0, last = 0;
     var keys = {left:false, right:false, fire:false};
@@ -780,22 +799,29 @@
     var ROW_COLORS = ["#ff2e3f", "#54e0ff", "#37ff9a", "#54e0ff", "#37ff9a"];
 
     function waveParams(w){
+      var t = w - 1;
+      /* sube de "start" hacia "cap" sin llegar nunca: infinito pero justo */
+      function ease(cap, start, rate){ return cap - (cap - start) * Math.exp(-t / rate); }
       return {
-        size: Math.max(28, 64 - (w - 1) * 6),          /* se encogen */
-        cols: Math.min(9, 5 + w),                       /* y son más */
+        size: 26 + 38 * Math.exp(-t / 7),               /* 64px y encogiendo siempre */
+        cols: Math.min(11, 6 + Math.floor(t / 2)),      /* y son más */
         rows: w >= 4 ? 5 : 4,
-        gap: Math.max(14, 30 - (w - 1) * 4),
-        speed: 36 + (w - 1) * 15,                       /* formación más rápida */
-        ampX: Math.min(46, 8 + (w - 1) * 10),           /* desmadre horizontal */
-        ampY: Math.min(30, 4 + (w - 1) * 7),            /* desmadre vertical */
-        freq: 1.15 + (w - 1) * 0.38,                    /* se mueven más seguido */
-        descend: 1.4 + w * 1.15,                        /* bajan sin parar */
-        drop: 14 + w * 2,                               /* y caen más al rebotar */
-        maxDivers: Math.min(3, Math.max(0, w - 1))      /* picadas desde la oleada 2 */
+        gap: 12 + 18 * Math.exp(-t / 5),
+        speed: ease(98, 36, 8),                         /* formación más rápida */
+        ampX: ease(44, 8, 4),                           /* desmadre horizontal */
+        ampY: ease(28, 4, 4),                           /* desmadre vertical */
+        freq: ease(2.6, 1.15, 6),                       /* se mueven más seguido */
+        descend: ease(10.5, 2.5, 8),                    /* bajan sin parar */
+        drop: ease(28, 14, 6),                          /* y caen más al rebotar */
+        maxDivers: w < 2 ? 0 : Math.min(4, 1 + Math.floor((w - 2) / 4))
       };
     }
 
     function rank(){
+      if(score >= 22000) return "la señal misma";
+      if(score >= 14000) return "leyenda infinita de CRIDD";
+      if(score >= 9000) return "entidad del archivo MTTS";
+      if(score >= 6000) return "pesadilla de CDC";
       if(score >= 4000) return "leyenda del found footage";
       if(score >= 2800) return "terror de CDC";
       if(score >= 1700) return "señal peligrosa";
@@ -805,9 +831,15 @@
     }
     function hud(){
       scoreEl.textContent = score;
-      livesEl.textContent = "♥♥♥".slice(0, Math.max(0, lives)) + "♡♡♡".slice(0, Math.max(0, 3 - lives));
+      var hearts = "", hi;
+      for(hi = 0; hi < lives; hi++) hearts += "♥";
+      for(hi = lives; hi < 3; hi++) hearts += "♡";
+      livesEl.textContent = hearts;
       waveEl.textContent = wave;
-      if(sizeEl && P) sizeEl.textContent = P.size + "px";
+      if(sizeEl && P) sizeEl.textContent = Math.round(P.size) + "px";
+      if(score > best) best = score;
+      if(score > prevBest && score > 0) newRecord = true;
+      if(bestEl) bestEl.textContent = best;
       rankEl.textContent = "rango: " + rank();
     }
     function say(html){ statusEl.innerHTML = html; }
@@ -828,7 +860,7 @@
             x:0, y:0, s:P.size, row:r, col:c,
             fx:ox + c * stepX, fy:oy + r * stepY,
             alive:true, mtts:(r === 0),
-            points: Math.max(10, 50 - r * 10) + (wave - 1) * 5,
+            points: Math.max(10, 50 - r * 10) + (wave - 1) * 2,
             phase: Math.random() * 6.28,
             spin: (Math.random() < .5 ? -1 : 1),
             state:"formation", vx:0, vy:0
@@ -855,7 +887,8 @@
     }
     function reset(){
       score = 0; lives = 3; wave = 1; combo = 0; shots = 0; over = false;
-      player = {x:W/2, y:462, speed:380, invuln:0};
+      prevBest = best; newRecord = false;
+      player = {x:W/2, y:462, speed:380, invuln:0, tilt:0, prevX:W/2};
       setupWave(); hud();
     }
     reset();
@@ -885,9 +918,16 @@
 
     function gameOver(why){
       running = false; over = true; paused = false;
+      if(score > best) best = score;
+      if(score > prevBest && score > 0) newRecord = true;
+      hud();
       startBtn.textContent = "▶ Jugar otra vez";
       sfxGlitch(); sfxStatic();
-      say("<b>SEÑAL PERDIDA.</b> " + why + " Puntos: <b>" + score + "</b> · rango: " + rank() + ".");
+      say("<b>SEÑAL PERDIDA.</b> " + why + " Puntos: <b>" + score + "</b> · oleada <b>" + wave +
+          "</b> · rango: " + rank() + ". " +
+          (newRecord ? "<b>¡NUEVO RÉCORD DE LA SESIÓN!</b> "
+                     : "Récord de la sesión: <b>" + best + "</b>. ") +
+          "Captura esta pantalla y <b>manden sus récords</b> por DM a @corpse_romance_in_decay.");
       draw(performance.now());
     }
     function playerHit(){
@@ -920,6 +960,17 @@
       if(keys.right) player.x += player.speed * dt;
       player.x = Math.max(38, Math.min(W - 38, player.x));
       if(player.invuln > 0) player.invuln -= dt;
+      var vx = Math.max(-520, Math.min(520, (player.x - player.prevX) / Math.max(dt, .001)));
+      player.tilt += ((vx / 520) - player.tilt) * Math.min(1, dt * 9);
+      player.prevX = player.x;
+      exhaustCd -= dt;
+      if(exhaustCd <= 0){
+        exhaustCd = .03;
+        particles.push({x:player.x + (Math.random()*8 - 4), y:player.y + 25,
+          vx:-player.tilt*46 + (Math.random()*20 - 10), vy:95 + Math.random()*65,
+          life:.32 + Math.random()*.25, t:0, s:2 + Math.random()*3.5,
+          color:Math.random() < .3 ? "#54e0ff" : "#37ff9a", round:true, grav:-170});
+      }
 
       fireCd -= dt;
       if(keys.fire && fireCd <= 0 && bullets.length < 4){ shoot(); fireCd = .19; }
@@ -928,7 +979,7 @@
       var dx = dir * invSpeed * dt;
       if((dir > 0 && ox + gridW + P.ampX + dx > W - 14) ||
          (dir < 0 && ox - P.ampX + dx < 14)){
-        dir *= -1; invSpeed += 4 + wave;
+        dir *= -1; invSpeed = Math.min(P.speed * 1.75, invSpeed + 3 + wave * .5);
         oy += P.drop;
         noise({d:.08, f:420, v:.04, q:.8});
       }else{
@@ -948,7 +999,7 @@
           var d = candidates[Math.floor(Math.random() * candidates.length)];
           d.state = "dive";
           d.vx = Math.max(-160, Math.min(160, (player.x - (d.x + d.s/2)) * 0.55));
-          d.vy = 90 + wave * 22;
+          d.vy = 250 - 160 * Math.exp(-(wave - 1) / 6);
           tone({f:1500, to:300, type:"sawtooth", d:.28, v:.04, cut:2000});
           say("<b>¡SE LANZÓ UNO!</b> Esquívalo o dispárale en el aire.");
         }
@@ -1000,25 +1051,41 @@
         if(v.state === "formation" && v.y + v.s > lowest) lowest = v.y + v.s;
       });
       if(alive === 0){
-        var bonus = 100 * wave;
+        var cleared = wave, bonus = 100 * wave;
         score += bonus; wave++; combo = 0;
+        var extraLife = false;
+        if(cleared % 5 === 0 && lives < 5){ lives++; extraLife = true; }
         setupWave(); hud(); sfxArp(523.25);
         say("<b>¡ZONA LIMPIA!</b> Bono +" + bonus + ". Oleada " + wave +
-            ": los cuadrados ahora miden <b>" + P.size + "px</b>, son " + (P.cols * P.rows) +
+            ": los cuadrados ahora miden <b>" + Math.round(P.size) + "px</b>, son " + (P.cols * P.rows) +
             " y se mueven por todos lados." +
+            (extraLife ? " <b>VIDA EXTRA</b> por aguantar 5 oleadas." : "") +
             (wave === 2 ? " Ah, y algunos se van a lanzar contra ti. JAJA." : ""));
         return;
       }
-      if(lowest >= player.y - 8){ gameOver("Las portadas te alcanzaron."); return; }
+      if(lowest >= player.y - 8){
+        lives--; combo = 0; hud();
+        burst(player.x, player.y - 10, "#ff2e3f", 30);
+        sfxGlitch();
+        if(lives <= 0){ gameOver("Las portadas te alcanzaron y no quedaron vidas."); return; }
+        oy = 44; ebullets = []; enemyCd = 1.4; player.invuln = 2.5;
+        invaders.forEach(function(v){
+          if(v.state === "dive"){ v.state = "formation"; v.vx = 0; v.vy = 0; }
+        });
+        placeInvaders(now);
+        say("<b>¡TE ALCANZARON!</b> Pierdes una vida, pero la señal rebobina las portadas arriba. Quedan " +
+            lives + (lives === 1 ? " vida." : " vidas."));
+        return;
+      }
 
       enemyCd -= dt;
       if(enemyCd <= 0){
-        enemyCd = Math.max(.32, (0.68 + Math.random()*0.7) - wave*0.055);
+        enemyCd = .38 + .55 * Math.exp(-(wave - 1) / 7) + Math.random() * .5;
         var shooters = invaders.filter(function(v){ return v.alive && v.state === "formation"; });
         if(shooters.length){
           var s = shooters[Math.floor(Math.random()*shooters.length)];
           var bx = s.x + s.s/2;
-          var aimed = wave >= 3 && Math.random() < .45;
+          var aimed = wave >= 3 && Math.random() < Math.min(.65, .25 + wave * .03);
           ebullets.push({x:bx, y:s.y + s.s + 4,
             vx: aimed ? Math.max(-95, Math.min(95, (player.x - bx) * 0.4)) : 0});
           tone({f:1180, to:520, type:"square", d:.08, v:.02, cut:2200});
@@ -1026,7 +1093,7 @@
       }
       for(i = ebullets.length - 1; i >= 0; i--){
         b = ebullets[i];
-        b.y += (215 + wave*24) * dt; b.x += (b.vx || 0) * dt;
+        b.y += (360 - 145 * Math.exp(-(wave - 1) / 8)) * dt; b.x += (b.vx || 0) * dt;
         if(b.y > H + 12){ ebullets.splice(i,1); continue; }
         if(player.invuln <= 0 && Math.abs(b.x - player.x) < 28 && b.y > player.y - 26 && b.y < player.y + 22){
           ebullets.splice(i,1);
@@ -1038,33 +1105,176 @@
       for(i = particles.length - 1; i >= 0; i--){
         var p = particles[i]; p.t += dt;
         if(p.t >= p.life){ particles.splice(i,1); continue; }
-        p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 260*dt;
+        p.x += p.vx*dt; p.y += p.vy*dt; p.vy += (p.grav === undefined ? 260 : p.grav) * dt;
       }
     }
 
     function drawShip(now){
-      var x = player.x, y = player.y;
+      var x = player.x;
+      var y = player.y + (reduced ? 0 : Math.sin(now / 430) * 2.2);
+      var tilt = player.tilt || 0;
       g.save();
-      g.translate(x, y); g.scale(1.3, 1.3); g.translate(-x, -y);
-      if(player.invuln > 0 && Math.floor(now/90) % 2 === 0) g.globalAlpha = .3;
-      if(running){
-        var fl = 12 + Math.random()*12;
-        g.fillStyle = "#37ff9a";
-        g.beginPath(); g.moveTo(x-7, y+16); g.lineTo(x, y+16+fl); g.lineTo(x+7, y+16); g.closePath(); g.fill();
-        g.fillStyle = "#54e0ff";
-        g.beginPath(); g.moveTo(x-3.5, y+16); g.lineTo(x, y+16+fl*.6); g.lineTo(x+3.5, y+16); g.closePath(); g.fill();
+      g.translate(x, y);
+      g.rotate(tilt * .22); /* se inclina hacia donde se mueve */
+      if(player.invuln > 0) g.globalAlpha = .55 + .3 * Math.sin(now / 55);
+
+      /* resplandor */
+      var glow = g.createRadialGradient(0, 4, 4, 0, 4, 60);
+      glow.addColorStop(0, "rgba(55,255,154,.20)");
+      glow.addColorStop(.6, "rgba(84,224,255,.07)");
+      glow.addColorStop(1, "rgba(55,255,154,0)");
+      g.fillStyle = glow;
+      g.beginPath(); g.ellipse(0, 4, 60, 44, 0, 0, 6.29); g.fill();
+
+      /* flama del motor: lágrima con núcleo blanco */
+      function flame(cx, cy, w, len){
+        var grad = g.createLinearGradient(0, cy, 0, cy + len);
+        grad.addColorStop(0, "rgba(255,255,255,.95)");
+        grad.addColorStop(.28, "rgba(84,224,255,.9)");
+        grad.addColorStop(.65, "rgba(55,255,154,.75)");
+        grad.addColorStop(1, "rgba(55,255,154,0)");
+        g.fillStyle = grad;
+        g.beginPath();
+        g.moveTo(cx - w, cy);
+        g.bezierCurveTo(cx - w*.7, cy + len*.45, cx - w*.25, cy + len*.78, cx, cy + len);
+        g.bezierCurveTo(cx + w*.25, cy + len*.78, cx + w*.7, cy + len*.45, cx + w, cy);
+        g.bezierCurveTo(cx + w*.4, cy + 3, cx - w*.4, cy + 3, cx - w, cy);
+        g.closePath(); g.fill();
       }
-      g.fillStyle = "#050505"; g.strokeStyle = "#37ff9a"; g.lineWidth = 2;
+      var flick = reduced ? 0 : Math.sin(now / 45) * 3 + Math.random() * 5;
+      var flick2 = reduced ? 0 : Math.cos(now / 52) * 2.5 + Math.random() * 4;
+      flame(0, 16, 10, 27 + flick);
+      flame(-25, 15, 5, 13 + flick2);
+      flame(25, 15, 5, 13 + flick);
+
+      /* alas barridas con borde de neón y luz en la punta */
+      [-1, 1].forEach(function(sg){
+        var wg = g.createLinearGradient(0, -6, sg * 46, 20);
+        wg.addColorStop(0, "#26312c");
+        wg.addColorStop(.55, "#0c120f");
+        wg.addColorStop(1, "#050707");
+        g.fillStyle = wg;
+        g.strokeStyle = "rgba(55,255,154,.5)";
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.moveTo(sg * 7, -8);
+        g.bezierCurveTo(sg * 22, -2, sg * 38, 7, sg * 45, 17);
+        g.bezierCurveTo(sg * 36, 20.5, sg * 24, 19, sg * 13, 13);
+        g.bezierCurveTo(sg * 9, 6, sg * 7, -1, sg * 7, -8);
+        g.closePath(); g.fill(); g.stroke();
+        g.strokeStyle = sg < 0 ? "rgba(255,46,63,.8)" : "rgba(84,224,255,.8)";
+        g.lineWidth = 1.7;
+        g.beginPath();
+        g.moveTo(sg * 10, -5);
+        g.bezierCurveTo(sg * 24, 1, sg * 37, 8, sg * 43, 16);
+        g.stroke();
+        g.save();
+        g.shadowColor = sg < 0 ? "#ff2e3f" : "#54e0ff";
+        g.shadowBlur = 13;
+        g.fillStyle = sg < 0 ? "#ff2e3f" : "#54e0ff";
+        g.beginPath(); g.arc(sg * 43, 16.5, 3.1, 0, 6.29); g.fill();
+        g.restore();
+        g.fillStyle = "rgba(232,242,236,.5)";
+        [18, 27, 35].forEach(function(d){
+          g.beginPath(); g.arc(sg * d, 3 + d * .3, 1.1, 0, 6.29); g.fill();
+        });
+      });
+
+      /* fuselaje: lágrima negra con luz desde arriba */
+      var hull = g.createLinearGradient(0, -36, 0, 20);
+      hull.addColorStop(0, "#4a5850");
+      hull.addColorStop(.32, "#1a2320");
+      hull.addColorStop(.7, "#0a0f0d");
+      hull.addColorStop(1, "#050707");
+      g.fillStyle = hull;
+      g.strokeStyle = "rgba(55,255,154,.75)";
+      g.lineWidth = 1.6;
       g.beginPath();
-      g.moveTo(x, y-28); g.lineTo(x+10, y-4); g.lineTo(x+34, y+16); g.lineTo(x+16, y+16);
-      g.lineTo(x+8, y+8); g.lineTo(x-8, y+8); g.lineTo(x-16, y+16); g.lineTo(x-34, y+16);
-      g.lineTo(x-10, y-4); g.closePath(); g.fill(); g.stroke();
-      g.fillStyle = "#ff2e3f"; g.fillRect(x-36, y+12, 6, 6);
-      g.fillStyle = "#54e0ff"; g.fillRect(x+30, y+12, 6, 6);
+      g.moveTo(0, -36);
+      g.bezierCurveTo(9, -24, 15, -8, 14, 6);
+      g.bezierCurveTo(13.5, 13, 11, 17, 7, 19);
+      g.lineTo(-7, 19);
+      g.bezierCurveTo(-11, 17, -13.5, 13, -14, 6);
+      g.bezierCurveTo(-15, -8, -9, -24, 0, -36);
+      g.closePath(); g.fill(); g.stroke();
+
+      /* brillo del lomo y líneas de panel */
+      g.strokeStyle = "rgba(255,255,255,.38)";
+      g.lineWidth = 1.6;
+      g.beginPath();
+      g.moveTo(0, -33);
+      g.bezierCurveTo(-4, -22, -6, -12, -5.5, -2);
+      g.stroke();
+      g.strokeStyle = "rgba(84,224,255,.28)";
+      g.lineWidth = 1.1;
+      [-1, 1].forEach(function(sg){
+        g.beginPath();
+        g.moveTo(sg * 11, -2);
+        g.bezierCurveTo(sg * 12, 6, sg * 10.5, 12, sg * 7.5, 16.5);
+        g.stroke();
+      });
+
+      /* el ojo: cabina de cristal que mira hacia donde vas */
+      function eyePath(){
+        g.beginPath();
+        g.moveTo(-12.5, -13);
+        g.quadraticCurveTo(0, -25, 12.5, -13);
+        g.quadraticCurveTo(0, -2.5, -12.5, -13);
+        g.closePath();
+      }
+      g.save();
+      eyePath();
+      var eg = g.createRadialGradient(-3, -17, 2, 0, -13, 17);
+      eg.addColorStop(0, "#eafff3");
+      eg.addColorStop(.45, "#7dffc4");
+      eg.addColorStop(1, "#0d5c39");
+      g.fillStyle = eg; g.fill();
+      g.clip();
+      var px = tilt * 3.6;
       g.fillStyle = "#37ff9a";
-      g.beginPath(); g.arc(x, y-8, 6, 0, 6.29); g.fill();
+      g.beginPath(); g.arc(px, -13, 6.4, 0, 6.29); g.fill();
+      g.strokeStyle = "rgba(2,40,24,.65)"; g.lineWidth = 1.2;
+      g.beginPath(); g.arc(px, -13, 6.4, 0, 6.29); g.stroke();
       g.fillStyle = "#02120a";
-      g.beginPath(); g.arc(x, y-8, 2.6, 0, 6.29); g.fill();
+      g.beginPath(); g.arc(px * 1.3, -13, 3, 0, 6.29); g.fill();
+      g.fillStyle = "rgba(255,255,255,.95)";
+      g.beginPath(); g.arc(px - 2.2, -16.2, 1.6, 0, 6.29); g.fill();
+      g.restore();
+      eyePath();
+      g.strokeStyle = "rgba(2,18,10,.9)"; g.lineWidth = 1.7; g.stroke();
+      g.strokeStyle = "rgba(55,255,154,.55)"; g.lineWidth = 1.1;
+      g.beginPath();
+      g.moveTo(-12.5, -13);
+      g.quadraticCurveTo(0, -25, 12.5, -13);
+      g.stroke();
+
+      /* corazoncito cadáver en el pecho */
+      g.save();
+      g.shadowColor = "#ff2e3f"; g.shadowBlur = 11;
+      g.fillStyle = "#ff2e3f";
+      g.beginPath();
+      g.moveTo(0, 13.5);
+      g.bezierCurveTo(-8.5, 6.5, -5.5, -.5, 0, 3.8);
+      g.bezierCurveTo(5.5, -.5, 8.5, 6.5, 0, 13.5);
+      g.closePath(); g.fill();
+      g.restore();
+
+      /* puntita de la nariz encendida */
+      g.save();
+      g.shadowColor = "#37ff9a"; g.shadowBlur = 12;
+      g.fillStyle = "#b6ffd9";
+      g.beginPath(); g.arc(0, -35, 2.1, 0, 6.29); g.fill();
+      g.restore();
+
+      /* escudo mientras parpadea la señal */
+      if(player.invuln > 0){
+        g.strokeStyle = "rgba(84,224,255,.75)";
+        g.lineWidth = 1.6;
+        g.setLineDash([7, 9]);
+        g.lineDashOffset = -now / 28;
+        g.beginPath(); g.ellipse(0, -4, 52, 44, 0, 0, 6.29); g.stroke();
+        g.setLineDash([]);
+      }
       g.restore();
     }
 
@@ -1119,7 +1329,8 @@
       particles.forEach(function(p){
         g.globalAlpha = 1 - p.t/p.life;
         g.fillStyle = p.color;
-        g.fillRect(p.x, p.y, p.s, p.s);
+        if(p.round){ g.beginPath(); g.arc(p.x, p.y, p.s/2, 0, 6.29); g.fill(); }
+        else g.fillRect(p.x, p.y, p.s, p.s);
       });
       g.globalAlpha = 1;
 
@@ -1136,11 +1347,12 @@
         g.fillText(title, W/2, H/2 - 17);
         g.font = "500 17px 'IBM Plex Mono', monospace";
         g.fillStyle = "#cfe9da";
-        g.fillText(over ? ("puntos: " + score + " · " + rank())
-          : (paused ? "la cinta está en pausa" : "no dejes que te alcancen"), W/2, H/2 + 24);
+        g.fillText(over ? ("puntos: " + score + " · oleada " + wave + " · " + rank())
+          : (paused ? "la cinta está en pausa" : "modo infinito · no dejes que te alcancen"), W/2, H/2 + 24);
         g.font = "500 14px 'IBM Plex Mono', monospace";
         g.fillStyle = "#9db8a9";
-        g.fillText(over ? "toca «Jugar otra vez»" : "toca «Jugar» para empezar", W/2, H/2 + 52);
+        g.fillText(over ? "captura y manden sus récords por DM · toca «Jugar otra vez»"
+          : "toca «Jugar» para empezar", W/2, H/2 + 52);
       }
     }
 
@@ -1169,7 +1381,7 @@
     startBtn.addEventListener("click", function(){
       if(paused && !over){ sfxNav(); play(); say("<b>SEÑAL DE VUELTA.</b> A disparar."); return; }
       reset(); sfxPower();
-      say("<b>¡AHÍ VIENEN!</b> Oleada 1: cuadrados de 64px. La fila roja de MTTS vale 50 puntos. Limpia la zona y vas a ver qué pasa…");
+      say("<b>¡AHÍ VIENEN!</b> Modo infinito, oleada 1: cuadrados de 64px. La fila roja de MTTS vale 50 puntos. Limpia la zona, aguanta lo que puedas… y manden sus récords.");
       play();
     });
 
