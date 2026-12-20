@@ -515,7 +515,7 @@
     .game-rules-btn{transition:none}
     .game-rules-btn:hover{transform:none}
   }
-  /* mejoras roguelike: elección tras tumbar un jefe + barra de build */
+  /* mejoras roguelike: elección cada 2 oleadas + barra de build */
   .rogue-overlay{position:absolute;inset:0;z-index:6;display:flex;justify-content:center;
     padding:1rem;background:rgba(2,5,4,.8);backdrop-filter:blur(2px);overflow-y:auto;align-items:flex-start}
   .rogue-overlay[hidden]{display:none}
@@ -3476,13 +3476,13 @@
             <li>Es <b>infinito</b>: limpias la oleada y se rellena otra, cada vez peor.</li>
             <li>Muévete con <b>← →</b> o <b>A / D</b> (o arrastra en el celular) y dispara con <b>↑</b>, <b>W</b>, <b>ESPACIO</b> o <b>¡FUEGO!</b></li>
             <li>Si te pegan pierdes un <b>corazón</b>. Sin corazones: <b>CRIDD OVER</b>.</li>
-            <li>Cada <b>5 oleadas</b> llega un jefe. Túmballo y eliges reliquia.</li>
+            <li>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 reliquias</b>. Cada <b>5 oleadas</b> llega un jefe… y al caer te roba reliquias al azar.</li>
             <li>Botón <b>⛶ pantalla completa</b> (o tecla <b>F</b>): el juego se agranda con <b>bordes verdes</b> y la info —vida, power-ups, reliquias— queda <b>afuera del cuadro</b>, pa que la pantalla quede limpia.</li>
           </ul>
         </section>
         <section class="gr-sec">
           <h4>Reliquias</h4>
-          <p>Al tumbar un jefe eliges <b>1 de 2 reliquias</b>. Se acumulan toda la partida y son de <b>4 categorías</b>:</p>
+          <p>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 reliquias</b>. Se acumulan toda la partida y son de <b>4 categorías</b>:</p>
           <ul>
             <li><span class="gr-cat" style="--cc:#4da3ff"></span><b>Velocidad</b> (azul): disparas más rápido.</li>
             <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>Daño</b> (rojo): pegas más fuerte, pero los jefes aguantan más.</li>
@@ -3493,6 +3493,7 @@
         <section class="gr-sec">
           <h4>Sinergias</h4>
           <p>Combinaciones secretas entre reliquias: si juntas las dos correctas, se activa sola un efecto extra. Cuáles son no te decimos, descúbrelas jajaa.</p>
+          <p>Y ojo: los jefes <b>ya no regalan reliquia</b>. Al caer te bajan reliquias <b>al azar</b>: si una va en <b>nv.3</b> baja a <b>nv.2</b>, y si va en <b>nv.1</b> se va definitivamente. Puede pegarle dos veces a la misma, así de caótico.</p>
         </section>
         <section class="gr-sec">
           <h4>Power-ups</h4>
@@ -3509,9 +3510,9 @@
         <section class="gr-sec">
           <h4>Jefes</h4>
           <ul>
-            <li><b>TAVIO</b> (oleada 5): mucha vida, 5 bolitas verdes y un rayo azul que quita 2 corazones.</li>
-            <li><b>ESE PA NUEVE</b> (oleada 10): 2 fases, no suelta power-ups, dispara rapidísimo y en fase 2 se te avalanza.</li>
-            <li><b>BREAD DURST</b> (oleada 20): el último del mini rush, rapidísimo, te persigue y lanza chocolate starfish.</li>
+            <li><b>TAVIO</b> (oleada 5): mucha vida, 5 bolitas verdes y un rayo azul que quita 2 corazones. Al caer te baja <b>1 reliquia</b> al azar.</li>
+            <li><b>ESE PA NUEVE</b> (oleada 10): 2 fases, no suelta power-ups, dispara rapidísimo y en fase 2 se te avalanza. Al caer te baja <b>2 reliquias</b> al azar.</li>
+            <li><b>BREAD DURST</b> (oleada 20): el último del mini rush, rapidísimo, te persigue y lanza chocolate starfish. Al caer te baja <b>3 reliquias</b> al azar.</li>
           </ul>
         </section>
       </div>
@@ -3541,7 +3542,7 @@
         </div>
         <div class="fs-block">
           <h3>reliquias</h3>
-          <div class="fs-relics" id="fsRelics"><span class="fs-empty">ninguna todavía · tumba un jefe y eliges 1</span></div>
+          <div class="fs-relics" id="fsRelics"><span class="fs-empty">ninguna todavía · limpia 2 oleadas y eliges 1</span></div>
         </div>
         <button class="nuke-btn fs-nuke" id="fsNuke" type="button" hidden>NUKE ×0<span>o pulsa ESPACIO</span></button>
         <p class="fs-keys">// ← → moverte · ↑ / ESPACIO disparar<br />// X o ESPACIO: NUKE · F o ESC: salir</p>
@@ -3573,7 +3574,7 @@
           aria-label="Minijuego ISOFOBIA INVADERS"></canvas>
         <div class="rogue-overlay" id="rogueOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="rogueTitle">
           <div class="rogue-box">
-            <p class="rogue-kicker" id="rogueKicker">¡JEFE DERROTADO!</p>
+            <p class="rogue-kicker" id="rogueKicker">¡OLEADA LIMPIA!</p>
             <h3 id="rogueTitle">elige 1 reliquia</h3>
             <p class="rogue-sub">el juego está en pausa · elige con click o con las teclas 1 / 2</p>
             <div class="rogue-cards" id="rogueCards"></div>
@@ -5548,8 +5549,8 @@
      cubitos sueltan dos bolitas nuevas: la rosa teledirigida
      (persigue a la nave con giro limitado y se compromete al
      final, así que se puede esquivar) y la arcoíris, más grande
-     y de 2 corazones. Cada jefe derrotado pausa el juego y ofrece 2
-     mejoras roguelike al azar para elegir 1: velocidad azul
+     y de 2 corazones. Cada 2 oleadas limpias el juego se pausa y
+     ofrece 2 mejoras roguelike al azar para elegir 1: velocidad azul
      (+2% disparo), daño rojo (+10% daño, jefes +5% vida), vida
      cian (+1 corazón permanente) y locuras arcoíris (mini nave
      auxiliar/reserva, doble disparo diagonal permanente desde
@@ -5739,8 +5740,12 @@
       if(rogue.mini > 0) mini.shield = Math.min(3, mini.shield + 1);
     }
     var announcedRosa = false, announcedArcoiris = false, announcedExtra = false;
-    /* MEJORAS ROGUELIKE: al tumbar un jefe se pausa el juego y se
-       elige 1 de 2 mejoras al azar; se acumulan toda la partida.
+    /* MEJORAS ROGUELIKE (reliquias caóticas): cada 2 oleadas
+       limpias se pausa el juego y se elige 1 de 2 mejoras al
+       azar; se acumulan toda la partida, PERO los jefes ya no
+       regalan nada: al caer te bajan reliquias al azar (TAVIO 1,
+       ESE PA NUEVE 2, BREAD DURST 3; nv.3 baja a nv.2 y nv.1 se
+       va definitivamente; puede tocarle dos veces a la misma).
        velocidad (azul) +2% de disparo por nivel, daño (rojo)
        +10% por nivel pero los jefes +5% de vida por nivel, vida
        (cian) +1 corazón permanente, y las LOCURAS (arcoíris):
@@ -5791,16 +5796,18 @@
     var runStats = null;
     function freshStats(){
       return {enemiesKilled:0, bossesDefeated:0, powerupsTotal:0,
-              powerups:{}, synergiesActivated:[], upgradesTaken:[]};
+              powerups:{}, synergiesActivated:[], upgradesTaken:[],
+              relicsStolen:[]};
     }
     runStats = freshStats();
     var invaderIdSeq = 0;
     var mini = {alive:false, hp:0, x:0, y:462, side:-1, fireCd:0, invuln:0, respawnT:0, regenT:0, shield:0};
     var choosing = false, rewardChoices = [], rewardContinue = null, rewardOpenedAt = 0;
-    var rewardBossName = "";
+    var rewardAnnounce = "";
     /* ANUNCIOS: casi ninguno. En partida ya no sale cartel por
        todo (ni power-ups, ni golpes, ni mini nave, ni filas):
-       solo lo importante, jefe caído + mejora roguelike nueva,
+       solo lo importante, oleada limpia + mejora nueva o jefe
+       caído + lo que te robó,
        en un solo letrerito chiquito y translúcido en el centro
        del canvas, sin fondo, por 1.5 segundos. El texto verde
        de abajo queda para instrucciones, pausa, elección de
@@ -6060,7 +6067,7 @@
         nukeBtn.hidden = rogue.nuke === 0;
         nukeBtn.disabled = nukeCharges <= 0;
         nukeBtn.innerHTML = "NUKE ×" + nukeCharges +
-          "<span>" + (nukeCharges > 0 ? "o pulsa ESPACIO" : "sin cargas · tumba otro jefe") + "</span>";
+          "<span>" + (nukeCharges > 0 ? "o pulsa ESPACIO" : "sin cargas · elige NUKE otra vez") + "</span>";
       }
     }
 
@@ -6467,7 +6474,7 @@
                    : "Récord de la sesión: <b>" + best + "</b> criddpoints.");
       fillList(bhUpgradesEl,
         build.map(function(b){ return b.label; }),
-        "ninguna todavía · tumbar un jefe da a elegir 1");
+        "ninguna todavía · limpiar 2 oleadas da a elegir 1");
       fillList(bhSynergiesEl, syns, "ninguna esta partida");
       var puItems = Object.keys(POWERUP_LABELS)
         .filter(function(t){ return runStats.powerups[t] > 0; })
@@ -6476,6 +6483,7 @@
       if(bhStatsEl) bhStatsEl.innerHTML =
         "<div><dt>enemigos eliminados</dt><dd>" + runStats.enemiesKilled + "</dd></div>" +
         "<div><dt>jefes derrotados</dt><dd>" + runStats.bossesDefeated + "</dd></div>" +
+        "<div><dt>reliquias robadas</dt><dd>" + runStats.relicsStolen.length + "</dd></div>" +
         "<div><dt>power-ups recogidos</dt><dd>" + runStats.powerupsTotal + "</dd></div>" +
         "<div><dt>CP obtenidos</dt><dd>" + score + "</dd></div>" +
         "<div><dt>oleada</dt><dd>" + wave + "</dd></div>" +
@@ -6502,10 +6510,14 @@
                      : "Récord de la sesión: <b>" + best + "</b> criddpoints. ") +
           "<br><b>Mejoras que traías:</b> " +
           (build.length ? build.map(function(b){ return b.label; }).join(" · ")
-                        : "ninguna todavía (tumbar un jefe da a elegir 1)") +
+                        : "ninguna todavía (limpiar 2 oleadas da a elegir 1)") +
           (syns.length ? "<br><b>Sinergias activas:</b> " + syns.join(" · ") : "") +
+          (runStats.relicsStolen.length
+            ? "<br><b>Reliquias que te robaron los jefes:</b> " +
+              runStats.relicsStolen.join(" · ") : "") +
           "<br><b>BUILD HISTORY:</b> enemigos eliminados <b>" + runStats.enemiesKilled +
           "</b> · jefes derrotados <b>" + runStats.bossesDefeated +
+          "</b> · reliquias robadas <b>" + runStats.relicsStolen.length +
           "</b> · power-ups recogidos <b>" + runStats.powerupsTotal +
           "</b> · CP obtenidos <b>" + score + "</b>." +
           "<br>Captura esta pantalla y <b>manden sus récords</b> por DM a @corpse_romance_in_decay.");
@@ -6848,7 +6860,7 @@
     function activateNuke(manual){
       if(!running || choosing || over) return;
       if(nukeCharges <= 0){
-        if(manual && rogue.nuke > 0) say("<b>SIN CARGAS DE NUKE.</b> Tumba otro jefe y elige NUKE otra vez para recargar.");
+        if(manual && rogue.nuke > 0) say("<b>SIN CARGAS DE NUKE.</b> Elige NUKE otra vez en la próxima elección de reliquia para recargar.");
         return;
       }
       if(nukeCd > 0) return;
@@ -6890,10 +6902,13 @@
       if(boss && boss.hp <= 0) bossDefeated();
     }
 
-    /* ---- Elección roguelike tras tumbar un jefe ----
-       El juego se pausa por completo (los relojes de power-ups
-       también) y hay que elegir 1 de 2 mejoras al azar, de
-       categorías distintas, antes de seguir. */
+    /* ---- Elección de reliquia cada 2 oleadas ----
+       Al limpiar una oleada par (2, 4, 6…; también la 10 o la
+       20, aunque ahí el jefe te haya robado primero) el juego se
+       pausa por completo (los relojes de power-ups también) y
+       hay que elegir 1 de 2 mejoras al azar, de categorías
+       distintas, antes de seguir. Los jefes ya no dan reliquia:
+       al caer te bajan reliquias al azar (ver stealRelics). */
     var ROGUE_DEFS = {
       speed:  {cat:"Velocidad", color:"#4da3ff", name:"Velocidad"},
       damage: {cat:"Daño", color:"#ff2e3f", name:"Daño"},
@@ -7021,9 +7036,9 @@
         return locuras[Math.floor(Math.random() * locuras.length)];
       });
     }
-    function openReward(bossName, continueFn){
+    function openReward(kicker, announce, sayHtml, continueFn){
       choosing = true;
-      rewardBossName = bossName;
+      rewardAnnounce = announce;
       clearFx();
       rewardContinue = continueFn;
       rewardChoices = rollRewardChoices();
@@ -7032,7 +7047,7 @@
       cancelAnimationFrame(raf);
       keys.left = keys.right = keys.fire = false;
       startBtn.textContent = "⏸ Elige reliquia";
-      if(rogueKicker) rogueKicker.textContent = "¡" + bossName + " CAYÓ!";
+      if(rogueKicker) rogueKicker.textContent = kicker;
       rogueCards.innerHTML = "";
       rewardChoices.forEach(function(id, idx){
         var def = ROGUE_DEFS[id];
@@ -7052,7 +7067,7 @@
         rogueCards.appendChild(btn);
       });
       rogueOverlay.hidden = false;
-      say("<b>¡JEFE DERROTADO!</b> El juego está en pausa: elige <b>1 de 2 reliquias</b> para seguir. Se acumulan toda la partida.");
+      say(sayHtml);
       draw(performance.now());
     }
     function applyUpgrade(id){
@@ -7098,7 +7113,7 @@
       }
       runStats.upgradesTaken.push(label);
       /* sinergias que se acaban de activar: se muestran en el
-         anuncio de jefe caído + mejora y quedan en el historial */
+         anuncio de oleada limpia + mejora y quedan en el historial */
       SYNERGIES.forEach(function(syn){
         if(syn.test() && !synBefore[syn.id]){
           label += " · sinergia: " + syn.name;
@@ -7108,10 +7123,85 @@
       });
       return label;
     }
+    /* ---- ROBO DE RELIQUIAS (los jefes ya no regalan) ----
+       Al caer, TAVIO te baja 1 reliquia al azar, ESE PA NUEVE 2
+       y BREAD DURST 3. Cada robo elige al azar entre las
+       reliquias que traes (puede tocarle dos veces a la misma):
+       nv.3 baja a nv.2, nv.2 a nv.1 y nv.1 se va definitivamente.
+       Si traes menos niveles que robos, te quedas sin nada y ya.
+       Al bajar un nivel se ajusta todo lo que dependía de él
+       para que nada quede roto: vida máxima y corazones, mini
+       nave (si se va, desaparece con su escudo), cargas de NUKE
+       y de PHANTOM SHIELD, clon, satélites y OVERCHARGE. Las
+       sinergias se recalculan solas porque dependen del nivel. */
+    function relicShortName(id){
+      return ROGUE_DEFS[id].name.toLowerCase();
+    }
+    function downgradeRelic(id){
+      if(!rogue[id]) return null;
+      var before = rogue[id];
+      rogue[id]--;
+      if(id === "life"){
+        maxLives = 5 + rogue.life;
+        if(lives > maxLives) lives = maxLives;
+        if(mini.alive) mini.hp = Math.min(mini.hp, miniMaxHp());
+      }else if(id === "mini"){
+        if(rogue.mini === 0){
+          mini.alive = false; mini.hp = 0;
+          mini.respawnT = 0; mini.shield = 0;
+        }else if(mini.alive){
+          mini.hp = Math.min(mini.hp, miniMaxHp());
+        }
+      }else if(id === "nuke"){
+        nukeCharges = Math.min(nukeCharges, rogue.nuke);
+      }else if(id === "phantom"){
+        phantomCharges = Math.min(phantomCharges, rogue.phantom);
+        if(rogue.phantom === 0){ phantomRechargeT = 0; phantomTempT = 0; }
+      }else if(id === "orbital"){
+        if(rogue.orbital === 0) orbitalPos = [];
+      }else if(id === "overcharge"){
+        if(rogue.overcharge === 0) overchargeCount = 0;
+      }else if(id === "afterimage"){
+        if(rogue.afterimage === 0){
+          afterHistory = []; afterShots = []; afterPos = null;
+        }
+      }
+      var label = relicShortName(id) + " nv." + before + " → " +
+        (rogue[id] > 0 ? "nv." + rogue[id] : "fuera");
+      runStats.relicsStolen.push(label);
+      return {id:id, before:before, after:rogue[id], label:label};
+    }
+    function stealRelics(count){
+      var stolen = [];
+      for(var i = 0; i < count; i++){
+        var owned = Object.keys(rogue).filter(function(id){
+          return rogue[id] > 0;
+        });
+        if(!owned.length) break;
+        var hit = downgradeRelic(
+          owned[Math.floor(Math.random() * owned.length)]);
+        if(hit) stolen.push(hit);
+      }
+      return stolen;
+    }
+    /* resumen del robo agrupando repetidas: "mini nave nv.3 → nv.1" */
+    function stolenSummary(stolen){
+      var order = [], byId = {};
+      stolen.forEach(function(hit){
+        if(!byId[hit.id]){ byId[hit.id] = hit; order.push(hit.id); }
+        else byId[hit.id] = {id:hit.id, before:byId[hit.id].before,
+                             after:hit.after};
+      });
+      return order.map(function(id){
+        var hit = byId[id];
+        return relicShortName(id) + " nv." + hit.before + " → " +
+          (hit.after > 0 ? "nv." + hit.after : "fuera");
+      }).join(" · ");
+    }
     function chooseReward(idx){
       if(!choosing || !rewardChoices[idx]) return;
-      /* gracia breve: que el click/tecla con el que mataste al
-         jefe no elija por ti sin querer */
+      /* gracia breve: que el click/tecla con el que limpiaste la
+         oleada no elija por ti sin querer */
       if(performance.now() - rewardOpenedAt < 550) return;
       var id = rewardChoices[idx];
       choosing = false;
@@ -7127,12 +7217,36 @@
       if(!statusEl.innerHTML)
         statusEl.innerHTML = "<b>OLEADA " + wave + ".</b> tu build va " +
           "en la barra de reliquias, aquí abajo del juego.";
-      /* el único anuncio en pantalla: jefe caído + mejora nueva,
+      /* el anuncio en pantalla: oleada limpia + mejora nueva,
          chiquito y translúcido en el centro, 1.5 segundos */
-      announceFx(rewardBossName.toLowerCase() + " cayó · " + label,
+      announceFx(rewardAnnounce + " · " + label,
                  ROGUE_DEFS[id].color);
       hud();
       play();
+    }
+
+
+    /* arranca la oleada que sigue tras limpiar una normal (la
+       elección de reliquia de las pares pasa antes de esto) */
+    function startNextWave(cleared, bonus, extraLife){
+      setupWave(); hud();
+      if(boss){
+        say(wave % 20 === 0
+          ? "<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + wave +
+            " no trae cubitos… trae el <b>MINI RUSH</b>: primero <b>TAVIO</b>, después <b>ESE PA NUEVE</b> " +
+            "y por último <b>BREAD DURST</b>. Seguidos, sin respiro, y cada uno te roba reliquias al caer. Suerte jajaa."
+          : "<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + wave +
+            " no trae cubitos… trae a <b>" + boss.name + "</b>, y al caer te roba reliquias al azar. Suerte jajaa.");
+      }else{
+        say("<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Oleada " + wave +
+            ": los cuadrados miden <b>" + Math.round(P.size) + "px</b>, son " + invaders.length +
+            " en total" +
+            (P.extras ? ", con <b>" + P.extras + (P.extras === 1 ? " extra" : " extras") +
+              " de Gabriel/Yafte</b> al frente que aguantan <b>dos disparos</b> y ya no se hacen más pequeños" : "") +
+            ", y se mueven por todos lados." +
+            (extraLife ? " <b>VIDA EXTRA</b> por aguantar 5 oleadas." : "") +
+            (wave === 2 ? " Ah, y algunos se van a lanzar contra ti. JAJA." : ""));
+      }
     }
 
     function playerHit(dmg, source){
@@ -7395,12 +7509,26 @@
       burst(bx, by, kind === "ese" ? "#4da3ff" : kind === "bread" ? "#a855f7" : "#37ff9a", 60);
       burst(bx, by, "#ff2e3f", 40);
       burst(bx, by, "#54e0ff", 40);
-      /* recompensa roguelike: cada jefe derrotado pausa el juego
-         y ofrece 2 mejoras al azar; lo que sigue (otro jefe del
-         rush o la siguiente oleada) espera a que elijas una */
+      /* RELIQUIAS CAÓTICAS: el jefe ya no regala reliquia, te las
+         roba al caer. TAVIO baja 1 al azar, ESE PA NUEVE 2 y
+         BREAD DURST 3 (nv.3 → nv.2, nv.1 → fuera; puede tocarle
+         dos veces a la misma). La elección de reliquia es cada
+         2 oleadas limpias: si esta oleada era par y no sigue el
+         mini rush, eliges después del robo; si era impar o sigue
+         otro jefe del rush, el juego sigue sin pausa. */
       var bossName = kind === "bread" ? "BREAD DURST" : kind === "ese" ? "ESE PA NUEVE" : "TAVIO";
+      var stealCount = kind === "bread" ? 3 : kind === "ese" ? 2 : 1;
+      var stolen = stealRelics(stealCount);
+      var stolenText = stolenSummary(stolen);
+      var theftHtml = stolen.length
+        ? " Pero te robó <b>" + stolenText + "</b>."
+        : " Quiso robarte " + stealCount +
+          (stealCount === 1 ? " reliquia" : " reliquias") +
+          ", pero no traías ninguna jajaa.";
+      if(stolen.length) sfxGlitch();
       hud();
-      openReward(bossName, function(){
+      var clearedWave = wave;
+      function advance(){
       if(bossRush.length){
         /* MINI RUSH: no hay cubitos ni respiro, entra el que sigue
            en la misma oleada (se limpian sus balas, eso sí) */
@@ -7409,12 +7537,12 @@
         setupBoss(next); hud();
         say(kind === "tavio"
           ? "<b>¡TAVIO CAYÓ!</b> Bono de +" + bonus + " criddpoints" +
-            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-            ". Pero esto es el <b>MINI RUSH</b> de la oleada " + wave +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+            " Pero esto es el <b>MINI RUSH</b> de la oleada " + wave +
             ": no vuelven los cubitos, sigue <b>ESE PA NUEVE</b> (jefe 2 de 3)… y al final, <b>BREAD DURST</b>."
           : "<b>¡ESE PA NUEVE CAYÓ!</b> Las 2 fases, completitas. Bono de +" + bonus + " criddpoints" +
-            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-            ". Queda el último jefe del <b>MINI RUSH</b> (3 de 3)… <i>introducing, the chocolate starfish</i>.");
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+            " Queda el último jefe del <b>MINI RUSH</b> (3 de 3)… <i>introducing, the chocolate starfish</i>.");
         return;
       }
       wave++;
@@ -7429,40 +7557,63 @@
            normal desde la oleada siguiente, sin fingir un rush */
         say(kind === "bread"
           ? "<b>¡BREAD DURST CAYÓ!</b> THE CHOCOLATE STARFISH, derrotado directo con el código <b>sk10</b>. Bono de +" + bonus + " criddpoints" +
-            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-            ". Oleada " + wave + ": vuelven los cubitos… TAVIO en la " + (wave + 4) +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+            " Oleada " + wave + ": vuelven los cubitos… TAVIO en la " + (wave + 4) +
             ", ESE PA NUEVE en la " + (wave + 9) + " y el mini rush en la " + (wave + 19) +
             ". Manden ese récord." + extraNote
           : kind === "ese"
           ? "<b>¡ESE PA NUEVE CAYÓ!</b> Las 2 fases, completitas, directo con el código <b>sk9</b>. Bono de +" + bonus + " criddpoints" +
-            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-            ". Oleada " + wave + ": vuelven los cubitos… TAVIO llega en la " + (wave + 4) +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+            " Oleada " + wave + ": vuelven los cubitos… TAVIO llega en la " + (wave + 4) +
             " y el mini rush en la " + (wave + 9) + "." + extraNote
           : "<b>¡TAVIO CAYÓ!</b> Directo con el código <b>sk8</b>. Bono de +" + bonus + " criddpoints" +
-            (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-            ". Oleada " + wave + ": vuelven los cubitos… en la " + (wave + 4) +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+            " Oleada " + wave + ": vuelven los cubitos… en la " + (wave + 4) +
             " llega ESE PA NUEVE. JAJA." + extraNote);
         return;
       }
       say(kind === "bread"
         ? "<b>¡BREAD DURST CAYÓ!</b> THE CHOCOLATE STARFISH, derrotado. Bono de +" + bonus + " criddpoints" +
-          (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-          ". <b>¡MINI RUSH COMPLETO!</b> TAVIO, ESE PA NUEVE y BREAD DURST, seguidos. Oleada " + wave +
+          (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+          " <b>¡MINI RUSH COMPLETO!</b> TAVIO, ESE PA NUEVE y BREAD DURST, seguidos. Oleada " + wave +
           ": vuelven los cubitos… TAVIO en la " + (wave + 4) + ", ESE PA NUEVE en la " + (wave + 9) +
           " y el próximo mini rush en la " + (wave + 19) + ". Manden ese récord." + extraNote
         : kind === "ese"
         ? "<b>¡ESE PA NUEVE CAYÓ!</b> Las 2 fases, completitas. Bono de +" + bonus + " criddpoints" +
-          (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
-          ". Oleada " + wave + ": vuelven los cubitos… TAVIO llega en la " + (wave + 4) +
+          (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+          " Oleada " + wave + ": vuelven los cubitos… TAVIO llega en la " + (wave + 4) +
           " y ESE PA NUEVE no vuelve hasta la " + (wave + 9) + "." + extraNote
         : "<b>¡TAVIO CAYÓ!</b> Bono de +" + bonus + " criddpoints" +
-          (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
+          (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
           ((wave + 4) % 20 === 0
-            ? ". Oleada " + wave + ": vuelven los cubitos… y ojo, que en la " + (wave + 4) +
+            ? " Oleada " + wave + ": vuelven los cubitos… y ojo, que en la " + (wave + 4) +
               " hay <b>MINI RUSH</b> otra vez: TAVIO, ESE PA NUEVE y BREAD DURST seguidos." + extraNote
-            : ". Oleada " + wave + ": vuelven los cubitos… en la " + (wave + 4) +
+            : " Oleada " + wave + ": vuelven los cubitos… en la " + (wave + 4) +
               " llega ESE PA NUEVE y TAVIO no vuelve hasta la " + (wave + 9) + ". JAJA." + extraNote));
-      });
+      }
+      if(!bossRush.length && clearedWave % 2 === 0){
+        /* oleada par limpia: primero el robo, luego eliges 1 de 2 */
+        openReward("¡" + bossName + " CAYÓ!",
+          "oleada " + clearedWave + " limpia",
+          "<b>¡" + bossName + " CAYÓ!</b> Bono de +" + bonus + " criddpoints" +
+            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+            " Como limpiaste la oleada " + clearedWave +
+            ", elige <b>1 de 2 reliquias</b> para seguir.",
+          advance);
+      }else{
+        /* sin elección esta vez: anuncio chiquito de lo robado y
+           el detalle queda en el texto verde de abajo */
+        announceFx(bossName.toLowerCase() + " cayó · " +
+          (stolen.length ? "te robó " + stolenText
+                         : "sin reliquias que robar"), "#ff2e3f");
+        advance();
+        statusEl.innerHTML = "<b>¡" + bossName + " CAYÓ!</b> Bono de +" +
+          bonus + " criddpoints" +
+          (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+          (bossRush.length || boss
+            ? " Sigue el mini rush, suerte jajaa."
+            : " Oleada " + wave + ": a seguir.");
+      }
     }
     /* ESE PA NUEVE: dispara solo 2 bolitas, pero al doble de
        rápido que el abanico de TAVIO. Cada cierto tiempo prepara
@@ -8226,23 +8377,18 @@
         popScore(bonus, "#ffd21e");
         var extraLife = false;
         if(cleared % 5 === 0 && lives < maxLives){ lives++; extraLife = true; }
-        setupWave(); hud(); sfxArp(523.25);
-        if(boss){
-          say(wave % 20 === 0
-            ? "<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + wave +
-              " no trae cubitos… trae el <b>MINI RUSH</b>: primero <b>TAVIO</b>, después <b>ESE PA NUEVE</b> " +
-              "y por último <b>BREAD DURST</b>. Seguidos, sin respiro. Suerte jajaa."
-            : "<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + wave +
-              " no trae cubitos… trae a <b>" + boss.name + "</b>. Suerte jajaa.");
+        hud(); sfxArp(523.25);
+        if(cleared % 2 === 0){
+          /* RELIQUIAS CAÓTICAS: cada 2 oleadas limpias eliges
+             1 de 2 reliquias antes de que entre la siguiente */
+          openReward("¡OLEADA " + cleared + " LIMPIA!",
+            "oleada " + cleared + " limpia",
+            "<b>¡DOS OLEADAS MÁS!</b> Bono de +" + bonus + " criddpoints" +
+              (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
+              ". Elige <b>1 de 2 reliquias</b> para seguir. Ojo: los jefes ya no regalan, te las roban jajaa.",
+            function(){ startNextWave(cleared, bonus, extraLife); });
         }else{
-          say("<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Oleada " + wave +
-              ": los cuadrados miden <b>" + Math.round(P.size) + "px</b>, son " + invaders.length +
-              " en total" +
-              (P.extras ? ", con <b>" + P.extras + (P.extras === 1 ? " extra" : " extras") +
-                " de Gabriel/Yafte</b> al frente que aguantan <b>dos disparos</b> y ya no se hacen más pequeños" : "") +
-              ", y se mueven por todos lados." +
-              (extraLife ? " <b>VIDA EXTRA</b> por aguantar 5 oleadas." : "") +
-              (wave === 2 ? " Ah, y algunos se van a lanzar contra ti. JAJA." : ""));
+          startNextWave(cleared, bonus, extraLife);
         }
         return;
       }
@@ -9756,7 +9902,7 @@
           g.font = pxFont("700 16px 'IBM Plex Mono', monospace");
           if(!build.length){
             g.fillStyle = "#9db8a9";
-            g.fillText("ninguna todavía · tumbar un jefe da a elegir 1", W/2, by);
+            g.fillText("ninguna todavía · limpiar 2 oleadas da a elegir 1", W/2, by);
             by += 26;
           }else{
             build.forEach(function(item){
@@ -9955,14 +10101,14 @@
         if(fsRelicsEl._html !== chips){
           fsRelicsEl._html = chips;
           fsRelicsEl.innerHTML = chips ||
-            '<span class="fs-empty">ninguna todavía · tumba un jefe y eliges 1</span>';
+            '<span class="fs-empty">ninguna todavía · limpia 2 oleadas y eliges 1</span>';
         }
       }
       if(fsNukeBtn){
         fsNukeBtn.hidden = rogue.nuke === 0;
         fsNukeBtn.disabled = nukeCharges <= 0;
         fsNukeBtn.innerHTML = "NUKE ×" + nukeCharges +
-          "<span>" + (nukeCharges > 0 ? "o pulsa ESPACIO" : "sin cargas · tumba otro jefe") + "</span>";
+          "<span>" + (nukeCharges > 0 ? "o pulsa ESPACIO" : "sin cargas · elige NUKE otra vez") + "</span>";
       }
     }
     function fsGain(points, color, delay){
@@ -10192,7 +10338,8 @@
           stats:{enemiesKilled:runStats.enemiesKilled, bossesDefeated:runStats.bossesDefeated,
             powerupsTotal:runStats.powerupsTotal, powerups:Object.assign({}, runStats.powerups),
             synergiesActivated:runStats.synergiesActivated.slice(),
-            upgradesTaken:runStats.upgradesTaken.slice()},
+            upgradesTaken:runStats.upgradesTaken.slice(),
+            relicsStolen:runStats.relicsStolen.slice()},
           historyVisible:buildHistoryEl ? !buildHistoryEl.hidden : false,
           enemyFireMult:enemyFireMult(),
           formation:P ? {cols:P.cols, rows:P.rows, size:P.size,
@@ -10211,7 +10358,13 @@
           boss:boss ? {kind:boss.kind, hp:boss.hp, maxHp:boss.maxHp} : null};
       },
       reward: function(){
-        if(running && !choosing) openReward("PRUEBA", function(){});
+        if(running && !choosing) openReward("¡PRUEBA!", "prueba",
+          "<b>PRUEBA.</b> Elige <b>1 de 2 reliquias</b>.", function(){});
+      },
+      steal: function(n){
+        var stolen = stealRelics(n || 1);
+        hud(); draw(performance.now());
+        return stolenSummary(stolen);
       },
       powerup: function(type){ collectPowerup({type:type}); },
       grant: function(id){ var label = applyUpgrade(id); hud(); draw(performance.now()); return label; },
@@ -11046,6 +11199,12 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"1.9", name:"RELIQUIAS CAÓTICAS", changes:[
+        "ISOFOBIA INVADERS: cada 2 oleadas limpias eliges 1 de 2 reliquias.",
+        "Los jefes ya no regalan reliquia: al caer te bajan reliquias al azar. TAVIO 1, ESE PA NUEVE 2 y BREAD DURST 3.",
+        "Si una reliquia va en nv.3 baja a nv.2; si va en nv.1 se va definitivamente. Puede tocarle dos veces a la misma, así de caótico.",
+        "Reglas del juego actualizadas con la nueva mecánica."
+      ]},
       { version:"1.8", name:"CORPSE ROMANCE IN DECAY WEB", changes:[
         "La web se renombró: antes corpse romance in your.web, ahora corpse romance in decay web.",
         "Título, nombre del sitio y datos para Google actualizados con CRIDD al frente, para salir directo al buscar cridd.",
