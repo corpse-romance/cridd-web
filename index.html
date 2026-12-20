@@ -4927,7 +4927,7 @@
   var flapBgmState = document.getElementById("flapBgmState");
   var snakeBgmState = document.getElementById("snakeBgmState");
   var bgmWanted = false, bgmFade = null, bgmFadeTarget = null;
-  var BGM_VOL = 0.5; /* minijuegos: un poco más bajita que antes (0.65), que se escuchaba muy fuerte */
+  var BGM_VOL = 0.25; /* minijuegos: 50% más bajita que el 0.5 anterior, que seguía fuerte */
   var BGM_CODE_VOL = 0.65; /* código /isofobia en la principal: como estaba */
   function bgmTargetVol(){
     var h = location.hash;
@@ -6160,12 +6160,18 @@
           color:Math.random() < .25 ? "#f4fff8" : color});
       }
     }
-    /* cada cubito muerto deja flotando el número de criddpoints
-       que dio, justo donde estaba, y se desvanece subiendo */
-    function popScore(x, y, points, color, size, delay){
-      scorePops.push({x:x, y:y, text:"+" + points, color:color,
-        size:size || 19, delay:delay || 0, t:0, life:.95 + (delay || 0)});
-      if(scorePops.length > 90) scorePops.splice(0, scorePops.length - 90);
+    /* los CP que da cada enemigo ya NO salen donde murió, que
+       hostigaban en pantalla: salen chiquitos arriba a la
+       derecha, sin marco ni nada, en una listita de máximo 5
+       que se desvanece sola. No es el total de criddpoints,
+       es solo lo que obtuviste por esa baja (o ese bono). */
+    function popScore(points, color, delay){
+      var corner = scorePops.filter(function(sp){ return sp.corner; });
+      while(corner.length >= 5){
+        scorePops.splice(scorePops.indexOf(corner.shift()), 1);
+      }
+      scorePops.push({corner:true, text:"+" + points, color:color,
+        delay:delay || 0, t:0, life:.95 + (delay || 0)});
     }
     function popText(x, y, text, color, size){
       scorePops.push({x:x, y:y, text:text, color:color,
@@ -7104,15 +7110,14 @@
       if(byBullet){
         runStats.enemiesKilled++;
         score += inv.points; combo++;
-        popScore(inv.x + inv.s/2, inv.y + inv.s/2, inv.points,
-                 inv.color, inv.points >= 50 ? 22 : 19);
+        popScore(inv.points, inv.color);
         hitSound();
         /* el bono de fila completa es de las filas de cubitos;
            las filas extra y los hijos del splitter no lo dan */
         if(!inv.extra && inv.row >= 0 && inv.row < P.rows &&
            rowAlive[inv.row] === 0){
           score += 40;
-          popScore(inv.x + inv.s/2, inv.y - 8, 40, "#ffd21e", 18, .14);
+          popScore(40, "#ffd21e", .14);
           sfxArp(196 * Math.pow(2, (P.rows - 1 - inv.row) * 2 / 12), inv.row === 0);
           say(inv.mtts
             ? "<b>FILA MTTS DESTRUIDA.</b> El material sellado no sobrevivió. +40 criddpoints de bono."
@@ -7214,6 +7219,7 @@
       boss = null;
       runStats.bossesDefeated++;
       score += bonus; combo = 0;
+      popScore(bonus, "#ffd21e");
       var extraLife = false;
       if(lives < maxLives){ lives++; extraLife = true; }
       sfxArp(523.25); sfxGlitch();
@@ -8048,6 +8054,7 @@
       if(!boss && alive === 0){
         var cleared = wave, bonus = 100 * wave;
         score += bonus; wave++; combo = 0;
+        popScore(bonus, "#ffd21e");
         var extraLife = false;
         if(cleared % 5 === 0 && lives < maxLives){ lives++; extraLife = true; }
         setupWave(); hud(); sfxArp(523.25);
@@ -8251,7 +8258,7 @@
       for(i = scorePops.length - 1; i >= 0; i--){
         var sp = scorePops[i]; sp.t += dt;
         if(sp.t >= sp.life){ scorePops.splice(i,1); continue; }
-        if(sp.t > sp.delay){
+        if(sp.t > sp.delay && !sp.corner){
           if(magnetOn()){
             /* MAGNET también atrae los CP que están en pantalla */
             var cdx = player.x - sp.x, cdy = (player.y - 16) - sp.y;
@@ -9421,11 +9428,24 @@
         g.restore();
       }
 
-      /* los números de puntos que deja cada cubito al morir */
+      /* los CP de cada baja: chiquitos arriba a la derecha, sin
+         marco ni glow. Los demás avisos flotan donde pasan. */
+      var cornerSlot = 0;
       scorePops.forEach(function(sp){
         if(sp.t < sp.delay) return;
         var k = (sp.t - sp.delay) / (sp.life - sp.delay);
         var alpha = k < .62 ? 1 : Math.max(0, 1 - (k - .62) / .38);
+        if(sp.corner){
+          g.save();
+          g.globalAlpha = alpha;
+          g.font = pxFont("700 13px 'IBM Plex Mono', monospace");
+          g.textAlign = "right"; g.textBaseline = "middle";
+          g.fillStyle = sp.color;
+          g.fillText(sp.text, W - 10, 16 + cornerSlot * 15);
+          cornerSlot++;
+          g.restore();
+          return;
+        }
         var scale = reduced ? 1
           : k < .16 ? .72 + (k / .16) * .38
           : 1.1 - Math.min(.1, (k - .16) * .14);
@@ -9657,7 +9677,7 @@
       if(choosing){ say("<b>ELIGE TU RELIQUIA.</b> El juego sigue en pausa hasta que escojas 1 de las 2."); return; }
       if(paused && !over){ sfxNav(); say("<b>SEÑAL DE VUELTA.</b> A disparar."); play(); return; }
       reset(); sfxPower();
-      say("<b>¡AHÍ VIENEN!</b> Modo infinito, oleada 1: cuadrados de 64px. La fila roja de MTTS vale 50 criddpoints y lanza <b>2 bolitas</b>. Power-ups: cada 5 bajas cae uno al azar (metralleta, disparo doble, escudo, PIERCE THE VEIL, rayo en línea… y los nuevos <b>VIDA</b> y <b>MAGNET</b>), máximo 5 en pantalla, y <b>todos se combinan entre sí</b> sin cancelarse… menos el rayo JAJA: al agarrarlo los demás power-ups se pausan y vuelven cuando se apague. Ojo con los nuevos, que ahora traen <b>nuestras fotos de sprite</b> JAJA: <b>ARMORED</b> es la cara pintada de blanco con escudo de 3 impactos, <b>SPLITTER</b> somos los dos tirados en el piso y se parte en dos, y <b>SNIPER</b> es el ojo en la oscuridad que apunta con línea de advertencia antes de disparar. Después del <b>NV10</b> los enemigos dejan de hacerse más pequeños y cada oleada suma <b>un enemigo extra con la foto de Gabriel o de Yafte</b> que aguanta <b>dos disparos</b>; además disparan <b>3% más rápido cada 2 niveles</b> y sueltan bolitas nuevas, la <b>rosa teledirigida</b> (se esquiva moviéndote tarde) y la <b>arcoíris</b> grandota que quita 2… en la oleada 5 llega TAVIO, en la 10 ESE PA NUEVE y en la 20 hay <b>mini rush</b>: TAVIO, ESE PA NUEVE y al final <b>BREAD DURST</b> lanzando chocolate starfish. Cada jefe que tumbes pausa el juego y te deja <b>elegir 1 de 2 reliquias</b> que se acumulan: velocidad, daño, vida… o locuras (mini nave, diagonal, NUKE, <b>PHANTOM SHIELD, ORBITAL CHAOS, GHOST BULLETS, OVERCHARGE y AFTERIMAGE</b>), con sinergias automáticas entre pares. Al caer, tu <b>BUILD HISTORY</b> sale completa para la captura. Aguanta lo que puedas y manden sus récords.");
+      say("<b>¡AHÍ VIENEN!</b> Oleada 1. Suerte jajaa.");
       play();
     });
 
@@ -10727,6 +10747,11 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"1.6", name:"INVADERS: PUNTOS EN LA ESQUINA", changes:[
+        "Los CP de cada enemigo salen chiquitos arriba a la derecha, sin marco ni nada; ya no hostigan en pantalla donde murió el cubito.",
+        "Se eliminó el texto larguísimo bajo el juego al darle Jugar (las reglas siguen en el botón «?»).",
+        "ISOFOBIA 8-bit 50% más bajita en los minijuegos."
+      ]},
       { version:"1.5", name:"VOLUMEN 8-BIT", changes:[
         "ISOFOBIA 8-bit un poco más bajita en los minijuegos, que se escuchaba muy fuerte JAJAJ."
       ]},
