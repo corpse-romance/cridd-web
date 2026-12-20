@@ -9963,7 +9963,11 @@
        myspace       → perfil emo 2007: negro con estrellitas,
                        rosa y cian, Comic Sans y brillitos
      Los tres estilos se excluyen entre sí: prender uno apaga
-     el otro. No importan mayúsculas ni acentos. */
+     el otro. No importan mayúsculas ni acentos.
+       helpadmin     → pide contraseña (isoflama) y revela
+                       TODOS los códigos, sin excepción,
+                       incluidos los secretos de toques y
+                       rutas. No sale en /help, obvio. */
   (function(){
     var slot = document.getElementById("codeSlot");
     var mark = document.getElementById("codeSlotMark");
@@ -9979,9 +9983,9 @@
     var bsodTimer = null, bsodOpenedAt = 0;
     /* VERISO: la versión de la web. Empezó en 1 y sube 1 cada
        vez que se publica una actualización en GitHub; esta
-       (CRIDD TOK como buzón de noticias) es la 6.
+       (/helpadmin, la chuleta con contraseña) es la 8.
        Al publicar la siguiente, súbelo aquí y ya. */
-    var CRIDD_VERISO = 7;
+    var CRIDD_VERISO = 8;
     window.__criddVeriso = CRIDD_VERISO;
 
     var history = [], histAt = -1;
@@ -10027,6 +10031,7 @@
     }
     function closeMenu(){
       if(!menuOpen()) return;
+      adminEnd();
       menu.hidden = true;
       document.documentElement.classList.remove("term-open");
       slot.classList.remove("open");
@@ -10058,6 +10063,7 @@
     });
     /* flechas arriba/abajo: historial de comandos, como debe ser */
     input.addEventListener("keydown", function(e){
+      if(adminWaiting) return; /* metiendo contraseña: sin historial */
       if(e.key === "ArrowUp" && history.length){
         e.preventDefault();
         histAt = histAt < 0 ? history.length - 1 : Math.max(0, histAt - 1);
@@ -10124,9 +10130,86 @@
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, " ").trim();
     }
+    /* ---- /helpadmin: la chuleta de gaboo ----
+       Pide contraseña (isoflama) y, si es correcta, revela
+       TODOS los códigos sin excepción: los de la terminal
+       con sus alias y los secretos de la página (toques,
+       cintas y rutas). La contraseña se escribe tapada,
+       no se guarda en el historial y /exit cancela. */
+    var adminWaiting = false;
+    function adminEnd(){
+      adminWaiting = false;
+      input.type = "text";
+      input.placeholder = "/help";
+    }
+    function adminAsk(){
+      adminWaiting = true;
+      input.type = "password";
+      input.placeholder = "contraseña…";
+      input.setAttribute("autocomplete", "off");
+      dNav();
+      say("<b>helpadmin.</b> mete la contraseña, gaboo. <b>/exit</b> para cancelar.");
+      input.focus();
+    }
+    function adminReveal(){
+      dGlitch();
+      say("<b>ACCESO CONCEDIDO.</b> todos los códigos, sin excepción. no se los digas a nadie jajaa:");
+      say("&nbsp;");
+      say("— <b>terminal</b> (el <b>?</b> de la esquina inferior izquierda; todo va con <b>/</b>, no importan mayúsculas ni acentos) —");
+      say("<b>/help</b> — la lista pública: solo revela /DESTROY y /veriso.");
+      say("<b>/helpadmin</b> — esta chuleta. contraseña: <b>isoflama</b> (o de una: <b>/helpadmin isoflama</b>).");
+      say("<b>/DESTROY</b> — navecita sobre la página principal: WASD/flechitas + click para destruirla entera (todo 100 de vida, la nave quita 10). ESC restaura. otra vez el código y se apaga.");
+      say("<b>/veriso</b> — la versión de la web: sube 1 con cada actualización publicada en github. va en la <b>" + CRIDD_VERISO + "</b>.");
+      say("<b>/RUSH</b> — directo a la oleada 20 de ISOFOBIA INVADERS con 10,000 criddpoints (mini rush de jefes).");
+      say("<b>/sk8</b> — directo contra TAVIO en ISOFOBIA INVADERS.");
+      say("<b>/sk9</b> — directo contra ESE PA NUEVE.");
+      say("<b>/sk10</b> — directo contra BREAD DURST.");
+      say("<b>/isofobia</b> — ISOFOBIA 8-bit suena en la página principal. otra vez y se apaga, vuelve suspense.");
+      say("<b>/invertir</b> — invierte los colores de toda la página. otra vez y vuelve.");
+      say("<b>/autism machine</b> — pantallazo azul: error 404, archivo de cridd clasificado, “autism machine leftovers, 2027…”. click o tecla para salir.");
+      say("<b>/8 bits</b> — toda la página y los minijuegos a 8 bits. alias: <b>/8 bit</b>, <b>/8bits</b>. otra vez y vuelve.");
+      say("<b>/WIN99</b> — la página vieja vieja tipo Windows XP. alias: <b>/win 99</b>, <b>/windows</b>, <b>/windows xp</b>, <b>/xp</b>. otra vez y vuelve.");
+      say("<b>/myspace</b> — perfil emo 2007: negro, rosa, cian y Comic Sans. alias: <b>/my space</b>, <b>/emo2007</b>, <b>/emo 2007</b>. otra vez y vuelve.");
+      say("<b>/exit</b> — cierra la terminal. alias: <b>/salir</b>, <b>/cerrar</b>. (ESC y picarle al fondo también cierran.)");
+      say("<b>/clear</b> — limpia la terminal. alias: <b>/limpiar</b>, <b>/cls</b>.");
+      say("los tres estilos (8 bits, WIN99, myspace) se excluyen entre sí: prender uno apaga el otro y el tema claro.");
+      say("&nbsp;");
+      say("— <b>secretos de la página</b> (sin terminal) —");
+      say("<b>5 toques al título CRIDD</b> de la portada — FLAPPY CRIDD secreto. también el puntito <b>·</b> del pie de página, o la ruta <b>#/secreto</b> (alias <b>#/flappy</b>).");
+      say("<b>3 toques a la foto de cualquier integrante</b> — ISOFOBIA SNAKE secreto. ruta: <b>#/snake</b>.");
+      say("<b>cinta “cridd memories”</b> en la página principal — la tele VHS de MTTS, año 2009. ruta: <b>#/memories</b> (alias <b>#/cridd-memories</b>).");
+      say("<b>cinta “isofobia”</b> de la portada — el videoclip oficial dentro de la tele VHS. ruta: <b>#/videoclip</b> (alias <b>#/video</b>).");
+      say("<b>botón “ver primer prototipo de cridd web”</b> al final — corpse romance in my space. ruta: <b>#/prototipo</b> (alias <b>#/my-space</b>).");
+      say("<b>mini botón sol/luna</b> — tema claro. se excluye con los estilos de la terminal.");
+      say("&nbsp;");
+      say("— <b>rutas directas</b> —");
+      say("<b>#/juego</b> — ISOFOBIA INVADERS. <b>#/cridd-tok</b> — CRIDD TOK (alias <b>#/tok</b>). y las secretas de arriba: <b>#/secreto</b>, <b>#/snake</b>, <b>#/memories</b>, <b>#/videoclip</b>, <b>#/prototipo</b>.");
+      say("&nbsp;");
+      say("eso es todo. TODO. si se te olvida otra vez, ya sabes: <b>/helpadmin</b> jajaa.");
+    }
     form.addEventListener("submit", function(e){
       e.preventDefault();
       var raw = input.value.trim();
+      /* esperando la contraseña de /helpadmin: lo que se
+         escriba es la contraseña, tapada y sin historial */
+      if(adminWaiting){
+        input.value = "";
+        var attempt = normalize(raw.replace(/^\//, ""));
+        if(attempt === "exit" || attempt === "salir" || attempt === "cancelar"){
+          adminEnd();
+          dClick();
+          say("helpadmin cancelado. los códigos siguen escondidos.");
+          return;
+        }
+        echo("••••••••");
+        if(attempt === "isoflama"){
+          adminEnd();
+          adminReveal();
+        }else{
+          reject("contraseña incorrecta. inténtalo otra vez, o <b>/exit</b> para cancelar.");
+        }
+        return;
+      }
       if(!raw){
         reject("escribe un comando primero. empieza con <b>/</b> — ej. <b>/help</b>");
         return;
@@ -10153,11 +10236,17 @@
         say("<b>/DESTROY</b> — saca la navecita y destruye toda la página principal. WASD o flechitas para moverte, click para disparar. todo tiene 100 de vida, tu nave quita 10. ESC restaura la página.");
         say("<b>/veriso</b> — te dice en qué versión va la web. cada actualización que se publica en github suma 1.");
         say("&nbsp;");
+      }else if(code === "helpadmin"){
+        adminAsk();
+      }else if(code.indexOf("helpadmin ") === 0){
+        /* de una: /helpadmin isoflama */
+        if(code.slice(10).trim() === "isoflama") adminReveal();
+        else reject("contraseña incorrecta. escribe <b>/helpadmin</b> y te la pido bien.");
       }else if(code === "veriso"){
         dNav();
         say("<b>veriso " + CRIDD_VERISO + "</b> — corpse romance in your.web va en la versión <b>" +
             CRIDD_VERISO + "</b>. cada actualización que se publica en github suma 1; la " +
-            CRIDD_VERISO + " convirtió CRIDD TOK en el buzón de noticias de gabriel y yafte: más publicaciones de los dos y forma de meter nuevas.");
+            CRIDD_VERISO + " es de mantenimiento interno: una chuleta escondida pa cuando a gaboo se le olviden los códigos jajaa.");
       }else if(code === "exit" || code === "salir" || code === "cerrar"){
         closeMenu();
         dClick();
