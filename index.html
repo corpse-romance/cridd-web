@@ -4927,7 +4927,15 @@
   var flapBgmState = document.getElementById("flapBgmState");
   var snakeBgmState = document.getElementById("snakeBgmState");
   var bgmWanted = false, bgmFade = null, bgmFadeTarget = null;
-  var BGM_VOL = 0.65; /* que sí se escuche en bocina de celular, sin tapar los soniditos */
+  var BGM_VOL = 0.5; /* minijuegos: un poco más bajita que antes (0.65), que se escuchaba muy fuerte */
+  var BGM_CODE_VOL = 0.65; /* código /isofobia en la principal: como estaba */
+  function bgmTargetVol(){
+    var h = location.hash;
+    var inGame = h === "#/juego" || h === "#juego" ||
+      h === "#/secreto" || h === "#secreto" || h === "#/flappy" ||
+      h === "#/snake" || h === "#snake";
+    return inGame ? BGM_VOL : BGM_CODE_VOL;
+  }
   if(bgm) bgm.volume = 0;
   function bgmSay(txt){
     if(bgmState) bgmState.textContent = txt;
@@ -4962,7 +4970,7 @@
       if(pr && pr.then) pr.then(function(){
         /* ya entró: que el volumen suba sí o sí, aunque un fade
            de salida se haya cruzado en el camino */
-        if(bgmWanted && soundOn) bgmFadeTo(BGM_VOL, false);
+        if(bgmWanted && soundOn) bgmFadeTo(bgmTargetVol(), false);
       }).catch(function(err){
         if(err && err.name === "AbortError") return; /* un pause() se cruzó; el siguiente toque reintenta */
         /* la cinta no cargó (red lenta o corte): se recarga y se
@@ -4982,9 +4990,9 @@
     }else if(bgm.volume < 0.05 && !bgmFade){
       /* sonando pero atorada en volumen cero (fade interrumpido):
          se levanta de golpe, sin esperar otro fade */
-      bgm.volume = BGM_VOL;
+      bgm.volume = bgmTargetVol();
     }
-    bgmFadeTo(BGM_VOL, false);
+    bgmFadeTo(bgmTargetVol(), false);
   }
   function bgmStop(){ /* sales de los juegos: se apaga suave */
     bgmWanted = false;
@@ -4998,8 +5006,8 @@
     bgm.addEventListener("playing", function(){
       bgmSay("♪ ISOFOBIA 8-bit sonando en loop");
       /* si entró con el volumen en cero, que suba sola */
-      if(bgmWanted && soundOn && bgm.volume < BGM_VOL)
-        bgmFadeTo(BGM_VOL, false);
+      if(bgmWanted && soundOn && bgm.volume < bgmTargetVol())
+        bgmFadeTo(bgmTargetVol(), false);
     });
     bgm.addEventListener("waiting", function(){
       if(bgmWanted && soundOn) bgmSay("♪ ISOFOBIA 8-bit: cargando la cinta…");
@@ -5112,7 +5120,7 @@
        y suspense entra en su lugar. Solo el código /isofobia
        la deja sonando aquí. */
     if(!isofobiaCodeOn) bgmStop();
-    else if(veniaDeTok) bgmPlay(); /* regresa la 8-bit del código */
+    else if(isofobiaCodeOn && (veniaDeTok || (bgm && !bgm.paused))) bgmPlay(); /* regresa la 8-bit del código, a su volumen de principal */
     suspensePlay();
   }
   if(suspense){
@@ -10719,6 +10727,9 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"1.5", name:"VOLUMEN 8-BIT", changes:[
+        "ISOFOBIA 8-bit un poco más bajita en los minijuegos, que se escuchaba muy fuerte JAJAJ."
+      ]},
       { version:"1.4", name:"ERA FUNDACIÓN Y TELEVISIONES POR ERA", changes:[
         "Era Fundación completa: 7 fotos recuperadas en el archivo.",
         "Cada era tiene su dispositivo: monitor CRT beige en Fundación, tele moderna plana en Isofobia y tele VHS en MTTS.",
