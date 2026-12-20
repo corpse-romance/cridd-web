@@ -870,6 +870,527 @@
   html.modo-8bits .tok-post-head b{font-size:.72rem;line-height:1.9}
   html.modo-8bits .tok-post-head span{font-size:.62rem;line-height:1.9}
 
+  /* ---- Código WIN99: la página VIEJA VIEJA, tipo Windows XP ----
+     Fondo Bliss, cada sección es una ventana con su barra azul,
+     el menú se vuelve barra de tareas abajo con botón de inicio
+     verde y todo el texto en Tahoma. Los minijuegos y CRIDD TOK
+     también quedan dentro de su ventana. Otra vez el código y
+     de vuelta al VHS. */
+  html.modo-win99{
+    --bg:#3a93d8; --bg2:#f5f4ec; --ink:#000; --dim:#444;
+    --green:#1a7a1a; --cyan:#0055e5; --red:#d40000; --line:#aca899;
+    --disp:Tahoma,Verdana,sans-serif;
+    --mono:Tahoma,Verdana,sans-serif;
+    --body:Tahoma,Verdana,sans-serif;
+  }
+  html.modo-win99 body{color:#000;
+    background:linear-gradient(180deg,#2f7fd0 0,#6db9ef 42%,#a8dcf7 62%,
+      #9ed65a 76%,#6db33f 88%,#4e9429 100%) fixed}
+  html.modo-win99 ::selection{background:#316ac5;color:#fff}
+  html.modo-win99 .scanlines,html.modo-win99 .vignette,
+  html.modo-win99 .tracking{display:none}
+  /* el menú: barra de tareas pegada abajo */
+  html.modo-win99 nav{top:auto;bottom:0;height:48px;padding-top:0;padding-bottom:0;
+    padding-right:clamp(.6rem,3vw,1.4rem);
+    background:linear-gradient(180deg,#245edb,#3f8cf3 9%,#245edb 18%,#245edb 92%,#1941a5);
+    box-shadow:0 -1px 6px rgba(0,0,0,.45)}
+  html.modo-win99 nav .brand{flex:none;color:#fff;font-style:italic;font-weight:700;
+    font-size:1rem;text-transform:none;letter-spacing:0;
+    margin-left:calc(-1 * clamp(1rem,4vw,2.5rem));
+    padding:.62rem 1.3rem .62rem 1rem;border-radius:0 14px 14px 0;
+    background:linear-gradient(180deg,#6fbf63,#3c873c 48%,#2f6f2f);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.55),2px 0 5px rgba(0,0,0,.35);
+    text-shadow:1px 1px 2px rgba(0,0,0,.55)}
+  html.modo-win99 nav .brand::before{content:"⊞ ";font-style:normal}
+  html.modo-win99 nav .brand em{color:#fff}
+  html.modo-win99 nav .links{gap:.45rem;font-size:.85rem;
+    text-transform:none;letter-spacing:0}
+  html.modo-win99 nav .links a{color:#fff;padding:.42rem .75rem;border-radius:3px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32)}
+  html.modo-win99 nav .links a:hover{background:rgba(255,255,255,.32);color:#fff}
+  /* la portada: una ventana de Internet Explorer */
+  html.modo-win99 .hero{margin:1rem clamp(.6rem,3vw,2.5rem) 1.2rem;
+    min-height:calc(100svh - 7.5rem);
+    border:1px solid #0831d9;border-radius:10px 10px 6px 6px;
+    box-shadow:2px 3px 18px rgba(0,0,0,.45)}
+  html.modo-win99 .hero::before{content:"CRIDD — Microsoft Internet Explorer";
+    position:absolute;top:0;left:0;right:0;z-index:4;height:34px;
+    display:flex;align-items:center;padding:0 1rem;
+    font-family:Tahoma,Verdana,sans-serif;font-size:.85rem;font-weight:700;color:#fff;
+    text-shadow:1px 1px 2px rgba(0,0,0,.6);border-radius:9px 9px 0 0;
+    background:linear-gradient(180deg,#0058e6,#3a93ff 4%,#288eff 6%,#127dff 10%,#036ffc 90%,#0262ee)}
+  html.modo-win99 .hero::after{background:linear-gradient(180deg,
+    rgba(0,0,0,.28),transparent 30%,transparent 55%,rgba(0,0,0,.74))}
+  html.modo-win99 .hud{top:3.1rem;color:#fff}
+  html.modo-win99 .kicker{color:#7dffb0;font-weight:700;letter-spacing:.18em}
+  html.modo-win99 h1.glitch{font-style:italic;font-weight:700;color:#fff;
+    font-size:clamp(4.2rem,17vw,12rem);letter-spacing:0;
+    text-shadow:3px 3px 0 rgba(0,0,0,.5)}
+  html.modo-win99 h1.glitch::before,html.modo-win99 h1.glitch::after{display:none}
+  html.modo-win99 .fullname{color:#fff;letter-spacing:.3em}
+  html.modo-win99 .tagline{color:#fff}
+  html.modo-win99 .tagline b{color:#7dffb0}
+  html.modo-win99 .music-hint{color:#d7ecdf}
+  /* botones XP: beige, borde azul oscuro, brillo naranja al pasar */
+  html.modo-win99 .btn{font-size:.88rem;font-weight:400;letter-spacing:0;
+    text-transform:none;color:#000;border:1px solid #003c74;border-radius:3px;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);backdrop-filter:none}
+  html.modo-win99 .btn:hover{transform:none;color:#000;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .btn.solid{color:#fff;font-weight:700;
+    text-shadow:1px 1px 2px rgba(0,0,0,.5);
+    background:linear-gradient(180deg,#6fbf63,#3c873c 48%,#2f6f2f)}
+  html.modo-win99 .btn.solid:hover{color:#fff;box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .btn.ghost{background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4);
+    color:#000;border-color:#003c74}
+  html.modo-win99 .btn.tok-cta{border-color:#003c74;color:#000}
+  html.modo-win99 .marquee{background:#ffffe1;border-block:1px solid #000;color:#000}
+  html.modo-win99 .marquee-track{font-size:.95rem;font-weight:700;
+    letter-spacing:.06em;text-transform:none}
+  /* cada sección, una ventana */
+  html.modo-win99 section,html.modo-win99 footer{position:relative;
+    width:calc(100% - clamp(1.2rem,6vw,5rem));max-width:1180px;
+    margin:1.6rem auto;padding:3.4rem clamp(1rem,4vw,2.4rem) 1.8rem;
+    background:#ece9d8;color:#000;border:1px solid #0831d9;
+    border-radius:10px 10px 6px 6px;box-shadow:2px 3px 16px rgba(0,0,0,.4)}
+  html.modo-win99 footer{margin-bottom:5.5rem}
+  html.modo-win99 .tok-page{max-width:880px}
+  html.modo-win99 section::before,html.modo-win99 footer::before{content:"";
+    position:absolute;top:0;left:0;right:0;height:34px;border-radius:9px 9px 0 0;
+    background:linear-gradient(180deg,#0058e6,#3a93ff 4%,#288eff 6%,#127dff 10%,#036ffc 90%,#0262ee)}
+  html.modo-win99 section::after,html.modo-win99 footer::after{content:"_  □  ✕";
+    position:absolute;top:.42rem;right:.85rem;z-index:2;color:#fff;
+    font-size:.8rem;font-weight:700;letter-spacing:.3em;
+    text-shadow:1px 1px 2px rgba(0,0,0,.6)}
+  html.modo-win99 .sec-label{position:absolute;top:.52rem;left:1rem;z-index:2;
+    margin:0;color:#fff;font-size:.85rem;font-weight:700;
+    letter-spacing:.02em;text-transform:none;
+    max-width:calc(100% - 6.5rem);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;
+    text-shadow:1px 1px 2px rgba(0,0,0,.6)}
+  @media(max-width:640px){
+    html.modo-win99 nav .brand{font-size:.9rem;padding:.55rem .85rem .55rem .7rem}
+    html.modo-win99 nav .links{gap:.3rem;font-size:.75rem}
+    html.modo-win99 nav .links a{padding:.38rem .45rem}
+    html.modo-win99 nav .links a:nth-child(7){display:none}
+  }
+  html.modo-win99 .sec-label::before{content:"▣  ";color:#fff}
+  html.modo-win99 h2{font-weight:700;font-size:clamp(2rem,6vw,3.4rem);
+    color:#003399;text-transform:none;letter-spacing:0}
+  html.modo-win99 .lede,html.modo-win99 .member .bio,
+  html.modo-win99 .booking p,html.modo-win99 .manifesto .sub,
+  html.modo-win99 .game-status{color:#111}
+  html.modo-win99 .lede b,html.modo-win99 .booking p b{color:#000}
+  html.modo-win99 .manifesto{background:#ece9d8}
+  html.modo-win99 .manifesto .inner{max-width:none}
+  html.modo-win99 .manifesto .lead-p{color:#111}
+  html.modo-win99 .manifesto .lead-p b{color:var(--green)}
+  html.modo-win99 .track{background:#fff;border:1px solid #aca899;
+    box-shadow:inset 1px 1px 3px rgba(0,0,0,.12)}
+  html.modo-win99 .track .cover{transform:none;
+    box-shadow:3px 3px 8px rgba(0,0,0,.35)}
+  html.modo-win99 .track .cover:hover{transform:none;
+    box-shadow:3px 3px 8px rgba(0,0,0,.35)}
+  html.modo-win99 .track .num{text-shadow:1px 1px 3px #000}
+  html.modo-win99 .track h3{font-weight:700;color:#000}
+  html.modo-win99 .track p{color:#333}
+  html.modo-win99 .platforms span,html.modo-win99 .platforms a{
+    color:#000;border:1px solid #003c74;border-radius:3px;text-transform:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .platforms span b,html.modo-win99 .platforms a b{color:#000}
+  html.modo-win99 .platforms a:hover{transform:none;color:#000;border-color:#003c74;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .platforms a:hover b{color:#000}
+  html.modo-win99 .files{background:#fff;border:1px solid #7f9db9}
+  html.modo-win99 .files li{border-bottom:1px solid #e3e0d5}
+  html.modo-win99 .files button{color:#000;font-size:.9rem}
+  html.modo-win99 .files button:hover{background:#316ac5;color:#fff}
+  html.modo-win99 .files button:hover *{color:#fff}
+  html.modo-win99 .files .fname{color:#333;letter-spacing:.06em}
+  html.modo-win99 .files li.open .fname{color:#000}
+  html.modo-win99 .files .fmsg{color:var(--green)}
+  html.modo-win99 .hint,html.modo-win99 .tv-hint,
+  html.modo-win99 .secret-note,html.modo-win99 .game-keys{color:#555}
+  html.modo-win99 .mtts-img{border:1px solid #aca899}
+  html.modo-win99 .mtts-img figcaption{background:rgba(236,233,216,.94);
+    color:#000;letter-spacing:.04em;text-transform:none}
+  html.modo-win99 .member .photo{border:6px solid #fff;
+    box-shadow:2px 2px 8px rgba(0,0,0,.35)}
+  html.modo-win99 .member .photo img{filter:none}
+  html.modo-win99 .member .tag{background:#ece9d8;color:#000;
+    border:1px solid #aca899;letter-spacing:.04em;text-transform:none}
+  html.modo-win99 .member h3{font-weight:700;color:#000;text-transform:none;
+    font-size:clamp(1.7rem,4.5vw,2.6rem)}
+  html.modo-win99 .member .role{letter-spacing:.06em;text-transform:none}
+  html.modo-win99 .member .extra{background:#ffffe1;border:1px dashed #aca899;color:#000}
+  html.modo-win99 .member .ig{color:#000;border:1px solid #003c74;border-radius:3px;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .member .ig:hover{transform:none;color:#000;border-color:#003c74;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .setlist li{border-bottom:1px solid #d4d0c8;color:#000}
+  html.modo-win99 .booking{background:#ffffe1;border:1px solid #000;border-radius:8px}
+  html.modo-win99 .tape-link img{filter:drop-shadow(4px 6px 8px rgba(0,0,0,.45))}
+  html.modo-win99 .handle{font-weight:700;color:#0055e5;text-decoration:underline;
+    text-transform:none;font-size:clamp(1.5rem,5vw,2.8rem)}
+  html.modo-win99 .handle:hover{color:#d40000;text-shadow:none}
+  html.modo-win99 .foot-meta{border-top:1px solid #aca899;color:#555;
+    letter-spacing:.02em;text-transform:none}
+  /* subpáginas y minijuegos dentro de su ventana */
+  html.modo-win99 .game-page-bar{border-bottom:1px solid #0831d9;backdrop-filter:none;
+    background:linear-gradient(180deg,#0058e6,#3a93ff 4%,#288eff 6%,#127dff 10%,#036ffc 90%,#0262ee)}
+  html.modo-win99 .back-link{color:#000;border:1px solid #003c74;border-radius:3px;
+    letter-spacing:0;text-transform:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .back-link:hover{transform:none;border-color:#003c74;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .game-page-brand{color:#fff;text-transform:none}
+  html.modo-win99 .game-page-brand em{color:#b6ffb6}
+  html.modo-win99 .game-wrap{background:#ece9d8;border:1px solid #aca899;
+    box-shadow:2px 3px 12px rgba(0,0,0,.35)}
+  html.modo-win99 .game-hud,html.modo-win99 .ship-colors{background:#ece9d8;
+    border-bottom:1px solid #aca899;color:#000;
+    letter-spacing:.02em;text-transform:none}
+  html.modo-win99 .ship-color{color:#000;border:1px solid #003c74;border-radius:3px;
+    letter-spacing:0;text-transform:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .ship-color:hover{transform:none;color:#000;border-color:#003c74}
+  html.modo-win99 .ship-color.selected{color:#000;border-color:#003c74;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4);
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .game-start{color:#fff;border:1px solid #003c74;border-radius:3px;
+    letter-spacing:0;text-transform:none;text-shadow:1px 1px 2px rgba(0,0,0,.5);
+    background:linear-gradient(180deg,#6fbf63,#3c873c 48%,#2f6f2f)}
+  html.modo-win99 .game-start:hover{transform:none;box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .game-status{background:#ece9d8;border-top:1px solid #aca899}
+  html.modo-win99 .game-controls button,html.modo-win99 .flap-controls button,
+  html.modo-win99 .snake-controls button{color:#000;border:1px solid #003c74;
+    border-radius:3px;letter-spacing:.04em;text-transform:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .game-controls .fire{color:#d40000;border-color:#003c74}
+  html.modo-win99 .game-controls button:active,html.modo-win99 .game-controls button.held,
+  html.modo-win99 .flap-controls button:active,
+  html.modo-win99 .snake-controls button:active{color:#000;background:#d8d0c4;
+    border-color:#003c74;box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .records-cta{background:#ffffe1;border:1px solid #000;
+    border-radius:8px;box-shadow:none}
+  html.modo-win99 .records-cta p{color:#000}
+  /* CRIDD TOK en ventana XP */
+  html.modo-win99 .tok-window{background:#ece9d8;color:#000;
+    border:1px solid #0831d9;border-radius:10px 10px 6px 6px;
+    box-shadow:2px 3px 14px rgba(0,0,0,.4)}
+  html.modo-win99 .tok-chrome{color:#fff;border-bottom:1px solid #0831d9;
+    letter-spacing:.02em;
+    background:linear-gradient(180deg,#0058e6,#3a93ff 4%,#288eff 6%,#127dff 10%,#036ffc 90%,#0262ee)}
+  html.modo-win99 .tok-chrome b{color:#fff;text-transform:none;letter-spacing:.02em}
+  html.modo-win99 .tok-chrome .tok-open{color:#b6ffb6}
+  html.modo-win99 .tok-profile,html.modo-win99 .tok-tabs{background:#ece9d8}
+  html.modo-win99 .tok-avatar{border-color:#ece9d8}
+  html.modo-win99 .tok-name{font-weight:700;color:#000}
+  html.modo-win99 .tok-sub{color:#333}
+  html.modo-win99 .tok-actions a{border-radius:3px;border:1px solid #003c74}
+  html.modo-win99 .tok-actions .tok-listen{color:#000;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .tok-tabs{border-top:1px solid #aca899}
+  html.modo-win99 .tok-tabs a,html.modo-win99 .tok-tabs .tok-tab-on{
+    color:#003399;border-radius:3px 3px 0 0}
+  html.modo-win99 .tok-tabs a:hover{background:#f5f4ec;color:#000}
+  html.modo-win99 .tok-tabs .tok-tab-on{color:#000;background:#fff;
+    border:1px solid #aca899;border-bottom-color:#fff}
+  html.modo-win99 .tok-tabs .tok-tab-on::after{display:none}
+  html.modo-win99 .tok-card{background:#fff;border:1px solid #aca899;border-radius:4px}
+  html.modo-win99 .tok-post-head b{color:#000}
+  html.modo-win99 .tok-post-head span{color:#555}
+  html.modo-win99 .tok-post-text{color:#111}
+  html.modo-win99 .tok-post-text b{color:#000}
+  html.modo-win99 .tok-sign-title{font-weight:700;color:#000}
+  html.modo-win99 .tok-sign-title em{color:#0055e5}
+  html.modo-win99 .tok-de{background:#ffffe1;border:1px dashed #aca899}
+  html.modo-win99 .tok-de .tok-de-label{color:#0055e5;letter-spacing:.02em}
+  html.modo-win99 .tok-de p{color:#333}
+  html.modo-win99 .tok-de p b{color:#000}
+  html.modo-win99 .tok-loading{color:#555}
+  /* la ranurita y el sonido, flotando sobre la barra de tareas */
+  html.modo-win99 .code-slot{bottom:56px;width:48px;height:48px;padding:0;
+    color:#003399;border:1px solid #003c74;border-radius:3px;text-shadow:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4);
+    box-shadow:2px 2px 6px rgba(0,0,0,.35)}
+  html.modo-win99 .code-slot::after{display:none}
+  html.modo-win99 .code-slot:hover,html.modo-win99 .code-slot:focus-visible{
+    transform:none;border-color:#003c74;color:#003399;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .code-slot.open{color:#d40000;border-color:#003c74;text-shadow:none}
+  html.modo-win99 .code-menu{bottom:114px;padding-top:2.7rem;background:#ece9d8;
+    border:1px solid #0831d9;border-radius:10px 10px 6px 6px;
+    box-shadow:2px 3px 14px rgba(0,0,0,.45)}
+  html.modo-win99 .code-menu::before{content:"";position:absolute;top:0;left:0;right:0;
+    height:34px;border-radius:9px 9px 0 0;
+    background:linear-gradient(180deg,#0058e6,#3a93ff 4%,#288eff 6%,#127dff 10%,#036ffc 90%,#0262ee)}
+  html.modo-win99 .code-title{position:absolute;top:.52rem;left:1rem;z-index:2;
+    margin:0;color:#fff;font-size:.85rem;letter-spacing:.02em;text-transform:none;
+    text-shadow:1px 1px 2px rgba(0,0,0,.6)}
+  html.modo-win99 .code-label{color:#000;letter-spacing:0}
+  html.modo-win99 .code-input{background:#fff;border:1px solid #7f9db9;color:#000;
+    caret-color:#000}
+  html.modo-win99 .code-input::placeholder{color:#999}
+  html.modo-win99 .code-input:focus{border-color:#0055e5;box-shadow:none}
+  html.modo-win99 .code-go{color:#000;border:1px solid #003c74;border-radius:3px;
+    letter-spacing:0;text-transform:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .code-go:hover{transform:none;box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .code-msg{color:#111}
+  html.modo-win99 .code-msg.bad{color:#d40000}
+  html.modo-win99 .code-hint{color:#555;letter-spacing:0}
+  html.modo-win99 .sound-toggle{top:auto;
+    bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    color:#000;border:1px solid #003c74;border-radius:3px;letter-spacing:0;
+    text-transform:none;backdrop-filter:none;
+    background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4);
+    box-shadow:2px 2px 6px rgba(0,0,0,.35)}
+  html.modo-win99 .sound-toggle:hover{transform:none;border-color:#003c74;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-win99 .sound-toggle.off{color:#777;border-color:#003c74;box-shadow:none}
+  html.modo-win99 .sound-toggle.off:hover{border-color:#003c74;color:#777;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+
+  /* ---- Código MYSPACE: perfil emo 2007 ----
+     Negro con estrellitas, rosa y cian, Comic Sans con sombra
+     de brillitos, bordes punteados y Verdana chiquita. add me!!
+     Otra vez el código y de vuelta al VHS. */
+  html.modo-myspace{
+    --bg:#000; --bg2:#0d0d0d; --ink:#fff; --dim:#ccc;
+    --green:#ff2e9a; --cyan:#00e5ff; --red:#ff004c; --line:#ff2e9a;
+    --disp:"Comic Sans MS","Chalkboard SE","Comic Neue",cursive;
+    --mono:Verdana,Geneva,sans-serif;
+    --body:Verdana,Geneva,sans-serif;
+  }
+  html.modo-myspace body{font-size:14px;background-color:#000;
+    background-image:
+      radial-gradient(1.5px 1.5px at 24px 36px,#fff 50%,transparent 51%),
+      radial-gradient(1px 1px at 130px 90px,#ff9ecf 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 70px 150px,#9beaff 50%,transparent 51%),
+      radial-gradient(1px 1px at 170px 180px,#fff 50%,transparent 51%),
+      radial-gradient(700px 340px at 50% -60px,rgba(255,46,154,.28),transparent 65%);
+    background-size:200px 200px,200px 200px,200px 200px,200px 200px,100% 100%;
+    background-attachment:fixed}
+  html.modo-myspace ::selection{background:#ff2e9a;color:#000}
+  html.modo-myspace .scanlines{opacity:.22}
+  html.modo-myspace nav{background:#000;border-bottom:2px solid #ff2e9a}
+  html.modo-myspace nav .brand{color:#ff2e9a;text-transform:none}
+  html.modo-myspace nav .brand em{color:#00e5ff}
+  html.modo-myspace nav .links{font-size:.72rem;letter-spacing:.06em}
+  html.modo-myspace nav .links a{color:#fff}
+  html.modo-myspace nav .links a:hover{color:#00e5ff;text-decoration:underline}
+  html.modo-myspace .hero{border-bottom:2px dashed #ff2e9a}
+  html.modo-myspace .hero-bg{filter:saturate(1.45) hue-rotate(-18deg) contrast(1.1)}
+  html.modo-myspace .hud{color:#ff9ecf}
+  html.modo-myspace .kicker{font-weight:700;letter-spacing:.14em}
+  html.modo-myspace h1.glitch{color:#fff;letter-spacing:0;
+    font-size:clamp(4rem,18vw,13rem);
+    text-shadow:3px 3px 0 #ff2e9a,-3px -3px 0 #00e5ff,0 0 28px rgba(255,46,154,.85)}
+  html.modo-myspace h1.glitch::before,html.modo-myspace h1.glitch::after{display:none}
+  html.modo-myspace .fullname{color:#00e5ff;letter-spacing:.3em}
+  html.modo-myspace .tagline{color:#fff}
+  html.modo-myspace .music-hint{color:#ff9ecf}
+  html.modo-myspace .btn{font-size:.8rem;letter-spacing:.04em;color:#fff;
+    border:2px solid #ff2e9a;background:#000;box-shadow:4px 4px 0 #00e5ff;
+    backdrop-filter:none}
+  html.modo-myspace .btn:hover{transform:translate(-2px,-2px);
+    background:#ff2e9a;color:#000;box-shadow:6px 6px 0 #00e5ff}
+  html.modo-myspace .btn.solid{background:#ff2e9a;color:#000}
+  html.modo-myspace .btn.solid:hover{background:#00e5ff;color:#000;
+    box-shadow:6px 6px 0 #ff2e9a}
+  html.modo-myspace .btn.ghost{background:rgba(0,0,0,.72);color:#fff;
+    border-color:#00e5ff;box-shadow:4px 4px 0 #ff2e9a}
+  html.modo-myspace .btn.ghost:hover{background:#00e5ff;color:#000;
+    border-color:#00e5ff;box-shadow:6px 6px 0 #ff2e9a}
+  html.modo-myspace .btn.tok-cta{border-color:#ff2e9a;color:#fff}
+  html.modo-myspace .marquee{background:#ff2e9a;border-block:2px solid #000}
+  html.modo-myspace .marquee-track{color:#000;font-size:1rem;letter-spacing:.08em}
+  html.modo-myspace .marquee-track .g{color:#000}
+  html.modo-myspace .marquee-track .c{color:#fff}
+  html.modo-myspace .marquee-track .r{color:#6a00ff}
+  html.modo-myspace section{max-width:980px}
+  html.modo-myspace .sec-label{color:#ff2e9a;font-weight:700;letter-spacing:.14em}
+  html.modo-myspace .sec-label::before{content:"★ ";color:#00e5ff;
+    animation:myspaceBlink 1.1s steps(1) infinite}
+  @keyframes myspaceBlink{0%,60%{opacity:1}61%,100%{opacity:.2}}
+  html.modo-myspace h2{color:#ff2e9a;font-size:clamp(2.2rem,7vw,4rem);
+    letter-spacing:0;text-shadow:2px 2px 0 #00e5ff}
+  html.modo-myspace .lede,html.modo-myspace .member .bio,
+  html.modo-myspace .booking p,html.modo-myspace .manifesto .sub,
+  html.modo-myspace .game-status{color:#eee}
+  html.modo-myspace .lede b,html.modo-myspace .booking p b{color:#00e5ff}
+  html.modo-myspace .track{background:#111;border:2px solid #ff2e9a;
+    box-shadow:8px 8px 0 rgba(0,229,255,.55)}
+  html.modo-myspace .track .cover{transform:rotate(-2deg);
+    box-shadow:6px 6px 0 #ff2e9a,-4px -4px 0 #00e5ff}
+  html.modo-myspace .track .cover:hover{transform:rotate(0);
+    box-shadow:8px 8px 0 #00e5ff,-4px -4px 0 #ff2e9a}
+  html.modo-myspace .track .num{color:#ff2e9a;text-shadow:2px 2px 0 #000}
+  html.modo-myspace .track h3{color:#ff2e9a;text-shadow:2px 2px 0 #00e5ff}
+  html.modo-myspace .track p{color:#ddd}
+  html.modo-myspace .platforms span,html.modo-myspace .platforms a{
+    color:#fff;border:2px solid #ff2e9a;background:#000}
+  html.modo-myspace .platforms span b,html.modo-myspace .platforms a b{color:#00e5ff}
+  html.modo-myspace .platforms a:hover{transform:translate(-2px,-2px);
+    background:#ff2e9a;color:#000;border-color:#ff2e9a;box-shadow:4px 4px 0 #00e5ff}
+  html.modo-myspace .platforms a:hover b{color:#000}
+  html.modo-myspace .files{border-top:2px dashed #ff2e9a}
+  html.modo-myspace .files li{border-bottom:1px dashed #444}
+  html.modo-myspace .files button{color:#fff;font-size:.85rem}
+  html.modo-myspace .files button:hover{background:#1a0010}
+  html.modo-myspace .files .fname{color:#ff9ecf;letter-spacing:.1em}
+  html.modo-myspace .files li.open .fname{color:#fff}
+  html.modo-myspace .files .fmsg{color:#00e5ff}
+  html.modo-myspace .hint,html.modo-myspace .tv-hint,
+  html.modo-myspace .secret-note,html.modo-myspace .game-keys{color:#ff9ecf}
+  html.modo-myspace .mtts-img{border:2px solid #ff2e9a;
+    box-shadow:8px 8px 0 rgba(0,229,255,.5)}
+  html.modo-myspace .mtts-img figcaption{color:#ff9ecf;letter-spacing:.06em}
+  html.modo-myspace .manifesto{border-block:2px dashed #ff2e9a;background:
+    radial-gradient(700px 320px at 15% 0%,rgba(255,46,154,.18),transparent 60%),
+    radial-gradient(700px 320px at 90% 100%,rgba(0,229,255,.14),transparent 60%),#000}
+  html.modo-myspace .manifesto .inner{max-width:980px}
+  html.modo-myspace .manifesto h2 .r{color:#00e5ff}
+  html.modo-myspace .manifesto .lead-p{color:#fff}
+  html.modo-myspace #integrantes h2::after{content:" ★ top 2 ★";
+    font-size:.45em;color:#00e5ff;text-shadow:none;vertical-align:middle}
+  html.modo-myspace .member .photo{border:2px solid #ff2e9a}
+  html.modo-myspace .member .photo img{filter:saturate(1.3) contrast(1.12)}
+  html.modo-myspace .member .tag{background:#000;color:#fff;
+    border:1px solid #ff2e9a;letter-spacing:.08em}
+  html.modo-myspace .member h3{color:#fff;text-transform:none;
+    text-shadow:2px 2px 0 #ff2e9a}
+  html.modo-myspace .member .role{letter-spacing:.1em}
+  html.modo-myspace .member .extra{border:1px dashed #00e5ff;color:#fff;
+    background:rgba(0,229,255,.08)}
+  html.modo-myspace .member .ig{color:#fff;border:2px solid #ff2e9a;background:#000}
+  html.modo-myspace .member .ig:hover{transform:translate(-2px,-2px);
+    background:#ff2e9a;color:#000;border-color:#ff2e9a;box-shadow:4px 4px 0 #00e5ff}
+  html.modo-myspace .member:nth-child(2) .ig:hover{background:#00e5ff;
+    border-color:#00e5ff;box-shadow:4px 4px 0 #ff2e9a}
+  html.modo-myspace .setlist li{border-bottom:1px dashed #444;color:#fff}
+  html.modo-myspace .setlist .artist{color:#aaa}
+  html.modo-myspace .setlist li.own{color:#00e5ff}
+  html.modo-myspace .setlist li.own .artist{color:#00e5ff}
+  html.modo-myspace .booking{background:#111;border:2px dashed #ff2e9a}
+  html.modo-myspace .tape-link img{
+    filter:brightness(.9) drop-shadow(6px 8px 0 rgba(255,46,154,.45))}
+  html.modo-myspace footer{max-width:980px}
+  html.modo-myspace .handle{color:#ff2e9a;text-transform:none;
+    font-size:clamp(1.6rem,6vw,3.4rem);text-shadow:3px 3px 0 #00e5ff}
+  html.modo-myspace .handle:hover{color:#00e5ff;text-shadow:3px 3px 0 #ff2e9a}
+  html.modo-myspace .foot-meta{border-top:2px dashed #ff2e9a;color:#ff9ecf;
+    letter-spacing:.06em}
+  html.modo-myspace .game-page-bar{background:#000;
+    border-bottom:2px solid #ff2e9a;backdrop-filter:none}
+  html.modo-myspace .back-link{color:#fff;border:2px solid #ff2e9a;background:#000;
+    letter-spacing:.04em}
+  html.modo-myspace .back-link:hover{transform:translate(-2px,-2px);
+    background:#ff2e9a;color:#000;border-color:#ff2e9a;box-shadow:4px 4px 0 #00e5ff}
+  html.modo-myspace .game-page-brand{color:#ff9ecf}
+  html.modo-myspace .game-wrap{background:#000;border:2px solid #ff2e9a;
+    box-shadow:8px 8px 0 rgba(0,229,255,.5)}
+  html.modo-myspace .game-hud,html.modo-myspace .ship-colors{background:#111;
+    border-bottom:2px solid #ff2e9a;color:#ddd;letter-spacing:.05em}
+  html.modo-myspace .ship-color{color:#ddd;border:1px solid #555;background:#000;
+    letter-spacing:.04em}
+  html.modo-myspace .ship-color:hover{color:#fff;border-color:#ff2e9a}
+  html.modo-myspace .ship-color.selected{color:#fff;border-color:#ff2e9a;
+    background:#1a0010;box-shadow:3px 3px 0 #ff2e9a}
+  html.modo-myspace .game-start{background:#ff2e9a;color:#000;
+    border:2px solid #ff2e9a;letter-spacing:.06em}
+  html.modo-myspace .game-start:hover{transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 #00e5ff}
+  html.modo-myspace .game-status{background:#111;border-top:2px solid #ff2e9a}
+  html.modo-myspace .game-status b{color:#00e5ff}
+  html.modo-myspace .game-controls button,html.modo-myspace .flap-controls button,
+  html.modo-myspace .snake-controls button{color:#fff;border:2px solid #ff2e9a;
+    background:#000;letter-spacing:.06em}
+  html.modo-myspace .game-controls .fire{color:#ff8fab;border-color:#ff004c}
+  html.modo-myspace .game-controls button:active,html.modo-myspace .game-controls button.held,
+  html.modo-myspace .flap-controls button:active,
+  html.modo-myspace .snake-controls button:active{background:#ff2e9a;color:#000;
+    border-color:#ff2e9a}
+  html.modo-myspace .records-cta{background:#111;border:2px dashed #00e5ff;
+    box-shadow:6px 6px 0 rgba(255,46,154,.5)}
+  html.modo-myspace .records-cta p{color:#fff}
+  html.modo-myspace .tok-window{background:#000;color:#fff;
+    border:2px solid #ff2e9a;border-radius:0;box-shadow:8px 8px 0 rgba(0,229,255,.5)}
+  html.modo-myspace .tok-chrome{background:#111;border-bottom:2px solid #ff2e9a;
+    color:#ff9ecf;letter-spacing:.05em}
+  html.modo-myspace .tok-chrome b{color:#ff2e9a}
+  html.modo-myspace .tok-chrome .tok-open{color:#00e5ff}
+  html.modo-myspace .tok-profile,html.modo-myspace .tok-tabs{background:#0d0d0d}
+  html.modo-myspace .tok-avatar{border-color:#ff2e9a;border-radius:0}
+  html.modo-myspace .tok-name{color:#ff2e9a;text-shadow:2px 2px 0 #00e5ff}
+  html.modo-myspace .tok-sub{color:#ccc}
+  html.modo-myspace .tok-sub b{color:#00e5ff}
+  html.modo-myspace .tok-actions a{border-radius:0}
+  html.modo-myspace .tok-actions .tok-follow{background:#ff2e9a;color:#000}
+  html.modo-myspace .tok-actions .tok-listen{background:#222;color:#fff;
+    border:1px solid #00e5ff}
+  html.modo-myspace .tok-tabs{border-top:1px solid #333}
+  html.modo-myspace .tok-tabs a,html.modo-myspace .tok-tabs .tok-tab-on{
+    color:#ccc;border-radius:0}
+  html.modo-myspace .tok-tabs a:hover{background:#1a0010;color:#fff}
+  html.modo-myspace .tok-tabs .tok-tab-on{color:#ff2e9a}
+  html.modo-myspace .tok-tabs .tok-tab-on::after{background:#ff2e9a}
+  html.modo-myspace .tok-card{background:#111;border:1px solid #333;border-radius:0}
+  html.modo-myspace .tok-post-head img,html.modo-myspace .tok-you{border-radius:0}
+  html.modo-myspace .tok-you{background:#ff2e9a;color:#000}
+  html.modo-myspace .tok-post-head b{color:#fff}
+  html.modo-myspace .tok-post-head span{color:#aaa}
+  html.modo-myspace .tok-post-head span .pin{color:#ff2e9a}
+  html.modo-myspace .tok-post-text{color:#eee}
+  html.modo-myspace .tok-sign-title{color:#fff;text-shadow:2px 2px 0 #ff2e9a}
+  html.modo-myspace .tok-sign-title em{color:#00e5ff}
+  html.modo-myspace .tok-de{background:#0d0d0d;border:1px dashed #00e5ff}
+  html.modo-myspace .tok-de .tok-de-label{color:#ff2e9a}
+  html.modo-myspace .tok-de p{color:#ccc}
+  html.modo-myspace .tok-de p b{color:#fff}
+  html.modo-myspace .tok-loading{color:#aaa}
+  html.modo-myspace .tok-loading b{color:#00e5ff}
+  html.modo-myspace .code-slot{color:#ff2e9a;background:#000;
+    border:2px solid #ff2e9a;border-bottom:0;border-radius:0;
+    text-shadow:2px 2px 0 rgba(0,229,255,.7);
+    box-shadow:4px 0 0 rgba(0,229,255,.5)}
+  html.modo-myspace .code-slot::after{border-color:#ff2e9a;
+    box-shadow:inset 0 1px 3px #000,0 1px 0 rgba(255,46,154,.4)}
+  html.modo-myspace .code-slot:hover,html.modo-myspace .code-slot:focus-visible{
+    border-color:#00e5ff;color:#00e5ff}
+  html.modo-myspace .code-slot.open{border-color:#00e5ff;color:#00e5ff;
+    text-shadow:2px 2px 0 rgba(255,46,154,.7)}
+  html.modo-myspace .code-menu{background:#000;border:2px solid #ff2e9a;
+    box-shadow:6px 6px 0 rgba(0,229,255,.55)}
+  html.modo-myspace .code-title{color:#ff2e9a;letter-spacing:.08em}
+  html.modo-myspace .code-label{color:#ff9ecf}
+  html.modo-myspace .code-input{background:#111;border:2px solid #ff2e9a;
+    color:#fff;caret-color:#ff2e9a}
+  html.modo-myspace .code-input::placeholder{color:#666}
+  html.modo-myspace .code-input:focus{border-color:#00e5ff;
+    box-shadow:3px 3px 0 rgba(255,46,154,.55)}
+  html.modo-myspace .code-go{background:#ff2e9a;color:#000;border:2px solid #ff2e9a;
+    letter-spacing:.05em}
+  html.modo-myspace .code-go:hover{transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 #00e5ff}
+  html.modo-myspace .code-msg{color:#fff}
+  html.modo-myspace .code-msg b{color:#ff2e9a}
+  html.modo-myspace .code-msg.bad{color:#ff8fab}
+  html.modo-myspace .code-hint{color:#aaa}
+  html.modo-myspace .sound-toggle{color:#ff2e9a;background:#000;
+    border:2px solid #ff2e9a;letter-spacing:.06em;backdrop-filter:none;
+    box-shadow:4px 4px 0 rgba(0,229,255,.5)}
+  html.modo-myspace .sound-toggle:hover{transform:translate(-2px,-2px);
+    border-color:#ff2e9a;box-shadow:6px 6px 0 rgba(0,229,255,.6)}
+  html.modo-myspace .sound-toggle.off{color:#888;border-color:#444;box-shadow:none}
+  html.modo-myspace .sound-toggle.off:hover{border-color:#ff004c;color:#ff8fab;
+    box-shadow:none}
+  @media(prefers-reduced-motion:reduce){
+    html.modo-myspace .sec-label::before{animation:none}
+  }
+
   @media(prefers-reduced-motion:reduce){
     .back-link{transition:none}
     html{scroll-behavior:auto}
@@ -955,7 +1476,6 @@
       <a class="btn solid" href="https://www.youtube.com/watch?v=PQdSEPUoGwg" target="_blank" rel="noopener">▶ Ver ISOFOBIA</a>
       <a class="btn ghost" href="https://www.instagram.com/corpse_romance_in_decay/" target="_blank" rel="noopener">@corpse_romance_in_decay</a>
       <a class="btn ghost" href="#/juego">▶ ISOFOBIA INVADERS</a>
-      <a class="btn ghost tok-cta" href="#/cridd-tok">✎ CRIDD TOK · deja tu firma</a>
     </div>
     <p class="music-hint" id="musicHint">// toca en cualquier lado y entra la canción de fondo ♪</p>
   </div>
@@ -4123,7 +4643,13 @@
        8 bits        → toda la estética de la página Y los
                        minijuegos a 8 bits (canvas pixelado,
                        paleta de consola, fuente pixel)
-     No importan mayúsculas ni acentos. */
+       WIN99         → la página VIEJA VIEJA tipo Windows XP:
+                       ventanas azules, barra de tareas abajo,
+                       fondo Bliss y Tahoma en todo
+       myspace       → perfil emo 2007: negro con estrellitas,
+                       rosa y cian, Comic Sans y brillitos
+     Los tres estilos se excluyen entre sí: prender uno apaga
+     el otro. No importan mayúsculas ni acentos. */
   (function(){
     var slot = document.getElementById("codeSlot");
     var mark = document.getElementById("codeSlotMark");
@@ -4279,16 +4805,45 @@
       }else if(code === "autism machine"){
         input.value = "";
         openBsod();
-      }else if(code === "8 bits" || code === "8 bit"){
+      }else if(code === "8 bits" || code === "8 bit" ||
+               code === "win99" || code === "win 99" ||
+               code === "windows" || code === "windows xp" ||
+               code === "xp" ||
+               code === "myspace" || code === "my space" ||
+               code === "emo2007" || code === "emo 2007"){
         input.value = "";
-        var on = document.documentElement.classList.toggle("modo-8bits");
-        /* los minijuegos se enteran y se redibujan ya pixelados
-           (o ya normales), aunque estén en pausa */
-        window.dispatchEvent(new Event("cridd-8bits"));
-        if(on) sfxArp(659.25); else sfxNav();
-        say(on
-          ? "<b>modo 8 bits.</b> la página y los minijuegos en modo cartucho. sopla el cartucho si algo se ve raro. otra vez el código y vuelve."
-          : "de vuelta al VHS. los píxeles se fueron a dormir.");
+        /* los tres estilos se excluyen: prender uno apaga el
+           otro, y meter el mismo código otra vez lo apaga */
+        var cls = (code === "8 bits" || code === "8 bit") ? "modo-8bits"
+          : (code === "myspace" || code === "my space" ||
+             code === "emo2007" || code === "emo 2007") ? "modo-myspace"
+          : "modo-win99";
+        var root = document.documentElement;
+        var was8 = root.classList.contains("modo-8bits");
+        var on = !root.classList.contains(cls);
+        ["modo-8bits","modo-win99","modo-myspace"].forEach(function(c){
+          root.classList.toggle(c, on && c === cls);
+        });
+        /* los minijuegos se enteran si el 8 bits entró o salió
+           y se redibujan, aunque estén en pausa */
+        if(was8 !== root.classList.contains("modo-8bits"))
+          window.dispatchEvent(new Event("cridd-8bits"));
+        if(cls === "modo-8bits"){
+          if(on) sfxArp(659.25); else sfxNav();
+          say(on
+            ? "<b>modo 8 bits.</b> la página y los minijuegos en modo cartucho. sopla el cartucho si algo se ve raro. otra vez el código y vuelve."
+            : "de vuelta al VHS. los píxeles se fueron a dormir.");
+        }else if(cls === "modo-win99"){
+          if(on) sfxArp(523.25); else dNav();
+          say(on
+            ? "<b>WIN99.</b> bienvenido a 1999: la página ahora es de ventanas azules, con su barra de tareas abajo y todo. otra vez el código y vuelves al VHS."
+            : "cerraste la ventana. de vuelta al VHS.");
+        }else{
+          if(on) sfxArp(440, true); else dNav();
+          say(on
+            ? "<b>MYSPACE.</b> perfil emo 2007: rosa, negro, brillitos y Comic Sans. add me!! otra vez el código y vuelve."
+            : "perfil borrado. de vuelta al VHS.");
+        }
       }else{
         menu.classList.remove("shake"); void menu.offsetWidth;
         menu.classList.add("shake");
