@@ -3596,12 +3596,15 @@
     var diagSide = 1;
     var mini = {alive:false, hp:0, x:0, y:462, side:-1, fireCd:0, invuln:0, respawnT:0, regenT:0, shield:0};
     var choosing = false, rewardChoices = [], rewardContinue = null, rewardOpenedAt = 0;
-    /* AVISOS EN PANTALLA: los efectos ya no se escriben abajo en
-       el texto verde; salen como cartelito sobre el canvas
-       (mini nave reparada/destruida, power-ups, golpes, NUKE…).
-       El texto de abajo queda para instrucciones, pausa,
-       elección de mejora y el CRIDD OVER con tu build. */
-    var fxTime = 0, fxCurrent = null, fxPending = null, sayCapture = null;
+    var rewardBossName = "";
+    /* ANUNCIOS: casi ninguno. En partida ya no sale cartel por
+       todo (ni power-ups, ni golpes, ni mini nave, ni filas):
+       solo lo importante, jefe caído + mejora roguelike nueva,
+       en un solo letrerito chiquito y translúcido en el centro
+       del canvas, sin fondo, por 1.5 segundos. El texto verde
+       de abajo queda para instrucciones, pausa, elección de
+       mejora y el CRIDD OVER con tu build. */
+    var fxTime = 0, fxCurrent = null;
     var fxLiveEl = document.getElementById("gameFxLive");
     function damageMult(){ return 1 + .10 * rogue.damage; }
     function bossHpMult(){ return 1 + .05 * rogue.damage; }
@@ -3722,88 +3725,22 @@
       }
       updateRogueBar();
     }
-    function stripTags(html){
-      return String(html).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    function announceFx(text, color){
+      fxCurrent = {text:text, color:color || "#37ff9a",
+                   start:fxTime, dur:1.5};
+      if(fxLiveEl) fxLiveEl.textContent = text;
     }
-    function fxColorFor(title, sub){
-      var t = (title + " " + sub).toUpperCase();
-      if(t.indexOf("TE DIERON") > -1 || t.indexOf("TE ALCANZARON") > -1 ||
-         t.indexOf("BOLITA") > -1 || t.indexOf("MEGABOLA") > -1 ||
-         t.indexOf("STARFISH") > -1 || t.indexOf("AVALANZ") > -1 ||
-         t.indexOf("RAYO DE TAVIO") > -1) return "#ff2e3f";
-      if(t.indexOf("MINI NAVE") > -1) return "#ff6ec7";
-      if(t.indexOf("NUKE") > -1) return "#ffd21e";
-      if(t.indexOf("METRALLETA") > -1) return "#ff8a1e";
-      if(t.indexOf("PIERCE") > -1) return "#ff2e3f";
-      if(t.indexOf("DOBLE DISPARO") > -1 || t.indexOf("DISPARO DOBLE") > -1) return "#b26bff";
-      if(t.indexOf("ESCUDO") > -1) return "#54e0ff";
-      if(t.indexOf("RAYO") > -1) return "#ffd21e";
-      if(t.indexOf("VELOCIDAD") > -1) return "#4da3ff";
-      if(t.indexOf("DAÑO") > -1) return "#ff2e3f";
-      if(t.indexOf("VIDA") > -1) return "#54e0ff";
-      if(t.indexOf("TE DIERON") > -1 || t.indexOf("TE ALCANZARON") > -1 ||
-         t.indexOf("BOLITA") > -1 || t.indexOf("MEGABOLA") > -1 ||
-         t.indexOf("STARFISH") > -1 || t.indexOf("AVALANZ") > -1) return "#ff2e3f";
-      return "#37ff9a";
-    }
-    function fxPriorityFor(title){
-      var t = title.toUpperCase();
-      if(t.indexOf("SE LANZÓ") > -1 || t.indexOf("FILA") > -1 ||
-         t.indexOf("CAYÓ UNA") > -1 || t.indexOf("CAYÓ UN") > -1 ||
-         t.indexOf("CAYÓ EL") > -1 || t.indexOf("AGUANTÓ") > -1) return 1;
-      if(t.indexOf("MINI NAVE") > -1 || t.indexOf("NUKE") > -1 ||
-         t.indexOf("SINERGIA") > -1 || t.indexOf("FASE 2") > -1 ||
-         t.indexOf("ZONA LIMPIA") > -1 || t.indexOf("CAYÓ") > -1 ||
-         t.indexOf("NV.") > -1) return 3;
-      return 2;
-    }
-    function announceFx(title, sub, color, priority){
-      var item = {
-        title:title, sub:sub || "",
-        color:color || fxColorFor(title, sub || ""),
-        priority:priority || fxPriorityFor(title),
-        start:fxTime, dur:0
-      };
-      item.dur = item.priority <= 1 ? 1.9
-        : Math.min(3.8, 2.5 + item.sub.length / 130);
-      if(fxLiveEl && item.priority >= 2)
-        fxLiveEl.textContent = item.title + (item.sub ? " " + item.sub : "");
-      if(!fxCurrent){ fxCurrent = item; return; }
-      var age = fxTime - fxCurrent.start;
-      var minShow = fxCurrent.priority >= 3 ? 1.15
-        : fxCurrent.priority === 2 ? .7 : .4;
-      if(age >= minShow && !(fxCurrent.priority >= 3 && item.priority < 3 && age < 1.7)){
-        fxCurrent = item; fxPending = null;
-      }else if(!fxPending || item.priority >= fxPending.priority){
-        fxPending = item;
-      }
-    }
-    function announceHtml(html){
-      var m = String(html).match(/<b>([\s\S]*?)<\/b>/);
-      var title = m ? stripTags(m[1]) : stripTags(html).split(". ")[0];
-      var sub = stripTags(html);
-      if(title && sub.indexOf(title) === 0) sub = sub.slice(title.length).trim();
-      else if(title) sub = sub.replace(title, "").replace(/^\s+/, "");
-      announceFx(title, sub);
-    }
-    function clearFx(){ fxCurrent = null; fxPending = null; }
+    function clearFx(){ fxCurrent = null; }
     function updateFx(){
-      if(!fxCurrent) return;
-      var age = fxTime - fxCurrent.start;
-      /* si ya viene otro aviso detrás, el actual se acorta para
-         no quedarse colgado tapando la acción */
-      var dur = fxPending ? Math.min(fxCurrent.dur, 1.7) : fxCurrent.dur;
-      if(age >= dur){
-        fxCurrent = fxPending; fxPending = null;
-        if(fxCurrent) fxCurrent.start = fxTime;
-      }
+      if(fxCurrent && fxTime - fxCurrent.start >= fxCurrent.dur)
+        fxCurrent = null;
     }
-    /* Mientras el juego corre, say() es un efecto: va al cartel
-       en pantalla, no al texto verde de abajo. Fuera de partida
-       (instrucciones, pausa, elección, CRIDD OVER) sí va abajo. */
+    /* En partida say() ya no anuncia nada: los efectos se ven en
+       el juego y en el HUD, sin cartel por todo. Solo fuera de
+       partida (instrucciones, pausa, elección, CRIDD OVER) se
+       escribe en el texto verde de abajo. */
     function say(html){
-      if(sayCapture){ sayCapture.push(html); return; }
-      if(running && !choosing){ announceHtml(html); return; }
+      if(running && !choosing) return;
       statusEl.innerHTML = html;
     }
     /* tu build completa, para el CRIDD OVER: que salga en la
@@ -4259,20 +4196,8 @@
         burst(mini.x, mini.y, "#54e0ff", 22);
         tone({f:980, to:420, type:"triangle", d:.22, v:.1, cut:2600});
         noise({d:.1, f:1800, v:.05, q:.7});
-        if(dmg <= 0){
-          announceFx("mini escudo aguantó",
-            "absorbió el golpe por la mini nave" +
-            (mini.shield > 0 ? " · le queda mini escudo x" + mini.shield
-                             : " · se acabó su escudo, cuidado") +
-            " · tu escudo sigue x" + shield,
-            "#54e0ff", 2);
-          hud();
-          return;
-        }
+        if(dmg <= 0){ hud(); return; }
         /* golpe de 2 con 1 carga: absorbe 1 y el otro sí le pega */
-        announceFx("mini escudo aguantó 1",
-          "pero el otro golpe sí le pegó a la mini nave",
-          "#54e0ff", 2);
       }
       mini.hp -= dmg; mini.invuln = 1.1;
       burst(mini.x, mini.y, "#ff6ec7", 16);
@@ -4283,10 +4208,6 @@
         burst(mini.x, mini.y, "#ff2e3f", 30);
         burst(mini.x, mini.y, "#54e0ff", 20);
         sfxGlitch();
-        announceFx("mini nave destruida",
-          "regresa sola en " + Math.ceil(mini.respawnT) +
-          " segundos · mientras tanto no tienes nave de reserva, cuidado",
-          "#ff6ec7", 3);
       }
       hud();
     }
@@ -4313,10 +4234,6 @@
           if(mini.respawnT <= 0){
             spawnMini(true);
             tone({f:880, to:1760, type:"square", d:.14, v:.04, cut:2800});
-            announceFx("mini nave reparada",
-              "ya volvió a tu lado · ♥" + Math.ceil(mini.hp) + "/" + miniMaxHp() +
-              " · dispara contigo y sigue siendo tu nave de reserva",
-              "#54e0ff", 3);
             hud();
           }
         }
@@ -4462,6 +4379,7 @@
     }
     function openReward(bossName, continueFn){
       choosing = true;
+      rewardBossName = bossName;
       clearFx();
       rewardContinue = continueFn;
       rewardChoices = rollRewardChoices();
@@ -4495,44 +4413,32 @@
     }
     function applyUpgrade(id){
       var synBefore = [synSpeedDiag(), synDamageNuke(), synLifeMini()];
-      var msg = "";
+      var label = "";
       if(id === "speed"){
         rogue.speed++;
-        msg = "<b>VELOCIDAD nv." + rogue.speed + ".</b> Disparas +" + (rogue.speed * 2) + "% más rápido, permanente.";
+        label = "velocidad nv." + rogue.speed;
       }else if(id === "damage"){
         rogue.damage++;
-        msg = "<b>DAÑO nv." + rogue.damage + ".</b> Haces +" + (rogue.damage * 10) +
-          "% de daño… y los jefes traen +" + (rogue.damage * 5) + "% de vida. Trato justo, ¿no?";
+        label = "daño nv." + rogue.damage;
       }else if(id === "life"){
         rogue.life++; maxLives++; lives++;
         if(mini.alive) mini.hp = miniMaxHp();
-        msg = "<b>VIDA nv." + rogue.life + ".</b> Corazoncito extra permanente: ahora tienes " + lives + " vidas (máx " + maxLives + ").";
+        label = "vida nv." + rogue.life;
       }else if(id === "mini"){
         rogue.mini++;
         spawnMini(true);
-        msg = rogue.mini === 1
-          ? "<b>MINI NAVE nv.1.</b> Dispara junto a ti y, si la principal cae, se convierte en tu nave de reserva."
-          : "<b>mini nave reparada · nv." + rogue.mini + ".</b> Subió de nivel: más vida, más daño y sigue siendo tu nave de reserva.";
+        label = "mini nave nv." + rogue.mini;
       }else if(id === "diag"){
         rogue.diag++;
-        msg = "<b>DOBLE DISPARO DIAGONAL nv." + rogue.diag + ".</b> El segundo disparo hace " +
-          Math.round(diagFactor() * 100) + "% de daño, permanente.";
+        label = "diagonal nv." + rogue.diag;
       }else if(id === "nuke"){
         rogue.nuke++; nukeCharges++;
-        msg = "<b>NUKE nv." + rogue.nuke + ".</b> Tienes " + nukeCharges +
-          (nukeCharges === 1 ? " carga" : " cargas") + ": pulsa <b>ESPACIO</b> o el botón NUKE para limpiar la pantalla. " +
-          "Ojo: con cargas, ESPACIO es NUKE; para disparar usa ↑, W o el botón ¡FUEGO!.";
+        label = "nuke nv." + rogue.nuke;
       }
       var synAfter = [synSpeedDiag(), synDamageNuke(), synLifeMini()];
-      var synNames = [
-        "velocidad + doble disparo: cobertura diagonal por ambos lados",
-        "daño + NUKE: explosión más fuerte (" + nukeDamage() + " de daño a jefes)",
-        "vida + mini nave: mini nave reforzada, con regeneración"
-      ];
       for(var i = 0; i < 3; i++)
-        if(synAfter[i] && !synBefore[i])
-          msg += " <b>¡SINERGIA ACTIVADA!</b> " + synNames[i] + ".";
-      return msg;
+        if(synAfter[i] && !synBefore[i]) label += " · sinergia";
+      return label;
     }
     function chooseReward(idx){
       if(!choosing || !rewardChoices[idx]) return;
@@ -4542,19 +4448,21 @@
       var id = rewardChoices[idx];
       choosing = false;
       rogueOverlay.hidden = true;
-      var msg = applyUpgrade(id);
+      var label = applyUpgrade(id);
       sfxArp(523.25);
       var cont = rewardContinue;
       rewardContinue = null; rewardChoices = [];
-      /* lo que sigue (otro jefe u oleada nueva) también se
-         anuncia en pantalla, detrás del cartel de tu mejora */
-      sayCapture = [];
+      /* el detalle de lo que sigue (otro jefe u oleada nueva)
+         queda en el texto verde de abajo, sin cartel */
+      statusEl.innerHTML = "";
       if(cont) cont();
-      var captured = sayCapture; sayCapture = null;
-      announceHtml(msg);
-      captured.forEach(function(html){ announceHtml(html); });
-      statusEl.innerHTML = "<b>OLEADA " + wave + ".</b> Los efectos salen en pantalla; " +
-        "tu build va en la barra de mejoras, aquí abajo del juego.";
+      if(!statusEl.innerHTML)
+        statusEl.innerHTML = "<b>OLEADA " + wave + ".</b> tu build va " +
+          "en la barra de mejoras, aquí abajo del juego.";
+      /* el único anuncio en pantalla: jefe caído + mejora nueva,
+         chiquito y translúcido en el centro, 1.5 segundos */
+      announceFx(rewardBossName.toLowerCase() + " cayó · " + label,
+                 ROGUE_DEFS[id].color);
       hud();
       play();
     }
@@ -4657,7 +4565,7 @@
             : due.length === 3 ? [-76, 0, 76]
             : due.length === 4 ? [-102, -34, 34, 102]
             : [-124, -62, 0, 62, 124];
-          /* el anuncio lo hace el más raro de los que cayeron */
+          /* solo suena el más raro de los que cayeron, sin anuncio */
           var loud = due.indexOf("beam") >= 0 ? "beam"
             : due.indexOf("pierce") >= 0 ? "pierce"
             : due.indexOf("double") >= 0 ? "double"
@@ -5901,8 +5809,7 @@
       g.restore();
     }
 
-    /* cartel de efectos sobre el canvas: título grande, detalle
-       chiquito, entra y sale sin pausar nada */
+    /* partir un texto en líneas (lo usa el CRIDD OVER) */
     function wrapFxText(text, maxW, maxLines){
       var words = String(text).split(" "), lines = [], line = "";
       for(var wi = 0; wi < words.length; wi++){
@@ -5920,43 +5827,26 @@
       }
       return lines;
     }
+    /* el anuncio: letras chiquitas y translúcidas en el centro,
+       sin fondo ni borde, 1.5 segundos y se va */
     function drawFxBanner(){
       if(!fxCurrent || over) return;
       var age = fxTime - fxCurrent.start;
-      var dur = fxPending ? Math.min(fxCurrent.dur, 1.7) : fxCurrent.dur;
-      if(age < 0 || age > dur) return;
-      var alpha = Math.min(1, age / .16, Math.max(0, (dur - age) / .35));
-      var slide = reduced ? 0 : Math.max(0, 1 - age / .22) * -10;
-      var boxW = Math.min(648, W - 44), boxX = (W - boxW) / 2, boxY = 80 + slide;
+      if(age < 0 || age > fxCurrent.dur) return;
+      var alpha = .78 * Math.min(1, age / .15,
+                                 Math.max(0, (fxCurrent.dur - age) / .35));
       g.save();
       g.globalAlpha = alpha;
-      g.font = pxFont("500 13.5px 'IBM Plex Mono', monospace");
-      var subLines = fxCurrent.sub ? wrapFxText(fxCurrent.sub, boxW - 44, 3) : [];
-      var boxH = 52 + subLines.length * 18;
-      g.fillStyle = "rgba(2,8,6,.86)";
-      g.fillRect(boxX + 5, boxY + 5, boxW, boxH);
-      g.fillStyle = "rgba(3,12,9,.88)";
-      g.fillRect(boxX, boxY, boxW, boxH);
-      g.strokeStyle = fxCurrent.color; g.lineWidth = 2;
-      g.shadowColor = fxCurrent.color; g.shadowBlur = 12;
-      g.strokeRect(boxX + 1, boxY + 1, boxW - 2, boxH - 2);
-      g.shadowBlur = 0;
       g.textAlign = "center"; g.textBaseline = "middle";
-      var titleSize = 31;
-      g.font = pxFont(titleSize + "px Anton, Impact, sans-serif");
-      while(g.measureText(fxCurrent.title).width > boxW - 36 && titleSize > 17){
-        titleSize -= 2;
-        g.font = pxFont(titleSize + "px Anton, Impact, sans-serif");
+      var size = 18;
+      g.font = pxFont("700 " + size + "px 'IBM Plex Mono', monospace");
+      while(g.measureText(fxCurrent.text).width > W - 48 && size > 11){
+        size--;
+        g.font = pxFont("700 " + size + "px 'IBM Plex Mono', monospace");
       }
+      g.shadowColor = "rgba(0,0,0,.7)"; g.shadowBlur = 6;
       g.fillStyle = fxCurrent.color;
-      g.fillText(fxCurrent.title, W/2 + 2, boxY + 27);
-      g.fillStyle = "#f4fff8";
-      g.fillText(fxCurrent.title, W/2, boxY + 25);
-      g.font = pxFont("500 13.5px 'IBM Plex Mono', monospace");
-      g.fillStyle = "#d7e8dd";
-      subLines.forEach(function(line, li){
-        g.fillText(line, W/2, boxY + 52 + li * 18);
-      });
+      g.fillText(fxCurrent.text, W/2, H/2);
       g.restore();
     }
 
@@ -6967,7 +6857,7 @@
           lives:lives, maxLives:maxLives, wave:wave, score:score,
           choosing:choosing, choices:rewardChoices.slice(),
           miniAlive:mini.alive, miniHp:mini.hp, miniShield:mini.shield,
-          fx:fxCurrent ? fxCurrent.title : null,
+          fx:fxCurrent ? fxCurrent.text : null,
           build:buildList().map(function(b){ return b.label; }),
           synergies:synergyList(), over:over, running:running,
           timers:{gun:gunTimer, double:doubleTimer, pierce:pierceTimer, beam:beamTimer, shield:shield},
