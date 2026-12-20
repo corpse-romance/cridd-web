@@ -2101,7 +2101,7 @@
       hud();
       startBtn.textContent = "▶ Jugar otra vez";
       sfxGlitch(); sfxStatic();
-      say("<b>SEÑAL PERDIDA.</b> " + why + " criddpoints: <b>" + score + "</b> · oleada <b>" + wave +
+      say("<b>CRIDD OVER.</b> " + why + " criddpoints: <b>" + score + "</b> · oleada <b>" + wave +
           "</b> · rango: " + rank() + ". " +
           (newRecord ? "<b>¡NUEVO RÉCORD DE LA SESIÓN!</b> "
                      : "Récord de la sesión: <b>" + best + "</b> criddpoints. ") +
@@ -3714,7 +3714,7 @@
         g.textAlign = "center";
         g.fillStyle = over ? "#ff2e3f" : "#f4fff8";
         g.font = pxFont("58px Anton, Impact, sans-serif");
-        var title = over ? "SEÑAL PERDIDA" : (paused ? "PAUSA" : "ISOFOBIA INVADERS");
+        var title = over ? "CRIDD OVER" : (paused ? "PAUSA" : "ISOFOBIA INVADERS");
         g.fillText(title, W/2 + 3, H/2 - 14);
         g.fillStyle = over ? "#f4fff8" : "#37ff9a";
         g.fillText(title, W/2, H/2 - 17);
@@ -4210,7 +4210,7 @@
       hud();
       startBtn.textContent = "▶ Otra vez";
       sfxGlitch(); sfxStatic();
-      say("<b>SEÑAL PERDIDA.</b> " + why + " criddpoints: <b>" + score + "</b> · rango: " + rank() + ". " +
+      say("<b>CRIDD OVER.</b> " + why + " criddpoints: <b>" + score + "</b> · rango: " + rank() + ". " +
           (wasBest ? "<b>¡NUEVO RÉCORD DE LA SESIÓN!</b> " : "Récord de la sesión: <b>" + best + "</b> criddpoints. ") +
           "Captura y <b>manden sus récords</b> por DM. Y no le digas a nadie de esta página.");
     }
@@ -4372,7 +4372,7 @@
       if(mode !== "running"){
         g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, 0, W, H - GROUND);
         g.textAlign = "center";
-        var title = mode === "over" ? "SEÑAL PERDIDA" : (mode === "paused" ? "PAUSA" : "FLAPPY CRIDD");
+        var title = mode === "over" ? "CRIDD OVER" : (mode === "paused" ? "PAUSA" : "FLAPPY CRIDD");
         g.font = pxFont("58px Anton, Impact, sans-serif");
         g.fillStyle = mode === "over" ? "#ff2e3f" : "#f4fff8";
         g.fillText(title, W/2 + 3, H/2 - 66);
@@ -4631,7 +4631,7 @@
       hud();
       startBtn.textContent = "▶ Otra vez";
       sfxGlitch(); sfxStatic();
-      say("<b>SEÑAL PERDIDA.</b> " + why + " criddpoints: <b>" + score + "</b> · rango: " + rank() + ". " +
+      say("<b>CRIDD OVER.</b> " + why + " criddpoints: <b>" + score + "</b> · rango: " + rank() + ". " +
           (wasBest ? "<b>¡NUEVO RÉCORD DE LA SESIÓN!</b> " : "Récord de la sesión: <b>" + best + "</b> criddpoints. ") +
           "Captura y <b>manden sus récords</b> por DM. Y no le digas a nadie de esta página.");
     }
@@ -4803,7 +4803,7 @@
       if(mode !== "running"){
         g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, 0, W, H);
         g.textAlign = "center";
-        var title = mode === "over" ? "SEÑAL PERDIDA" : (mode === "paused" ? "PAUSA" : "ISOFOBIA SNAKE");
+        var title = mode === "over" ? "CRIDD OVER" : (mode === "paused" ? "PAUSA" : "ISOFOBIA SNAKE");
         g.font = pxFont("58px Anton, Impact, sans-serif");
         g.fillStyle = mode === "over" ? "#ff2e3f" : "#54c8ff";
         g.fillText(title, W/2 + 3, H/2 - 66);
