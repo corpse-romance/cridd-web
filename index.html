@@ -339,6 +339,123 @@
   .game-controls .fire:active,.game-controls .fire.held{border-color:var(--red);color:#fff;
     background:rgba(255,46,63,.22)}
   .game-keys{font-family:var(--mono);font-size:.75rem;color:#6f8a7a;letter-spacing:.08em;margin-top:.9rem;line-height:1.7}
+  /* PANTALLA COMPLETA de INVADERS: el juego se agranda, el cuadro
+     va delimitado con bordes verdes y TODA la info de la partida
+     (vida, criddpoints, oleada, rango, power-ups y reliquias)
+     vive AFUERA de los bordes, en paneles laterales, para que la
+     pantalla del juego quede limpia. En celular vertical los
+     paneles se van arriba y abajo del cuadro. */
+  .game-fs-btn{min-height:44px;padding:.6rem 1rem;cursor:pointer;font-family:var(--mono);
+    font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--green);background:rgba(3,10,7,.7);border:1px solid #2c4638;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent}
+  .game-fs-btn:hover,.game-fs-btn:focus-visible{transform:translate(-2px,-2px);
+    border-color:var(--green);box-shadow:4px 4px 0 rgba(55,255,154,.45);outline:none}
+  @media(max-width:560px){.game-fs-btn{width:100%}}
+  .fs-panel{display:none}
+  .game-wrap.fs-on{margin:0;border:none;box-shadow:none;background:#010302;
+    display:grid;height:100vh;height:100dvh;
+    grid-template-columns:minmax(190px,250px) minmax(0,1fr) minmax(215px,275px);
+    grid-template-rows:minmax(0,1fr) auto;
+    grid-template-areas:"left stage right" "left controls right";
+    gap:clamp(.6rem,2vw,1.2rem);padding:clamp(.6rem,2vw,1.2rem);
+    padding-bottom:max(1rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .game-wrap.fs-fallback{position:fixed;inset:0;z-index:120}
+  .game-wrap.fs-on .game-hud,.game-wrap.fs-on .ship-colors,
+  .game-wrap.fs-on .game-status,.game-wrap.fs-on .rogue-bar{display:none}
+  .game-wrap.fs-on .game-stage{grid-area:stage;align-self:center;justify-self:center;
+    width:min(100%,calc((100vh - 150px)*720/520));
+    width:min(100%,calc((100dvh - 150px)*720/520));
+    border:3px solid var(--green);
+    box-shadow:0 0 0 1px #02120a,0 0 34px rgba(55,255,154,.35),8px 8px 0 rgba(255,46,63,.25)}
+  .game-wrap.fs-on .game-controls{grid-area:controls;margin:0;justify-self:center;
+    width:min(100%,calc((100vh - 150px)*720/520));
+    width:min(100%,calc((100dvh - 150px)*720/520))}
+  .game-wrap.fs-on .fs-panel{display:flex;flex-direction:column;gap:.35rem;
+    min-height:0;overflow-y:auto;padding:1rem;font-family:var(--mono);color:#cfe0d5;
+    border:1px solid #1e3a2b;
+    background:linear-gradient(180deg,rgba(55,255,154,.07),rgba(3,10,7,.45))}
+  .fs-left{grid-area:left}
+  .fs-right{grid-area:right}
+  .fs-brand{margin:0 0 .4rem;font-family:Anton,Impact,sans-serif;font-size:1.7rem;
+    line-height:1.05;letter-spacing:.04em;color:var(--green);
+    text-shadow:3px 3px 0 rgba(255,46,63,.55)}
+  .fs-stat{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem;
+    border-top:1px dotted #2c4638;padding:.55rem 0}
+  .fs-stat span{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:#7fa08d}
+  .fs-stat b{color:var(--green);font-size:1.05rem;text-align:right}
+  .fs-lives b{color:var(--red);font-size:1.55rem;letter-spacing:.14em;
+    text-shadow:0 0 12px rgba(255,46,63,.75)}
+  .fs-stat b.fs-rank{color:var(--cyan);font-size:.85rem}
+  .fs-gains{min-height:5.4em;display:flex;flex-direction:column;align-items:flex-end;
+    gap:.15rem;font-weight:700;font-size:.85rem}
+  .fs-gain{animation:fsGain 1s ease-out forwards}
+  @keyframes fsGain{0%{opacity:0;transform:translateY(4px)}15%{opacity:1}
+    70%{opacity:1}100%{opacity:0}}
+  .fs-start{margin-top:auto;min-height:48px;padding:.65rem 1rem;cursor:pointer;
+    font-family:var(--mono);font-size:.82rem;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;background:var(--green);color:#02120a;
+    border:1px solid var(--green);-webkit-tap-highlight-color:transparent}
+  .fs-start:hover{box-shadow:4px 4px 0 var(--red)}
+  .fs-exit{align-self:flex-end;min-height:44px;padding:.55rem .9rem;cursor:pointer;
+    font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:#ff8b96;background:rgba(3,10,7,.7);
+    border:1px solid rgba(255,46,63,.6);-webkit-tap-highlight-color:transparent}
+  .fs-exit:hover{border-color:var(--red);color:#fff;background:rgba(255,46,63,.2)}
+  .fs-block{border-top:1px dotted #2c4638;padding:.7rem 0}
+  .fs-block:first-of-type{border-top:none}
+  .fs-block h3{margin:0 0 .5rem;font-size:.7rem;font-weight:700;letter-spacing:.26em;
+    text-transform:uppercase;color:var(--green)}
+  .fs-power{margin:0;font-size:.85rem;line-height:1.65;color:#ffa25e}
+  .fs-relics{display:flex;flex-direction:column;align-items:flex-start;gap:.45rem}
+  .fs-relics .rogue-synergies{flex-basis:auto;color:#ffd21e;font-size:.78rem;line-height:1.55}
+  .fs-empty{color:#7fa08d;font-size:.82rem;line-height:1.55}
+  .game-wrap.fs-on .fs-nuke{margin-left:0;width:100%}
+  .fs-keys{margin:auto 0 0;padding-top:.8rem;font-size:.7rem;line-height:1.75;color:#6f8a7a}
+  /* celular vertical: paneles arriba y abajo del cuadro verde */
+  @media(max-width:900px) and (orientation:portrait){
+    .game-wrap.fs-on{grid-template-columns:minmax(0,1fr);
+      grid-template-rows:auto minmax(0,1fr) auto auto;
+      grid-template-areas:"left" "stage" "right" "controls";
+      gap:.55rem;padding:.6rem;
+      padding-bottom:max(.6rem,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+    .game-wrap.fs-on .game-stage,.game-wrap.fs-on .game-controls{
+      width:min(100%,calc((100vh - 330px)*720/520));
+      width:min(100%,calc((100dvh - 330px)*720/520))}
+    .game-wrap.fs-on .fs-panel{flex-direction:row;flex-wrap:wrap;align-items:center;
+      overflow:visible;padding:.55rem .7rem}
+    .fs-brand{display:none}
+    .fs-stat{border-top:none;padding:.15rem .7rem .15rem 0}
+    .fs-lives b{font-size:1.25rem}
+    .fs-gains{flex-direction:row;min-height:0;margin-left:auto}
+    .fs-start{margin:0 0 0 auto}
+    .fs-block{border-top:none;padding:.15rem .7rem .15rem 0;
+      display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .6rem}
+    .fs-block h3{margin:0}
+    .fs-relics{flex-direction:row;flex-wrap:wrap;align-items:center}
+    .game-wrap.fs-on .fs-nuke{width:auto;margin-left:auto}
+    .fs-exit{margin-left:auto}
+    .fs-keys{display:none}
+  }
+  /* pantallas bajitas (celular acostado): paneles compactos */
+  @media(max-height:520px){
+    .game-wrap.fs-on .game-stage,.game-wrap.fs-on .game-controls{
+      width:min(100%,calc((100vh - 118px)*720/520));
+      width:min(100%,calc((100dvh - 118px)*720/520))}
+    .game-wrap.fs-on .fs-panel{padding:.65rem .8rem}
+    .fs-brand{font-size:1.15rem}
+    .fs-stat{padding:.3rem 0}
+    .fs-lives b{font-size:1.2rem}
+    .fs-gains{min-height:2.6em}
+    .fs-keys{display:none}
+    .game-wrap.fs-on .game-controls button{min-height:46px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .game-fs-btn{transition:none}
+    .game-fs-btn:hover{transform:none}
+    .fs-gain{animation:none}
+  }
   /* titulo del juego + boton "?" de reglas, pegadito al nombre */
   .game-title-row{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1rem}
   .game-title-row h2{margin:0}
@@ -3357,6 +3474,7 @@
             <li>Muévete con <b>← →</b> o <b>A / D</b> (o arrastra en el celular) y dispara con <b>↑</b>, <b>W</b>, <b>ESPACIO</b> o <b>¡FUEGO!</b></li>
             <li>Si te pegan pierdes un <b>corazón</b>. Sin corazones: <b>CRIDD OVER</b>.</li>
             <li>Cada <b>5 oleadas</b> llega un jefe. Túmballo y eliges reliquia.</li>
+            <li>Botón <b>⛶ pantalla completa</b> (o tecla <b>F</b>): el juego se agranda con <b>bordes verdes</b> y la info —vida, power-ups, reliquias— queda <b>afuera del cuadro</b>, pa que la pantalla quede limpia.</li>
           </ul>
         </section>
         <section class="gr-sec">
@@ -3398,7 +3516,33 @@
     <!-- DESCRIPCIÓN FIJA de ISOFOBIA INVADERS: no cambiar ni ampliar, sin importar lo que se agregue al juego. -->
     <p class="lede">esto es isofobia invaders, una copia trucha de space invaders. cada que limpias la pantalla se rellena, esto es infinito, asi que suerte jajaa.</p>
 
-    <div class="game-wrap">
+    <div class="game-wrap" id="gameWrap">
+      <!-- Paneles de pantalla completa: la info de la partida vive
+           afuera de los bordes verdes del cuadro. Solo se ven en
+           modo pantalla completa; los valores los espeja el JS. -->
+      <aside class="fs-panel fs-left" aria-label="Info de la partida">
+        <p class="fs-brand">ISOFOBIA<br />INVADERS</p>
+        <div class="fs-stat fs-lives"><span>vida</span><b id="fsLives">♥♥♥</b></div>
+        <div class="fs-stat"><span>criddpoints</span><b id="fsScore">0</b></div>
+        <div class="fs-stat"><span>récord</span><b id="fsBest">0</b></div>
+        <div class="fs-stat"><span>oleada</span><b id="fsWave">1</b></div>
+        <div class="fs-stat"><span>rango</span><b class="fs-rank" id="fsRank">ese pa ocho</b></div>
+        <div class="fs-gains" id="fsGains" aria-hidden="true"></div>
+        <button class="fs-start" id="fsStart" type="button">▶ Jugar</button>
+      </aside>
+      <aside class="fs-panel fs-right" aria-label="Power-ups y reliquias de la partida">
+        <button class="fs-exit" id="fsExit" type="button">✕ salir</button>
+        <div class="fs-block">
+          <h3>power-ups</h3>
+          <p class="fs-power" id="fsPower">sin power-up · próximo drop en 5 bajas</p>
+        </div>
+        <div class="fs-block">
+          <h3>reliquias</h3>
+          <div class="fs-relics" id="fsRelics"><span class="fs-empty">ninguna todavía · tumba un jefe y eliges 1</span></div>
+        </div>
+        <button class="nuke-btn fs-nuke" id="fsNuke" type="button" hidden>NUKE ×0<span>o pulsa ESPACIO</span></button>
+        <p class="fs-keys">// ← → moverte · ↑ / ESPACIO disparar<br />// X o ESPACIO: NUKE · F o ESC: salir</p>
+      </aside>
       <div class="game-hud">
         <span>criddpoints <b id="gameScore">0</b></span>
         <span>Récord criddpoints <b id="gameBest">0</b></span>
@@ -3409,6 +3553,8 @@
         <span class="power-state" id="gamePower">sin power-up · próximo drop en 5 bajas</span>
         <span class="bgm-state" id="bgmState">♪ ISOFOBIA 8-bit: toca «Jugar» y entra</span>
         <button class="game-start" id="gameStart" type="button">▶ Jugar</button>
+        <button class="game-fs-btn" id="gameFsBtn" type="button" aria-pressed="false"
+          title="Pantalla completa (tecla F)">⛶ pantalla completa</button>
       </div>
       <div class="ship-colors" role="group" aria-label="Cambiar el color del avión">
         <span class="ship-colors-label">color del avión:</span>
@@ -3523,7 +3669,6 @@
   <section class="game-page">
     <p class="sec-label">Archivo no autorizado · Prototipo · No le digas a nadie</p>
     <h2>ok, esto<br />no estaba</h2>
-    <p class="lede">Tocaste las fotos de los integrantes <b>3 veces</b> y se abrió esto JAJA. Es el <b>ISOFOBIA SNAKE</b>: la serpiente son <b>portadas de ISOFOBIA</b> y las manzanas son <b>bolitas de colores</b>. La <b>azul</b> te da <b>1 portada</b>, la <b>roja</b> te da <b>2 portadas</b> de golpe, la <b>morada</b> te cambia a <b>portadas de MTTS</b> que <b>aguantan un golpe contra la pared</b> sin GAME OVER (sales por el otro lado y vuelves a ser ISOFOBIA) y la <b>verde</b> te <b>frena tantito</b> unos segundos. La cabeza es la que trae la <b>flechita</b>. No te muerdas a ti mismo, que ya eres mucha portada.</p>
 
     <div class="game-wrap">
       <div class="game-hud">
@@ -3603,7 +3748,6 @@
   <section class="game-page">
     <p class="sec-label">Archivo 02 · Material recuperado</p>
     <h2>archivo de<br />fotos cridd</h2>
-    <p class="lede">El archivo ya está dividido por eras: <b>Fundación → Isofobia → MTTS</b>. Empieza en <b>MTTS</b>, la era actual. Un solo botón recorre las tres y cambian juntas el título, el dispositivo —monitor CRT beige en Fundación, tele plana en Isofobia, tele VHS en MTTS—, la galería de abajo y <b>el diseño completo de la página</b>, sin mezclar fotos.</p>
 
     <div class="era-head">
       <p class="era-kicker">archivo histórico · tres eras</p>
@@ -5438,6 +5582,24 @@
     var rulesBtn = document.getElementById("gameRulesBtn");
     var rulesEl = document.getElementById("gameRules");
     var rulesCloseBtn = document.getElementById("gameRulesClose");
+    /* pantalla completa: paneles afuera de los bordes verdes */
+    var gameWrap = document.getElementById("gameWrap");
+    var fsBtn = document.getElementById("gameFsBtn");
+    var fsExitBtn = document.getElementById("fsExit");
+    var fsStartBtn = document.getElementById("fsStart");
+    var fsNukeBtn = document.getElementById("fsNuke");
+    var fsLivesEl = document.getElementById("fsLives");
+    var fsScoreEl = document.getElementById("fsScore");
+    var fsBestEl = document.getElementById("fsBest");
+    var fsWaveEl = document.getElementById("fsWave");
+    var fsRankEl = document.getElementById("fsRank");
+    var fsPowerEl = document.getElementById("fsPower");
+    var fsRelicsEl = document.getElementById("fsRelics");
+    var fsGainsEl = document.getElementById("fsGains");
+    var controlsEl = document.querySelector("#viewGame .game-controls");
+    var controlsHome = controlsEl ? controlsEl.parentNode : null;
+    var controlsNext = controlsEl ? controlsEl.nextSibling : null;
+    var fsOn = false;
 
     var coverImg = new Image(); coverImg.src = "data:image/webp;base64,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";
     var mttsImg = new Image(); mttsImg.src = "data:image/webp;base64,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";
@@ -5800,6 +5962,7 @@
         }
       }
       updateRogueBar();
+      syncFs();
     }
     function announceFx(text, color){
       fxCurrent = {text:text, color:color || "#37ff9a",
@@ -6166,6 +6329,9 @@
        que se desvanece sola. No es el total de criddpoints,
        es solo lo que obtuviste por esa baja (o ese bono). */
     function popScore(points, color, delay){
+      /* en pantalla completa los CP salen en el panel, afuera
+         de los bordes verdes; la pantalla queda limpia */
+      if(fsOn) fsGain(points, color, delay || 0);
       var corner = scorePops.filter(function(sp){ return sp.corner; });
       while(corner.length >= 5){
         scorePops.splice(scorePops.indexOf(corner.shift()), 1);
@@ -9436,6 +9602,7 @@
         var k = (sp.t - sp.delay) / (sp.life - sp.delay);
         var alpha = k < .62 ? 1 : Math.max(0, 1 - (k - .62) / .38);
         if(sp.corner){
+          if(fsOn) return; /* en pantalla completa van al panel */
           g.save();
           g.globalAlpha = alpha;
           g.font = pxFont("700 13px 'IBM Plex Mono', monospace");
@@ -9615,8 +9782,9 @@
           g.fillText("toca «Jugar» para empezar", W/2, H/2 + 52);
         }
       }
-      drawBottomHud();
-      drawActivePowers(now);
+      /* en pantalla completa la vida, los criddpoints y los
+         power-ups viven afuera de los bordes: canvas limpio */
+      if(!fsOn){ drawBottomHud(); drawActivePowers(now); }
       pixelate(g); /* código 8 BITS: el frame entero a modo cartucho */
     }
 
@@ -9696,6 +9864,11 @@
         if(k === "Escape"){ e.preventDefault(); closeRules(); }
         return;
       }
+      if(k === "Escape" && fsOn && gameWrap &&
+         gameWrap.classList.contains("fs-fallback")){
+        e.preventDefault(); exitFs(); return;
+      }
+      if(k === "f" || k === "F"){ e.preventDefault(); toggleFs(); return; }
       if(choosing){
         if(k === "1" || k === "2"){ e.preventDefault(); chooseReward(Number(k) - 1); }
         return;
@@ -9757,6 +9930,128 @@
     bindHold("btnRight", "right");
     bindHold("btnFire", "fire");
 
+    /* ---- PANTALLA COMPLETA ----
+       Se agranda todo: el cuadro del juego va al centro con
+       bordes verdes y la info de la partida (vida, criddpoints,
+       récord, oleada, rango, CP ganados, power-ups, reliquias y
+       NUKE) vive AFUERA de los bordes en los paneles, para que
+       la pantalla del juego quede limpia. Usa la Fullscreen API
+       y, donde no se puede (iPhone, vista previa incrustada),
+       un respaldo fijo a pantalla entera dentro de la página. */
+    function syncFs(){
+      if(!fsScoreEl) return;
+      fsLivesEl.textContent = livesEl.textContent;
+      fsScoreEl.textContent = score;
+      fsBestEl.textContent = bestEl ? bestEl.textContent : best;
+      fsWaveEl.textContent = wave;
+      fsRankEl.textContent = rank();
+      if(powerEl) fsPowerEl.textContent = powerEl.textContent;
+      if(fsStartBtn) fsStartBtn.textContent = startBtn.textContent;
+      if(fsRelicsEl && rogueBuild){
+        var chips = rogueBuild.innerHTML;
+        if(fsRelicsEl._html !== chips){
+          fsRelicsEl._html = chips;
+          fsRelicsEl.innerHTML = chips ||
+            '<span class="fs-empty">ninguna todavía · tumba un jefe y eliges 1</span>';
+        }
+      }
+      if(fsNukeBtn){
+        fsNukeBtn.hidden = rogue.nuke === 0;
+        fsNukeBtn.disabled = nukeCharges <= 0;
+        fsNukeBtn.innerHTML = "NUKE ×" + nukeCharges +
+          "<span>" + (nukeCharges > 0 ? "o pulsa ESPACIO" : "sin cargas · tumba otro jefe") + "</span>";
+      }
+    }
+    function fsGain(points, color, delay){
+      if(!fsGainsEl) return;
+      setTimeout(function(){
+        if(!fsOn) return;
+        var el = document.createElement("span");
+        el.className = "fs-gain";
+        el.textContent = "+" + points;
+        el.style.color = color;
+        fsGainsEl.insertBefore(el, fsGainsEl.firstChild);
+        while(fsGainsEl.children.length > 5)
+          fsGainsEl.removeChild(fsGainsEl.lastChild);
+        setTimeout(function(){
+          if(el.parentNode) el.parentNode.removeChild(el);
+        }, 1050);
+      }, delay * 1000);
+    }
+    function setFs(on){
+      if(!gameWrap) return;
+      fsOn = on;
+      gameWrap.classList.toggle("fs-on", on);
+      if(fsBtn){
+        fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+        fsBtn.textContent = on ? "⛶ salir de pantalla completa"
+                               : "⛶ pantalla completa";
+      }
+      if(controlsEl){
+        if(on) gameWrap.appendChild(controlsEl);
+        else if(controlsHome)
+          controlsHome.insertBefore(controlsEl, controlsNext);
+      }
+      if(!on) gameWrap.classList.remove("fs-fallback");
+      syncFs();
+      draw(performance.now());
+    }
+    function fallbackFs(){
+      if(!gameWrap) return;
+      gameWrap.classList.add("fs-fallback");
+      if(!fsOn) setFs(true);
+    }
+    function enterFs(){
+      if(!gameWrap || fsOn) return;
+      var req = gameWrap.requestFullscreen ||
+                gameWrap.webkitRequestFullscreen;
+      setFs(true);
+      if(req){
+        try{
+          var p = req.call(gameWrap);
+          if(p && p.catch) p.catch(function(){
+            if(!document.fullscreenElement) fallbackFs();
+          });
+        }catch(e){ fallbackFs(); }
+      }else fallbackFs();
+    }
+    function exitFs(){
+      if(document.fullscreenElement && document.exitFullscreen){
+        var p = document.exitFullscreen();
+        if(p && p.catch) p.catch(function(){});
+      }
+      if(fsOn) setFs(false);
+    }
+    function toggleFs(){ fsOn ? exitFs() : enterFs(); }
+    function onFsChange(){
+      var native = document.fullscreenElement === gameWrap ||
+                   document.webkitFullscreenElement === gameWrap;
+      if(native && !fsOn) setFs(true);
+      else if(!native && fsOn &&
+              !gameWrap.classList.contains("fs-fallback")) setFs(false);
+    }
+    document.addEventListener("fullscreenchange", onFsChange);
+    document.addEventListener("webkitfullscreenchange", onFsChange);
+    if(fsBtn) fsBtn.addEventListener("click", function(){
+      toggleFs(); fsBtn.blur();
+    });
+    if(fsExitBtn) fsExitBtn.addEventListener("click", function(){
+      exitFs(); fsExitBtn.blur();
+    });
+    if(fsStartBtn) fsStartBtn.addEventListener("click", function(){
+      startBtn.click(); fsStartBtn.blur(); syncFs();
+    });
+    if(fsNukeBtn) fsNukeBtn.addEventListener("click", function(){
+      activateNuke(true); fsNukeBtn.blur();
+    });
+    /* el botón de los paneles dice lo mismo que el de arriba */
+    if(window.MutationObserver && fsStartBtn){
+      new MutationObserver(function(){
+        if(fsStartBtn.textContent !== startBtn.textContent)
+          fsStartBtn.textContent = startBtn.textContent;
+      }).observe(startBtn, {childList:true, characterData:true, subtree:true});
+    }
+
     var dragging = false;
     function canvasX(e){
       var r = canvas.getBoundingClientRect();
@@ -9813,6 +10108,7 @@
         var isSnake = location.hash === "#/snake" || location.hash === "#snake";
         /* con el código ISOFOBIA activo, la 8-bit sigue en la principal */
         if(!isSecret && !isSnake && !isofobiaCodeOn) bgmStop();
+        if(fsOn) exitFs();
         pause();
         keys.left = keys.right = keys.fire = false;
         if(location.hash === "#inicio") window.scrollTo(0, 0);
@@ -10713,7 +11009,7 @@
                        rosa y cian, Comic Sans y brillitos
      Los tres estilos se excluyen entre sí: prender uno apaga
      el otro. No importan mayúsculas ni acentos.
-       helpadmin     → pide contraseña (isoflama) y revela
+       helpadmin     → pide la contraseña de gaboo y revela
                        TODOS los códigos, sin excepción,
                        incluidos los secretos de toques y
                        rutas. No sale en /help, obvio.
@@ -10747,6 +11043,12 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"1.7", name:"INVADERS PANTALLA COMPLETA", changes:[
+        "ISOFOBIA INVADERS en pantalla completa: botón ⛶ o tecla F.",
+        "El juego se agranda con bordes verdes delimitando el cuadro.",
+        "La vida, los power-ups, las reliquias y toda la info de la partida viven afuera de los bordes: la pantalla del juego queda limpia.",
+        "Se quitaron el texto de explicación del archivo por eras y el del ISOFOBIA SNAKE."
+      ]},
       { version:"1.6", name:"INVADERS: PUNTOS EN LA ESQUINA", changes:[
         "Los CP de cada enemigo salen chiquitos arriba a la derecha, sin marco ni nada; ya no hostigan en pantalla donde murió el cubito.",
         "Se eliminó el texto larguísimo bajo el juego al darle Jugar (las reglas siguen en el botón «?»).",
@@ -10994,11 +11296,21 @@
         .replace(/[^a-z0-9]+/g, " ").trim();
     }
     /* ---- /helpadmin: la chuleta de gaboo ----
-       Pide contraseña (isoflama) y, si es correcta, revela
+       Pide la contraseña de gaboo y, si es correcta, revela
        TODOS los códigos sin excepción: los de la terminal
        con sus alias y los secretos de la página (toques,
        cintas y rutas). La contraseña se escribe tapada,
        no se guarda en el historial y /exit cancela. */
+    /* La contraseña NO va en texto plano en el código: se
+       compara por hash. Sigue siendo un candado de juguete
+       local (la página es estática, no hay servidor que
+       guarde secretos de verdad), pero ya no se lee de una
+       mirando el fuente. */
+    function passOk(attempt){
+      var h = 5381, t = "cridd::" + attempt, i;
+      for(i = 0; i < t.length; i++) h = ((h * 33) + t.charCodeAt(i)) >>> 0;
+      return h === 3120551627;
+    }
     var adminWaiting = false;
     var adminWaitingFor = null; /* "helpadmin" | "gamemode1" */
     function adminEnd(){
@@ -11041,8 +11353,8 @@
       say("&nbsp;");
       say("— <b>terminal</b> (el <b>?</b> de la esquina inferior izquierda; todo va con <b>/</b>, no importan mayúsculas ni acentos) —");
       say("<b>/help</b> — la lista pública: solo revela /DESTROY y /veriso.");
-      say("<b>/helpadmin</b> — esta chuleta. contraseña: <b>isoflama</b> (o de una: <b>/helpadmin isoflama</b>).");
-      say("<b>/gamemode1</b> — MODO ADMIN local: misma contraseña (o de una: <b>/gamemode1 isoflama</b>). bordes verdes y letrero MODO ADMIN, textos editables picándolos, fotos cambiables pa previsualizar, barrita con Copiar cambios / Salir / Deshacer todo. Copiar cambios genera el texto con los cambios pa pegárselo a klamidio y que los publique fijos. ojo: los cambios NO se guardan solos, son solo en tu navegador hasta que los copies.");
+      say("<b>/helpadmin</b> — esta chuleta. contraseña: la de siempre (o de una: <b>/helpadmin &lt;contraseña&gt;</b>).");
+      say("<b>/gamemode1</b> — MODO ADMIN local: misma contraseña (o de una: <b>/gamemode1 &lt;contraseña&gt;</b>). bordes verdes y letrero MODO ADMIN, textos editables picándolos, fotos cambiables pa previsualizar, barrita con Copiar cambios / Salir / Deshacer todo. Copiar cambios genera el texto con los cambios pa pegárselo a klamidio y que los publique fijos. ojo: los cambios NO se guardan solos, son solo en tu navegador hasta que los copies.");
       say("<b>/DESTROY</b> — navecita sobre la página principal: WASD/flechitas + click para destruirla entera (todo 100 de vida, la nave quita 10). ESC restaura. otra vez el código y se apaga.");
       say("<b>/veriso</b> — la versión actual de la web: subió de 1 en 1 hasta el 9, de ahí sigue 1.1, 1.2, 1.3… va en la <b>" + CRIDD_VERISO + "</b>.");
       say("<b>/veriso history</b> — el historial completo de versiones, de la más nueva a la primera.");
@@ -11093,7 +11405,7 @@
           return;
         }
         echo("••••••••");
-        if(attempt === "isoflama"){
+        if(passOk(attempt)){
           adminEnd();
           if(para === "gamemode1") gamemodeEnter();
           else adminReveal();
@@ -11132,16 +11444,16 @@
       }else if(code === "helpadmin"){
         adminAsk("helpadmin");
       }else if(code.indexOf("helpadmin ") === 0){
-        /* de una: /helpadmin isoflama */
-        if(code.slice(10).trim() === "isoflama") adminReveal();
+        /* de una: /helpadmin <contraseña> */
+        if(passOk(code.slice(10).trim())) adminReveal();
         else reject("contraseña incorrecta. escribe <b>/helpadmin</b> y te la pido bien.");
       }else if(code === "gamemode1" || code === "gamemode 1"){
         adminAsk("gamemode1");
       }else if(code.indexOf("gamemode1 ") === 0 || code.indexOf("gamemode 1 ") === 0){
-        /* de una: /gamemode1 isoflama */
+        /* de una: /gamemode1 <contraseña> */
         var passGm = code.indexOf("gamemode1 ") === 0
           ? code.slice(10).trim() : code.slice(11).trim();
-        if(passGm === "isoflama") gamemodeEnter();
+        if(passOk(passGm)) gamemodeEnter();
         else reject("contraseña incorrecta. escribe <b>/gamemode1</b> y te la pido bien.");
       }else if(code === "veriso"){
         sayCurrentVersion();
@@ -13190,7 +13502,7 @@
 
 
 /* ---- MODO ADMIN local (/gamemode1 en la terminal) ----
-   La contraseña (isoflama) se pide en la terminal; aquí vive
+   La contraseña se pide en la terminal; aquí vive
    el modo en sí. Es LOCAL: bordes verdes, letrero MODO
    ADMIN, textos editables picándolos y fotos cambiables pa
    previsualizar. Nada se guarda solo ni se publica solo:
@@ -13262,7 +13574,7 @@
     "figcaption,blockquote,td,th,dt,dd,label,a";
   var EXCLUDE = "#codeMenu,#codeSlot,#adminBar,#adminFrame,#adminToast," +
     ".foto-grande,.bsod,nav,.ct-topbar,.ct-menu,.ct-bottomnav," +
-    ".game-page-bar,button,input,textarea,select,canvas,script,style";
+    ".game-page-bar,.fs-panel,button,input,textarea,select,canvas,script,style";
   function scan(){
     document.querySelectorAll(TEXT_SEL).forEach(function(el){
       if(el.closest(EXCLUDE)) return;
