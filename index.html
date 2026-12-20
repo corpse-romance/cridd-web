@@ -639,6 +639,74 @@
   html.tema-claro .store-empty{background:
       repeating-linear-gradient(180deg,transparent 0 86px,rgba(30,80,55,.16) 86px 88px),
       rgba(255,255,255,.55)}
+
+  /* ---- MODO ADMIN (/gamemode1 en la terminal) ----
+     Modo administrador LOCAL: bordes verdes alrededor de
+     toda la pantalla, letrero MODO ADMIN, textos editables
+     picándolos y fotos cambiables pa previsualizar. La
+     barrita de arriba trae Copiar cambios / Salir /
+     Deshacer todo; copiar genera el texto con los cambios
+     pa pegárselo a klamidio y que los publique fijos.
+     Nada se guarda solo: es solo en este navegador. */
+  .admin-frame{position:fixed;inset:0;z-index:128;pointer-events:none;
+    border:3px solid #37ff9a;
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.85),inset 0 0 34px rgba(55,255,154,.28)}
+  .admin-frame[hidden]{display:none}
+  .admin-bar{position:fixed;top:0;left:0;right:0;z-index:130;
+    display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .6rem;
+    padding:.5rem clamp(.6rem,3vw,1.2rem);
+    background:rgba(2,14,8,.96);color:#d8ffe9;
+    border-bottom:2px solid #37ff9a;
+    font-family:var(--mono);font-size:.82rem;
+    box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .admin-bar[hidden]{display:none}
+  .admin-bar .admin-sign{font-weight:700;letter-spacing:.14em;color:#37ff9a;
+    border:1px solid #37ff9a;padding:.28rem .55rem;white-space:nowrap;
+    text-shadow:0 0 8px rgba(55,255,154,.8)}
+  .admin-bar .admin-hint{color:#9fd8ba;flex:1 1 12rem;min-width:0}
+  .admin-bar .admin-count{color:#37ff9a;white-space:nowrap}
+  .admin-bar button{font-family:var(--mono);font-size:.82rem;cursor:pointer;
+    background:#06281a;color:#d8ffe9;border:1px solid #37ff9a;
+    padding:.42rem .7rem;white-space:nowrap}
+  .admin-bar button:hover,.admin-bar button:focus-visible{
+    background:#37ff9a;color:#02120a;outline:none}
+  .admin-bar button.admin-copy{background:#37ff9a;color:#02120a;font-weight:700}
+  .admin-bar button.admin-copy:hover,.admin-bar button.admin-copy:focus-visible{
+    background:#d8ffe9}
+  /* la barrita empuja la página y el menú fijo baja debajo
+     de ella (la altura real la mide el JS: --admin-bar-h),
+     pa que el menú siga alcanzable editando */
+  html.modo-admin body{padding-top:var(--admin-bar-h,3.4rem)}
+  html.modo-admin nav{top:var(--admin-bar-h,3.4rem)}
+  html.modo-admin .ct-topbar{top:var(--admin-bar-h,3.4rem)}
+  html.modo-admin .game-page-bar{top:var(--admin-bar-h,3.4rem)}
+  html.modo-admin.in-store .sound-toggle,
+  html.modo-admin.in-archivo .sound-toggle{
+    top:calc(var(--admin-bar-h,3.4rem) + .6rem)}
+  /* lo editable se marca con puntitos verdes; al picarlo se
+     pone el borde sólido pa saber qué estás editando */
+  html.modo-admin [data-admin-editable]{outline:1px dashed rgba(55,255,154,.65);
+    outline-offset:2px;cursor:text;min-height:1em}
+  html.modo-admin [data-admin-editable]:focus{outline:2px solid #37ff9a;
+    outline-offset:2px;background:rgba(55,255,154,.10)}
+  html.modo-admin [data-admin-changed]{outline-color:#ffe93d}
+  html.modo-admin img[data-admin-img]{outline:2px dashed rgba(55,255,154,.8);
+    outline-offset:-2px;cursor:pointer}
+  html.modo-admin img[data-admin-img][data-admin-changed]{outline-color:#ffe93d}
+  .admin-toast{position:fixed;left:50%;z-index:131;
+    bottom:calc(1.1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,1rem);opacity:0;pointer-events:none;
+    max-width:min(92vw,520px);text-align:center;
+    background:rgba(2,14,8,.97);color:#d8ffe9;
+    border:1px solid #37ff9a;padding:.7rem 1rem;
+    font-family:var(--mono);font-size:.85rem;line-height:1.45;
+    box-shadow:0 14px 36px rgba(0,0,0,.55);
+    transition:opacity .25s ease,transform .25s ease}
+  .admin-toast.show{opacity:1;transform:translate(-50%,0)}
+  .admin-toast b{color:#37ff9a}
+  @media (prefers-reduced-motion:reduce){
+    .admin-toast{transition:none}
+  }
   .btn.tok-cta{border-color:#1877f2;color:#bcd8ff}
   .btn.tok-cta:hover{border-color:#1877f2;color:#fff;box-shadow:4px 4px 0 rgba(24,119,242,.55)}
 
@@ -3294,6 +3362,18 @@
   </section>
 </div><!-- /#viewStore -->
 
+<div class="admin-frame" id="adminFrame" hidden aria-hidden="true"></div>
+<div class="admin-bar" id="adminBar" hidden role="toolbar" aria-label="Barra del modo administrador">
+  <span class="admin-sign">MODO ADMIN</span>
+  <span class="admin-hint">pica un texto pa editarlo, pica una foto pa cambiarla · el menú sigue jalando pa moverte · nada se guarda solo</span>
+  <span class="admin-count" id="adminCount">sin cambios</span>
+  <button type="button" class="admin-copy" id="adminCopy">Copiar cambios</button>
+  <button type="button" id="adminUndo">Deshacer todo</button>
+  <button type="button" id="adminExit">Salir</button>
+</div>
+<input type="file" id="adminFile" accept="image/*" hidden aria-hidden="true" tabindex="-1" />
+<div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+
 <div class="foto-grande" id="fotoGrande" role="dialog" aria-modal="true"
   aria-label="Foto en grande" hidden>
   <button type="button" class="foto-cerrar" id="fotoCerrar" aria-label="Cerrar la foto">×</button>
@@ -4573,7 +4653,7 @@
      ISOFOBIA INVADERS, FLAPPY CRIDD y el SNAKE se apaga suave
      y manda ISOFOBIA 8-bit, como siempre; la 8-bit solo suena
      ahí, con el código /isofobia o en el prototipo MySpace.
-     En CRIDD TOK y en Archivos manda la lofi que mandó gaboo
+     En CRIDD TOK, en Archivos y en CRIDDSTORE manda la lofi
      (#tokAudio): suspense se calla mientras estás ahí y
      regresa sola al salir, igual que al volver de un juego.
      El navegador no deja que suene sola al abrir: entra con el
@@ -4657,7 +4737,7 @@
   function syncSuspense(){
     if(inGameHash()){ suspenseStop(); tokStop(); return; }
     if(isLofiHash()){
-      /* en CRIDD TOK y en Archivos manda la lofi: suspense y la 8-bit se callan */
+      /* en CRIDD TOK, Archivos y CRIDDSTORE manda la lofi: suspense y la 8-bit se callan */
       suspenseStop();
       if(isofobiaCodeOn) bgmSuspend(); else bgmStop();
       tokPlay();
@@ -4688,9 +4768,10 @@
     else syncSuspense();
   });
 
-  /* ---- La lofi de CRIDD TOK y de Archivos ----
+  /* ---- La lofi de CRIDD TOK, de Archivos y de CRIDDSTORE ----
      La canción que mandó gaboo suena de fondo dentro de la
-     red (#/cridd-tok) y en el archivo de fotos (#/archivo),
+     red (#/cridd-tok), en el archivo de fotos (#/archivo) y
+     en la tienda (#/criddstore),
      en loop y bajita pa que se pueda leer el feed y ver las
      fotos agusto. Es el mismo <audio> en los dos lados: si
      pasas de uno al otro ni se corta. Entra con fade al
@@ -4702,11 +4783,13 @@
   var TOK_VOL = 0.45; /* la pista viene fuerte de origen: bajita, de fondo */
   if(tokAudio) tokAudio.volume = 0;
   function isLofiHash(){
-    /* la lofi manda en CRIDD TOK y también en Archivos */
+    /* la lofi manda en CRIDD TOK, en Archivos y en CRIDDSTORE */
     return location.hash === "#/cridd-tok" || location.hash === "#cridd-tok" ||
       location.hash === "#/tok" ||
       location.hash === "#/archivo" || location.hash === "#archivo" ||
-      location.hash === "#/archivos" || location.hash === "#/fotos";
+      location.hash === "#/archivos" || location.hash === "#/fotos" ||
+      location.hash === "#/criddstore" || location.hash === "#criddstore" ||
+      location.hash === "#/store" || location.hash === "#/tienda";
   }
   function tokFadeTo(target, thenPause){
     if(!tokAudio) return;
@@ -10242,7 +10325,16 @@
        helpadmin     → pide contraseña (isoflama) y revela
                        TODOS los códigos, sin excepción,
                        incluidos los secretos de toques y
-                       rutas. No sale en /help, obvio. */
+                       rutas. No sale en /help, obvio.
+       gamemode1     → pide la misma contraseña y entra en
+                       MODO ADMIN local: bordes verdes,
+                       textos editables picándolos, fotos
+                       cambiables pa previsualizar y barrita
+                       con Copiar cambios / Salir / Deshacer
+                       todo. Copiar cambios genera el texto
+                       con los cambios pa pegárselo a klamidio
+                       y que los publique fijos. Tampoco sale
+                       en /help. */
   (function(){
     var slot = document.getElementById("codeSlot");
     var mark = document.getElementById("codeSlotMark");
@@ -10258,10 +10350,10 @@
     var bsodTimer = null, bsodOpenedAt = 0;
     /* VERISO: la versión de la web. Empezó en 1 y subió 1 con
        cada actualización publicada en GitHub hasta el 9; de
-       ahí sigue 1.1, 1.2, 1.3… Esta (la lofi también en
-       Archivos + CRIDDSTORE vacía por ahora) es la 1.1.
+       ahí sigue 1.1, 1.2, 1.3… Esta (modo administrador con
+       /gamemode1 + la lofi también en CRIDDSTORE) es la 1.2.
        Al publicar la siguiente, súbelo aquí y ya. */
-    var CRIDD_VERISO = "1.1";
+    var CRIDD_VERISO = "1.2";
     window.__criddVeriso = CRIDD_VERISO;
 
     var history = [], histAt = -1;
@@ -10413,19 +10505,40 @@
        cintas y rutas). La contraseña se escribe tapada,
        no se guarda en el historial y /exit cancela. */
     var adminWaiting = false;
+    var adminWaitingFor = null; /* "helpadmin" | "gamemode1" */
     function adminEnd(){
       adminWaiting = false;
+      adminWaitingFor = null;
       input.type = "text";
       input.placeholder = "/help";
     }
-    function adminAsk(){
+    function adminAsk(para){
       adminWaiting = true;
+      adminWaitingFor = para || "helpadmin";
       input.type = "password";
       input.placeholder = "contraseña…";
       input.setAttribute("autocomplete", "off");
       dNav();
-      say("<b>helpadmin.</b> mete la contraseña, gaboo. <b>/exit</b> para cancelar.");
+      say(adminWaitingFor === "gamemode1"
+        ? "<b>gamemode1.</b> mete la contraseña, gaboo. <b>/exit</b> para cancelar."
+        : "<b>helpadmin.</b> mete la contraseña, gaboo. <b>/exit</b> para cancelar.");
       input.focus();
+    }
+    /* contraseña buena de /gamemode1: cierra la terminal y
+       entra en MODO ADMIN local (window.__criddAdmin, hasta
+       abajo del archivo). Si ya estaba prendido, avisa. */
+    function gamemodeEnter(){
+      if(!window.__criddAdmin){
+        say("el modo admin no cargó. recarga la página e inténtalo otra vez.", true);
+        return;
+      }
+      if(window.__criddAdmin.isOn()){
+        say("<b>ya estás en MODO ADMIN</b>, gaboo. la barrita verde de arriba manda: Copiar cambios / Salir / Deshacer todo.");
+        return;
+      }
+      say("<b>MODO ADMIN.</b> bordes verdes, textos editables picándolos, fotos cambiables pa previsualizar. cuando acabes: <b>Copiar cambios</b> en la barrita y me lo pegas pa publicarlo fijo.");
+      closeMenu();
+      window.__criddAdmin.enter();
     }
     function adminReveal(){
       dGlitch();
@@ -10434,6 +10547,7 @@
       say("— <b>terminal</b> (el <b>?</b> de la esquina inferior izquierda; todo va con <b>/</b>, no importan mayúsculas ni acentos) —");
       say("<b>/help</b> — la lista pública: solo revela /DESTROY y /veriso.");
       say("<b>/helpadmin</b> — esta chuleta. contraseña: <b>isoflama</b> (o de una: <b>/helpadmin isoflama</b>).");
+      say("<b>/gamemode1</b> — MODO ADMIN local: misma contraseña (o de una: <b>/gamemode1 isoflama</b>). bordes verdes y letrero MODO ADMIN, textos editables picándolos, fotos cambiables pa previsualizar, barrita con Copiar cambios / Salir / Deshacer todo. Copiar cambios genera el texto con los cambios pa pegárselo a klamidio y que los publique fijos. ojo: los cambios NO se guardan solos, son solo en tu navegador hasta que los copies.");
       say("<b>/DESTROY</b> — navecita sobre la página principal: WASD/flechitas + click para destruirla entera (todo 100 de vida, la nave quita 10). ESC restaura. otra vez el código y se apaga.");
       say("<b>/veriso</b> — la versión de la web: subió de 1 en 1 hasta el 9, de ahí sigue 1.1, 1.2… va en la <b>" + CRIDD_VERISO + "</b>.");
       say("<b>/RUSH</b> — directo a la oleada 20 de ISOFOBIA INVADERS con 10,000 criddpoints (mini rush de jefes).");
@@ -10466,21 +10580,26 @@
     form.addEventListener("submit", function(e){
       e.preventDefault();
       var raw = input.value.trim();
-      /* esperando la contraseña de /helpadmin: lo que se
-         escriba es la contraseña, tapada y sin historial */
+      /* esperando la contraseña de /helpadmin o de /gamemode1:
+         lo que se escriba es la contraseña, tapada y sin
+         historial */
       if(adminWaiting){
         input.value = "";
         var attempt = normalize(raw.replace(/^\//, ""));
+        var para = adminWaitingFor;
         if(attempt === "exit" || attempt === "salir" || attempt === "cancelar"){
           adminEnd();
           dClick();
-          say("helpadmin cancelado. los códigos siguen escondidos.");
+          say(para === "gamemode1"
+            ? "gamemode1 cancelado. sigues en modo supervivencia jajaa."
+            : "helpadmin cancelado. los códigos siguen escondidos.");
           return;
         }
         echo("••••••••");
         if(attempt === "isoflama"){
           adminEnd();
-          adminReveal();
+          if(para === "gamemode1") gamemodeEnter();
+          else adminReveal();
         }else{
           reject("contraseña incorrecta. inténtalo otra vez, o <b>/exit</b> para cancelar.");
         }
@@ -10513,16 +10632,24 @@
         say("<b>/veriso</b> — te dice en qué versión va la web. subió de 1 en 1 hasta el 9; de ahí sigue 1.1, 1.2…");
         say("&nbsp;");
       }else if(code === "helpadmin"){
-        adminAsk();
+        adminAsk("helpadmin");
       }else if(code.indexOf("helpadmin ") === 0){
         /* de una: /helpadmin isoflama */
         if(code.slice(10).trim() === "isoflama") adminReveal();
         else reject("contraseña incorrecta. escribe <b>/helpadmin</b> y te la pido bien.");
+      }else if(code === "gamemode1" || code === "gamemode 1"){
+        adminAsk("gamemode1");
+      }else if(code.indexOf("gamemode1 ") === 0 || code.indexOf("gamemode 1 ") === 0){
+        /* de una: /gamemode1 isoflama */
+        var passGm = code.indexOf("gamemode1 ") === 0
+          ? code.slice(10).trim() : code.slice(11).trim();
+        if(passGm === "isoflama") gamemodeEnter();
+        else reject("contraseña incorrecta. escribe <b>/gamemode1</b> y te la pido bien.");
       }else if(code === "veriso"){
         dNav();
         say("<b>veriso " + CRIDD_VERISO + "</b> — corpse romance in your.web va en la versión <b>" +
             CRIDD_VERISO + "</b>. subió de 1 en 1 hasta el 9 y de ahí sigue 1.1, 1.2…; la " +
-            CRIDD_VERISO + " puso la misma canción lofi de CRIDD TOK también en Archivos y abrió CRIDDSTORE, vacía por ahora.");
+            CRIDD_VERISO + " metió el modo administrador (/gamemode1, con contraseña: editas textos y fotos en tu navegador y copias los cambios pa que klamidio los publique fijos) y la misma canción lofi de CRIDD TOK también en CRIDDSTORE.");
       }else if(code === "exit" || code === "salir" || code === "cerrar"){
         closeMenu();
         dClick();
@@ -12259,6 +12386,325 @@
   window.addEventListener("hashchange", routeArchivo);
   paint();
   routeArchivo();
+})();
+
+
+/* ---- MODO ADMIN local (/gamemode1 en la terminal) ----
+   La contraseña (isoflama) se pide en la terminal; aquí vive
+   el modo en sí. Es LOCAL: bordes verdes, letrero MODO
+   ADMIN, textos editables picándolos y fotos cambiables pa
+   previsualizar. Nada se guarda solo ni se publica solo:
+   la barrita trae Copiar cambios / Salir / Deshacer todo, y
+   Copiar cambios genera un texto con cada cambio (antes →
+   ahora, y qué foto por cuál) pa pegárselo a klamidio y que
+   lo publique fijo en GitHub con su veriso nuevo.
+   El menú y los botones de navegación siguen jalando normal
+   pa moverse entre secciones editando; los enlaces de texto
+   no navegan mientras editas, pa que el click ponga el
+   cursor y no te saque de la página. */
+(function(){
+  var bar = document.getElementById("adminBar");
+  var frame = document.getElementById("adminFrame");
+  var countEl = document.getElementById("adminCount");
+  var copyBtn = document.getElementById("adminCopy");
+  var undoBtn = document.getElementById("adminUndo");
+  var exitBtn = document.getElementById("adminExit");
+  var fileInput = document.getElementById("adminFile");
+  var toast = document.getElementById("adminToast");
+  if(!bar || !frame || !copyBtn || !undoBtn || !exitBtn || !fileInput) return;
+
+  /* los soniditos de la terminal viven en otro alcance:
+     si están, suenan; si no, ni modo */
+  function sClick(){ if(typeof dClick === "function") dClick(); }
+  function sGlitch(){ if(typeof dGlitch === "function") dGlitch(); }
+
+  var on = false;
+  var changes = new Map(); /* el -> {kind, before, after, fileName, url} */
+  var pendingImg = null;
+  var toastTimer = null;
+
+  function norm(t){ return (t || "").replace(/\s+/g, " ").trim(); }
+  function say(html){
+    if(!toast) return;
+    toast.innerHTML = html;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 5200);
+  }
+  /* en qué parte de la web vive un elemento, pa que el texto
+     copiado diga dónde va cada cambio */
+  function sectionOf(el){
+    if(el.closest("#viewTok")) return "CRIDD TOK";
+    if(el.closest("#viewStore")) return "CRIDDSTORE";
+    if(el.closest("#viewArchivo")) return "Archivos (archivo de fotos)";
+    if(el.closest(".view-game")) return "ISOFOBIA INVADERS";
+    if(el.closest(".view-secret")) return "FLAPPY CRIDD (secreto)";
+    if(el.closest(".view-snake")) return "ISOFOBIA SNAKE (secreto)";
+    if(el.closest(".view-memories")) return "cridd memories (secreto)";
+    if(el.closest(".view-video")) return "videoclip ISOFOBIA";
+    if(el.closest(".view-proto")) return "prototipo MySpace";
+    var sec = el.closest("section[id], footer[id], header[id]");
+    if(sec && sec.id) return "página principal · #" + sec.id;
+    return "página principal";
+  }
+  function labelOf(el){
+    var tag = el.tagName.toLowerCase();
+    var cls = (typeof el.className === "string" && el.className.trim())
+      ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : "";
+    var id = el.id ? "#" + el.id : "";
+    return tag + id + cls;
+  }
+  /* qué se puede editar: textos de bloque sin hijos-elemento
+     (pa no romper el HTML de adentro al escribir). Fuera la
+     terminal, la barrita, botones, campos, canvas, el menú
+     y la navegación de las subpáginas. */
+  var TEXT_SEL = "h1,h2,h3,h4,h5,h6,p,li,span,b,strong,em,small," +
+    "figcaption,blockquote,td,th,dt,dd,label,a";
+  var EXCLUDE = "#codeMenu,#codeSlot,#adminBar,#adminFrame,#adminToast," +
+    ".foto-grande,.bsod,nav,.ct-topbar,.ct-menu,.ct-bottomnav," +
+    ".game-page-bar,button,input,textarea,select,canvas,script,style";
+  function scan(){
+    document.querySelectorAll(TEXT_SEL).forEach(function(el){
+      if(el.closest(EXCLUDE)) return;
+      if(el.classList.contains("btn") || el.classList.contains("back-link") ||
+         el.classList.contains("ct-logo")) return;
+      if(el.children.length) return; /* con hijos: se editan los hijos */
+      if(!norm(el.textContent)) return;
+      el.setAttribute("data-admin-editable", "");
+      el.setAttribute("contenteditable", "true");
+      el.setAttribute("spellcheck", "false");
+    });
+    document.querySelectorAll("img").forEach(function(img){
+      if(img.closest(EXCLUDE)) return;
+      if(!img.getAttribute("src")) return;
+      img.setAttribute("data-admin-img", "");
+      img.title = "MODO ADMIN: pica pa cambiar esta foto (solo previsualizas)";
+    });
+  }
+  function liveChanges(){
+    var list = [];
+    changes.forEach(function(c, el){
+      if(c.kind === "text"){
+        c.after = norm(el.textContent);
+        if(c.after !== c.before) list.push({el: el, c: c});
+      }else{
+        list.push({el: el, c: c});
+      }
+    });
+    return list;
+  }
+  function refresh(){
+    var n = liveChanges().length;
+    if(countEl) countEl.textContent = n === 0 ? "sin cambios"
+      : n === 1 ? "1 cambio" : n + " cambios";
+    return n;
+  }
+  function markChanged(el){
+    var c = changes.get(el);
+    var changed = c && (c.kind === "img" || norm(el.textContent) !== c.before);
+    if(changed) el.setAttribute("data-admin-changed", "");
+    else el.removeAttribute("data-admin-changed");
+  }
+
+  /* al picar un texto se guarda cómo estaba ANTES de tocarlo */
+  document.addEventListener("focusin", function(e){
+    if(!on) return;
+    var el = e.target;
+    if(el && el.hasAttribute && el.hasAttribute("data-admin-editable") &&
+       !changes.has(el)){
+      changes.set(el, {kind: "text", before: norm(el.textContent), after: null});
+    }
+  });
+  document.addEventListener("input", function(e){
+    if(!on) return;
+    var el = e.target;
+    if(el && el.hasAttribute && el.hasAttribute("data-admin-editable")){
+      if(!changes.has(el))
+        changes.set(el, {kind: "text", before: norm(el.textContent), after: null});
+      markChanged(el);
+      refresh();
+    }
+  });
+  /* pegar como texto plano, sin traer HTML de fuera */
+  document.addEventListener("paste", function(e){
+    if(!on) return;
+    var el = e.target;
+    if(!el || !el.hasAttribute || !el.hasAttribute("data-admin-editable")) return;
+    e.preventDefault();
+    var t = (e.clipboardData || window.clipboardData).getData("text/plain");
+    if(t && document.execCommand) document.execCommand("insertText", false, t);
+  });
+  /* clicks en modo admin: una foto abre el selector pa
+     cambiarla; un enlace de texto editable no navega (el
+     click pone el cursor). El menú y los botones sí jalan. */
+  document.addEventListener("click", function(e){
+    if(!on) return;
+    var img = e.target.closest ? e.target.closest("img[data-admin-img]") : null;
+    if(img){
+      e.preventDefault();
+      e.stopPropagation();
+      pendingImg = img;
+      fileInput.value = "";
+      fileInput.click();
+      return;
+    }
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if(a && (a.hasAttribute("data-admin-editable") ||
+             a.querySelector("[data-admin-editable]"))){
+      e.preventDefault();
+    }
+  }, true);
+  fileInput.addEventListener("change", function(){
+    var file = fileInput.files && fileInput.files[0];
+    if(!file || !pendingImg) return;
+    var img = pendingImg;
+    pendingImg = null;
+    var prev = changes.get(img);
+    if(prev && prev.url) URL.revokeObjectURL(prev.url);
+    var url = URL.createObjectURL(file);
+    changes.set(img, {
+      kind: "img",
+      before: prev ? prev.before : img.getAttribute("src"),
+      fileName: file.name,
+      url: url
+    });
+    img.src = url;
+    markChanged(img);
+    refresh();
+    sClick();
+    say("<b>foto cambiada (previsualización).</b> así se vería. pa que quede fija: <b>Copiar cambios</b> y mándame la foto «" +
+        file.name.replace(/</g, "&lt;") + "» junto con el texto.");
+  });
+
+  function copyText(){
+    var list = liveChanges();
+    if(!list.length) return null;
+    var lines = [];
+    lines.push("klamidio, cambios desde el MODO ADMIN de la web (veriso " +
+      (window.__criddVeriso || "?") + "). publícalos fijos, porfa:");
+    lines.push("");
+    list.forEach(function(item, i){
+      var el = item.el, c = item.c;
+      if(c.kind === "text"){
+        lines.push((i + 1) + ". TEXTO — [" + sectionOf(el) + "] " + labelOf(el));
+        lines.push("   antes: \"" + c.before + "\"");
+        lines.push("   ahora: \"" + c.after + "\"");
+      }else{
+        lines.push((i + 1) + ". FOTO — [" + sectionOf(el) + "] " + labelOf(el) +
+          (el.alt ? " (alt: \"" + norm(el.alt) + "\")" : ""));
+        lines.push("   foto actual: " + c.before);
+        lines.push("   cambiarla por la foto que te mando: \"" + c.fileName +
+          "\" (la elegí en el modo admin, solo previsualicé)");
+      }
+      lines.push("");
+    });
+    lines.push("eso es todo. súbele el veriso y publícalo en GitHub, gracias jajaa");
+    return lines.join("\n");
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(err){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  copyBtn.addEventListener("click", function(){
+    var text = copyText();
+    if(!text){
+      sClick();
+      say("<b>todavía no cambiaste nada, gaboo.</b> pica un texto pa editarlo o una foto pa cambiarla, y luego copias.");
+      return;
+    }
+    function done(ok){
+      if(ok){
+        sGlitch();
+        say("<b>¡cambios copiados!</b> pégamelos en el chat y los publico fijos con veriso nuevo. si cambiaste fotos, mándame los archivos también.");
+      }else{
+        say("<b>no se pudo copiar solo.</b> tu navegador bloqueó el portapapeles; inténtalo otra vez o cuéntame los cambios a mano, ni modo.");
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(
+        function(){ done(true); },
+        function(){ done(fallbackCopy(text)); });
+    }else{
+      done(fallbackCopy(text));
+    }
+  });
+  undoBtn.addEventListener("click", function(){
+    if(!changes.size){
+      sClick();
+      say("<b>no hay nada que deshacer.</b> la página está como estaba.");
+      return;
+    }
+    changes.forEach(function(c, el){
+      if(c.kind === "text"){
+        el.textContent = c.before;
+      }else{
+        el.src = c.before;
+        if(c.url) URL.revokeObjectURL(c.url);
+      }
+      el.removeAttribute("data-admin-changed");
+    });
+    changes.clear();
+    refresh();
+    sClick();
+    say("<b>todo deshecho.</b> la página volvió a como estaba. sigues en MODO ADMIN.");
+  });
+  exitBtn.addEventListener("click", function(){ exit(); });
+
+  function fitBar(){
+    document.documentElement.style.setProperty(
+      "--admin-bar-h", bar.offsetHeight + "px");
+  }
+  window.addEventListener("resize", function(){ if(on) fitBar(); });
+  function enter(){
+    if(on) return;
+    on = true;
+    scan();
+    document.documentElement.classList.add("modo-admin");
+    bar.hidden = false;
+    frame.hidden = false;
+    fitBar();
+    refresh();
+    sGlitch();
+    say("<b>MODO ADMIN.</b> pica un texto pa editarlo, pica una foto pa cambiarla. el menú sigue jalando pa moverte. al final: <b>Copiar cambios</b> y me lo pegas pa publicarlo fijo.");
+  }
+  function exit(){
+    if(!on) return;
+    on = false;
+    document.querySelectorAll("[data-admin-editable]").forEach(function(el){
+      el.removeAttribute("contenteditable");
+    });
+    document.documentElement.classList.remove("modo-admin");
+    bar.hidden = true;
+    frame.hidden = true;
+    sClick();
+    if(refresh() > 0){
+      say("<b>saliste del MODO ADMIN.</b> ojo: tus cambios siguen en pantalla pero NO están guardados ni publicados. vuelve con <b>/gamemode1</b> en la terminal y dale <b>Copiar cambios</b> pa que klamidio los deje fijos.");
+    }else{
+      say("<b>saliste del MODO ADMIN.</b> de vuelta a modo supervivencia jajaa.");
+    }
+  }
+  /* que no se pierdan cambios sin copiar por recargar */
+  window.addEventListener("beforeunload", function(e){
+    if(on && liveChanges().length){
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  window.__criddAdmin = {
+    enter: enter,
+    exit: exit,
+    isOn: function(){ return on; }
+  };
 })();
 
 /* ---- CRIDDSTORE (#/criddstore): la tienda, vacía por ahora ---- */
