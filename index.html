@@ -163,6 +163,25 @@
     nav .links{gap:.8rem;font-size:.72rem;letter-spacing:.08em}
     nav .links a:nth-child(4),nav .links a:nth-child(5),nav .links a:nth-child(6){display:none}
   }
+  /* el mini botón de tema, discreto en la esquina del menú:
+     lunita en tema oscuro, solecito en tema claro */
+  .theme-toggle{flex:none;width:30px;height:30px;padding:0;border-radius:50%;
+    display:grid;place-items:center;color:#cfe9da;opacity:.85;
+    background:rgba(3,10,7,.45);border:1px solid #33503f;
+    -webkit-tap-highlight-color:transparent;
+    transition:opacity .15s,border-color .15s,color .15s,background .15s}
+  .theme-toggle:hover,.theme-toggle:focus-visible{opacity:1;color:var(--green);
+    border-color:var(--green)}
+  .theme-toggle:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .theme-toggle .ico-sun{display:none}
+  html.tema-claro .theme-toggle .ico-sun{display:block}
+  html.tema-claro .theme-toggle .ico-moon{display:none}
+  @media(max-width:640px){
+    nav{gap:.55rem;padding-inline:.8rem}
+    nav .brand{flex:none;font-size:.78rem}
+    nav .links{gap:.55rem;font-size:.68rem;letter-spacing:.04em}
+    .theme-toggle{width:28px;height:28px}
+  }
 
   /* ---- Hero ---- */
   .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
@@ -1453,8 +1472,198 @@
   html.modo-win99 .video-fallback{color:#555;letter-spacing:0}
   html.modo-myspace .video-fallback{color:#ff9ecf;letter-spacing:.04em}
 
+
+  /* ---- Tema claro: la misma cinta, pero de día ----
+     El mini botón del menú (lunita/solecito) prende y apaga
+     esta clase. La portada se aclara, las secciones pasan a
+     un verde pálido de found footage diurno y CRIDD TOK se
+     vuelve el Facebook claro. Las pantallas (la tele, los
+     minijuegos) se quedan oscuras: son pantallas. Los códigos
+     de estilo son disfraces completos y se excluyen con este
+     tema (ver el script): prender uno apaga el otro. */
+  html.tema-claro{
+    --bg:#eef5f0; --bg2:#e2eee6; --ink:#0c1a12; --dim:#43584b;
+    --green:#007a3d; --cyan:#006d8f; --red:#c8102e; --line:#b9cec0;
+    color-scheme:light;
+  }
+  html.tema-claro ::selection{background:var(--green);color:#fff}
+  html.tema-claro .scanlines{opacity:.16}
+  html.tema-claro .vignette{
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(70,100,80,.20) 100%)}
+  html.tema-claro nav{
+    background:linear-gradient(180deg,rgba(238,245,240,.94),rgba(238,245,240,.6) 75%,transparent)}
+  html.tema-claro .theme-toggle{color:#c47b12;background:rgba(255,255,255,.65);
+    border-color:#9db8a9}
+  html.tema-claro .theme-toggle:hover,html.tema-claro .theme-toggle:focus-visible{
+    color:#a86a0d;border-color:#c47b12}
+  /* portada de día: la foto se aclara y el texto pasa a tinta */
+  html.tema-claro .hero-bg{filter:brightness(1.28) saturate(.72) contrast(.95)}
+  html.tema-claro .hero::after{background:linear-gradient(180deg,
+    rgba(238,245,240,.84),rgba(238,245,240,.46) 34%,rgba(238,245,240,.40) 52%,
+    rgba(238,245,240,.95) 88%,var(--bg))}
+  html.tema-claro .hud{color:#33473a;
+    text-shadow:0 1px 10px rgba(255,255,255,.85)}
+  html.tema-claro .kicker{color:#005c2e;
+    text-shadow:0 1px 10px rgba(255,255,255,.85)}
+  html.tema-claro h1.glitch{color:#0c1a12;
+    text-shadow:0 0 34px rgba(255,255,255,.65)}
+  html.tema-claro .fullname{color:#16281d;
+    text-shadow:0 1px 10px rgba(255,255,255,.85)}
+  html.tema-claro .tagline{color:#16281d;
+    text-shadow:0 1px 10px rgba(255,255,255,.7)}
+  html.tema-claro .music-hint{color:#43584b;text-shadow:none}
+  html.tema-claro .tape-link.tape-hero img{filter:brightness(1) saturate(.95)
+    drop-shadow(7px 10px 16px rgba(40,60,48,.35))}
+  /* botones y texto general */
+  html.tema-claro .btn.solid{background:var(--green);color:#fff;
+    box-shadow:0 0 26px rgba(0,122,61,.30)}
+  html.tema-claro .btn.ghost{background:rgba(255,255,255,.55);
+    border-color:#8fb09c;color:var(--ink)}
+  html.tema-claro .btn.ghost:hover{border-color:var(--cyan);color:var(--cyan);
+    box-shadow:4px 4px 0 rgba(0,109,143,.35)}
+  html.tema-claro .btn.tok-cta{border-color:#1877f2;color:#0b5ed7}
+  html.tema-claro .lede,html.tema-claro .member .bio,
+  html.tema-claro .booking p,html.tema-claro .manifesto .sub,
+  html.tema-claro .game-status{color:#24382c}
+  html.tema-claro .hint,html.tema-claro .tv-hint,
+  html.tema-claro .secret-note,html.tema-claro .game-keys,
+  html.tema-claro .video-fallback,html.tema-claro .foot-meta{color:#5d7265}
+  html.tema-claro .track{background:linear-gradient(135deg,#f8fbf9,#e7f0ea 60%)}
+  html.tema-claro .platforms a.apple:hover{border-color:var(--red);
+    color:var(--red);box-shadow:4px 4px 0 rgba(200,16,46,.35)}
+  html.tema-claro .platforms a.apple:hover b{color:var(--red)}
+  html.tema-claro .platforms a.soundcloud:hover{border-color:#c25200;
+    color:#c25200;box-shadow:4px 4px 0 rgba(194,82,0,.35)}
+  html.tema-claro .platforms a.soundcloud:hover b{color:#c25200}
+  html.tema-claro .platforms a.bandcamp:hover{border-color:var(--cyan);
+    color:var(--cyan);box-shadow:4px 4px 0 rgba(0,109,143,.35)}
+  html.tema-claro .platforms a.bandcamp:hover b{color:var(--cyan)}
+  html.tema-claro .files button:hover{background:#e2eee6}
+  html.tema-claro .files .fname{color:#52665a}
+  html.tema-claro .manifesto{background:
+    radial-gradient(700px 320px at 15% 0%,rgba(0,122,61,.10),transparent 60%),
+    radial-gradient(700px 320px at 90% 100%,rgba(200,16,46,.07),transparent 60%),var(--bg2)}
+  html.tema-claro .member .extra{border-color:#9db8a9;
+    background:rgba(0,122,61,.07)}
+  html.tema-claro .member .ig{border-color:#9db8a9;
+    background:rgba(255,255,255,.55)}
+  html.tema-claro .setlist li{border-bottom-color:#c3d4c9}
+  html.tema-claro .tape-link img{filter:brightness(.98) saturate(.95)
+    drop-shadow(7px 10px 16px rgba(40,60,48,.35))}
+  html.tema-claro .tape-link:hover img,html.tema-claro .tape-link:focus-visible img{
+    filter:brightness(1.05) saturate(1)
+      drop-shadow(9px 13px 20px rgba(40,60,48,.35))
+      drop-shadow(0 0 18px rgba(0,122,61,.25))}
+  html.tema-claro .tv-wrap>img{
+    filter:drop-shadow(12px 16px 26px rgba(40,60,48,.35))}
+  html.tema-claro .secret-dot{color:#8aa695}
+  /* subpáginas y minijuegos: el marco aclara, la pantalla no */
+  html.tema-claro .game-page-bar{
+    background:linear-gradient(180deg,rgba(238,245,240,.96),rgba(238,245,240,.85))}
+  html.tema-claro .back-link{border-color:#9db8a9;background:rgba(255,255,255,.7)}
+  html.tema-claro .back-link:hover{box-shadow:4px 4px 0 rgba(0,122,61,.35)}
+  html.tema-claro .game-wrap{background:#eef5f0;
+    box-shadow:8px 8px 0 rgba(0,122,61,.20),-5px -5px 0 rgba(200,16,46,.14)}
+  html.tema-claro .ship-colors{background:#e6f0e9}
+  html.tema-claro .ship-color{background:rgba(255,255,255,.7);
+    border-color:#a9c2b2}
+  html.tema-claro .ship-color:hover{color:var(--ink)}
+  html.tema-claro .ship-color.selected{color:var(--ink);
+    background:rgba(0,0,0,.05)}
+  html.tema-claro .game-start{color:#fff}
+  html.tema-claro .game-hud .power-state{color:#b45a00}
+  html.tema-claro .game-hud .snake-shield{color:#7a3fd1}
+  html.tema-claro .game-controls button{background:rgba(255,255,255,.7);
+    border-color:#9db8a9}
+  html.tema-claro .game-controls button:active,
+  html.tema-claro .game-controls button.held{background:rgba(0,122,61,.14)}
+  html.tema-claro .game-controls .fire{color:var(--red)}
+  html.tema-claro .game-controls .fire:active,
+  html.tema-claro .game-controls .fire.held{
+    background:rgba(200,16,46,.16);color:#8f0b21}
+  html.tema-claro .flap-controls button,html.tema-claro .snake-controls button{
+    background:rgba(0,122,61,.08)}
+  html.tema-claro .flap-controls button:active,
+  html.tema-claro .snake-controls button:active{color:#fff}
+  html.tema-claro .snake-controls .sc-pause{border-color:#9db8a9}
+  html.tema-claro .records-cta{border-color:#a9c2b2;
+    background:linear-gradient(135deg,rgba(0,122,61,.10),
+      rgba(0,109,143,.06) 55%,rgba(200,16,46,.07)),var(--bg2);
+    box-shadow:6px 6px 0 rgba(0,122,61,.18)}
+  html.tema-claro .records-cta p{color:#24382c}
+  /* CRIDD TOK de día: el Facebook claro */
+  html.tema-claro .tok-window{background:#f0f2f5;color:#050505;
+    border-color:#c9d8ce;
+    box-shadow:8px 8px 0 rgba(24,119,242,.22),-5px -5px 0 rgba(0,122,61,.16)}
+  html.tema-claro .tok-chrome{background:#fff;border-bottom-color:#dddfe2;
+    color:#65676b}
+  html.tema-claro .tok-chrome b{color:#050505}
+  html.tema-claro .tok-profile,html.tema-claro .tok-tabs{background:#fff}
+  html.tema-claro .tok-avatar{border-color:#fff}
+  html.tema-claro .tok-name{color:#050505}
+  html.tema-claro .tok-sub{color:#65676b}
+  html.tema-claro .tok-actions .tok-listen{background:#e4e6eb;color:#050505}
+  html.tema-claro .tok-tabs{border-top-color:#dddfe2}
+  html.tema-claro .tok-tabs a{color:#65676b}
+  html.tema-claro .tok-tabs a:hover{background:#f0f2f5;color:#050505}
+  html.tema-claro .tok-card{background:#fff}
+  html.tema-claro .tok-post-head b{color:#050505}
+  html.tema-claro .tok-post-head span{color:#65676b}
+  html.tema-claro .tok-post-text{color:#050505}
+  html.tema-claro .tok-post-text b{color:#050505}
+  html.tema-claro .tok-sign-title{color:#050505}
+  html.tema-claro .tok-loading{color:#65676b}
+  html.tema-claro .tok-de{border-color:#ccd0d5;background:#f0f2f5}
+  html.tema-claro .tok-de p{color:#65676b}
+  html.tema-claro .tok-de p b{color:#050505}
+  /* la ranurita, su menú y el sonido, de día */
+  html.tema-claro .code-slot{color:var(--green);
+    background:linear-gradient(180deg,#ffffff,#e6f0e9);
+    border-color:#9db8a9;text-shadow:none;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 -4px 18px rgba(40,60,48,.18)}
+  html.tema-claro .code-slot::after{background:#dfeae2;border-color:#b9cec0;
+    box-shadow:inset 0 1px 3px rgba(40,60,48,.25)}
+  html.tema-claro .code-slot:hover,html.tema-claro .code-slot:focus-visible{
+    border-color:var(--green);color:#005c2e}
+  html.tema-claro .code-slot.open{border-color:var(--red);color:var(--red);
+    text-shadow:none}
+  html.tema-claro .code-menu{background:linear-gradient(160deg,#f8fbf9,#e9f2ec 70%);
+    border-color:#9db8a9;
+    box-shadow:6px 6px 0 rgba(200,16,46,.25),-4px -4px 0 rgba(0,109,143,.20)}
+  html.tema-claro .code-input{background:#fff;border-color:#a9c2b2;
+    color:var(--green);caret-color:var(--green)}
+  html.tema-claro .code-input::placeholder{color:#8aa695}
+  html.tema-claro .code-input:focus{border-color:var(--green);
+    box-shadow:3px 3px 0 rgba(0,122,61,.35)}
+  html.tema-claro .code-go{color:#fff}
+  html.tema-claro .code-msg{color:#24382c}
+  html.tema-claro .code-msg.bad{color:var(--red)}
+  html.tema-claro .code-hint{color:#5d7265}
+  html.tema-claro .sound-toggle{color:var(--green);
+    background:rgba(255,255,255,.85);border-color:#9db8a9;
+    box-shadow:3px 3px 0 rgba(0,122,61,.30)}
+  html.tema-claro .sound-toggle:hover{border-color:var(--green);
+    box-shadow:5px 5px 0 rgba(0,122,61,.40)}
+  html.tema-claro .sound-toggle.off{color:#71857a;border-color:#c3d4c9;
+    box-shadow:3px 3px 0 rgba(200,16,46,.25)}
+  html.tema-claro .sound-toggle.off:hover{border-color:var(--red);
+    color:var(--red);box-shadow:5px 5px 0 rgba(200,16,46,.35)}
+  /* el botón también se disfraza con cada código de estilo */
+  html.modo-8bits .theme-toggle{border-radius:0;border-width:2px}
+  html.modo-win99 .theme-toggle{color:#000;border:1px solid #003c74;
+    border-radius:3px;background:linear-gradient(180deg,#fff,#ecebe5 45%,#d8d0c4)}
+  html.modo-win99 .theme-toggle:hover{color:#000;
+    box-shadow:inset 0 0 0 2px #ffc73c}
+  html.modo-myspace .theme-toggle{color:#ff9ecf;background:#000;
+    border:2px solid #ff2e9a}
+  html.modo-myspace .theme-toggle:hover{color:#00e5ff;border-color:#00e5ff}
+  /* el cambio de tema se siente como que amanece, no como un corte */
+  html.tema-anim *{transition:background-color .35s ease,color .35s ease,
+    border-color .35s ease,box-shadow .35s ease !important}
+
   @media(prefers-reduced-motion:reduce){
     .back-link{transition:none}
+    .theme-toggle{transition:none}
     html{scroll-behavior:auto}
     .marquee-track,.rec i{animation:none}
     .reveal{opacity:1;transform:none;transition:none}
@@ -1520,6 +1729,11 @@
     <a href="#envivo">En vivo</a>
     <a href="#contacto">Contacto</a>
   </div>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"
+    aria-label="Tema oscuro puesto. Pícale para poner el tema claro" title="tema oscuro">
+    <svg class="ico-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="ico-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
 </nav>
 
 <header class="hero" id="inicio">
@@ -1985,6 +2199,58 @@
 <script>
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Tema claro: el mini botón del menú ----
+     En oscuro muestra la lunita y en claro el solecito, como
+     se pidió. Los códigos de estilo (8 BITS, WIN99, MYSPACE)
+     son disfraces completos y se excluyen con el tema claro:
+     prender un disfraz apaga el tema, y picarle al botón con
+     un disfraz puesto lo quita y entra el tema claro. Nada se
+     guarda: al recargar, de vuelta al VHS oscuro de siempre.
+     CRIDD TOK también amanece: a giscus se le avisa el tema. */
+  (function(){
+    var btn = document.getElementById("themeToggle");
+    var root = document.documentElement;
+    function syncGiscus(light){
+      var frame = document.querySelector(".giscus-frame");
+      if(frame && frame.contentWindow)
+        frame.contentWindow.postMessage(
+          {giscus:{setConfig:{theme: light ? "light" : "transparent_dark"}}},
+          "https://giscus.app");
+    }
+    function setTema(light, animate){
+      if(animate && !reduced){
+        root.classList.add("tema-anim");
+        setTimeout(function(){ root.classList.remove("tema-anim"); }, 420);
+      }
+      root.classList.toggle("tema-claro", light);
+      if(btn){
+        btn.setAttribute("aria-pressed", light ? "true" : "false");
+        btn.setAttribute("aria-label", light
+          ? "Tema claro puesto. Pícale para volver al tema oscuro"
+          : "Tema oscuro puesto. Pícale para poner el tema claro");
+        btn.title = light ? "tema claro" : "tema oscuro";
+      }
+      var tc = document.querySelector('meta[name="theme-color"]');
+      if(tc) tc.setAttribute("content", light ? "#eef5f0" : "#050807");
+      var cs = document.querySelector('meta[name="color-scheme"]');
+      if(cs) cs.setAttribute("content", light ? "light" : "dark");
+      syncGiscus(light);
+    }
+    /* los códigos de estilo apagan el tema claro al prenderse */
+    window.criddTemaClaro = function(light){ setTema(!!light, false); };
+    if(btn) btn.addEventListener("click", function(){
+      var light = !root.classList.contains("tema-claro");
+      if(light){
+        var was8 = root.classList.contains("modo-8bits");
+        ["modo-8bits","modo-win99","modo-myspace"].forEach(function(c){
+          root.classList.remove(c);
+        });
+        if(was8) window.dispatchEvent(new Event("cridd-8bits"));
+      }
+      setTema(light, true);
+    });
+  })();
 
   /* ---- Código 8 BITS dentro de los minijuegos ----
      Con el código activo, ISOFOBIA INVADERS y FLAPPY CRIDD se
@@ -5036,6 +5302,8 @@
         ["modo-8bits","modo-win99","modo-myspace"].forEach(function(c){
           root.classList.toggle(c, on && c === cls);
         });
+        /* el disfraz y el tema claro se excluyen */
+        if(on && window.criddTemaClaro) window.criddTemaClaro(false);
         /* los minijuegos se enteran si el 8 bits entró o salió
            y se redibujan, aunque estén en pausa */
         if(was8 !== root.classList.contains("modo-8bits"))
@@ -6083,7 +6351,7 @@
       s.setAttribute("data-reactions-enabled", "1");
       s.setAttribute("data-emit-metadata", "0");
       s.setAttribute("data-input-position", "top");
-      s.setAttribute("data-theme", "transparent_dark");
+      s.setAttribute("data-theme", document.documentElement.classList.contains("tema-claro") ? "light" : "transparent_dark");
       s.setAttribute("data-lang", "es");
       s.setAttribute("data-loading", "lazy");
       s.setAttribute("crossorigin", "anonymous");
