@@ -3204,20 +3204,27 @@
   }
 
   /* ---- Canción de fondo de la página: suspense en loop ----
-     Suena en la página principal y en cridd memories, bajita y
-     con fade. En ISOFOBIA INVADERS y FLAPPY CRIDD se apaga suave
-     y manda ISOFOBIA 8-bit, como siempre. El navegador no deja
-     que suene sola al abrir: entra con el primer toque o tecla
-     en cualquier lado (la portada lo avisa y el aviso se va en
-     cuanto la canción entra). El botón «sonido» la apaga junto
-     con todo lo demás, y al volver de un juego regresa sola. */
+     Es LA canción de la página principal (y de cridd memories):
+     suena con fade y es la que manda fuera de los juegos. En
+     ISOFOBIA INVADERS, FLAPPY CRIDD y el SNAKE se apaga suave
+     y manda ISOFOBIA 8-bit, como siempre; la 8-bit solo suena
+     ahí, con el código /isofobia o en el prototipo MySpace.
+     El navegador no deja que suene sola al abrir: entra con el
+     primer toque o tecla en cualquier lado (la portada lo avisa
+     y el aviso se va en cuanto la canción entra). El botón
+     «sonido» la apaga junto con todo lo demás, y al volver de
+     un juego regresa sola: syncSuspense() apaga la 8-bit si se
+     escapó a la principal y pone esta de vuelta. */
   var suspense = document.getElementById("suspenseAudio");
+  var protoAudioEl = document.getElementById("protoAudio");
   var musicHint = document.getElementById("musicHint");
   var suspenseFade = null, suspenseFadeTarget = null;
   /* código ISOFOBIA: la 8-bit sonando en la pantalla principal;
      mientras esté activo, la canción de fondo no se mete */
   var isofobiaCodeOn = false;
-  var SUSPENSE_VOL = 0.6; /* la pista viene bajita de origen */
+  /* la pista viene bajita de origen (su pico anda en -10 dB):
+     a 0.9 se escucha en bocina de celular sin tapar nada */
+  var SUSPENSE_VOL = 0.9;
   if(suspense) suspense.volume = 0;
   function inGameHash(){
     /* el videoclip cuenta aquí: mientras se reproduce, ni la
@@ -3236,7 +3243,7 @@
     clearInterval(suspenseFade);
     suspenseFadeTarget = target;
     suspenseFade = setInterval(function(){
-      var v = suspense.volume, step = 0.025;
+      var v = suspense.volume, step = 0.04;
       if(Math.abs(v - target) <= step){
         suspense.volume = target;
         clearInterval(suspenseFade); suspenseFade = null; suspenseFadeTarget = null;
@@ -3248,14 +3255,29 @@
   }
   function suspensePlay(){
     if(!suspense || !soundOn || inGameHash() || document.hidden || isofobiaCodeOn) return;
+    /* en el prototipo MySpace manda su reproductor: si su
+       canción está sonando, la de fondo no se le encima */
+    if(protoAudioEl && !protoAudioEl.paused) return;
     if(suspense.paused){
       var pr = suspense.play();
       if(pr && pr.then){
         pr.then(function(){
           /* el fade entra ya que sí está sonando, no antes */
-          if(soundOn && !inGameHash() && !document.hidden && !isofobiaCodeOn)
+          if(soundOn && !inGameHash() && !document.hidden && !isofobiaCodeOn &&
+             !(protoAudioEl && !protoAudioEl.paused))
             suspenseFadeTo(SUSPENSE_VOL, false);
-        }).catch(function(){
+        }).catch(function(err){
+          if(err && err.name === "AbortError") return; /* un pause() se cruzó; el siguiente toque reintenta */
+          /* la cinta no cargó (red lenta o corte): se recarga y se
+             reintenta una vez, en vez de quedarse muda para siempre */
+          if(suspense.readyState < 2 && soundOn && !inGameHash() && !isofobiaCodeOn){
+            suspense.load();
+            var pr2 = suspense.play();
+            if(pr2 && pr2.then) pr2.then(function(){
+              if(soundOn && !inGameHash() && !document.hidden && !isofobiaCodeOn)
+                suspenseFadeTo(SUSPENSE_VOL, false);
+            }).catch(function(){ /* entra con el primer toque */ });
+          }
           /* autoplay bloqueado: entra con el primer toque */
         });
         return;
@@ -3265,8 +3287,14 @@
   }
   function suspenseStop(){ suspenseFadeTo(0, true); }
   function syncSuspense(){
-    if(inGameHash()) suspenseStop();
-    else suspensePlay();
+    if(inGameHash()){ suspenseStop(); return; }
+    /* fuera de los juegos manda la canción de fondo: si la
+       8-bit se escapó a la página principal (saliste de un
+       juego, del videoclip o del prototipo), se apaga suave
+       y suspense entra en su lugar. Solo el código /isofobia
+       la deja sonando aquí. */
+    if(!isofobiaCodeOn) bgmStop();
+    suspensePlay();
   }
   if(suspense){
     suspense.addEventListener("playing", function(){
