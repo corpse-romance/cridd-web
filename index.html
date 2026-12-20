@@ -2526,7 +2526,7 @@
     var stars = [];
     for(var i = 0; i < 80; i++) stars.push({x:Math.random()*W, y:Math.random()*H, r:Math.random()*1.6+.4, p:Math.random()*6.28});
 
-    var player, invaders, bullets, ebullets, particles, rowAlive, powerups = [];
+    var player, invaders, bullets, ebullets, particles, rowAlive, powerups = [], scorePops = [];
     var score = 0, lives = 3, wave = 1, combo = 0, shots = 0;
     /* power-ups por cubitos muertos: disparo doble cada 25,
        escudo de 1 golpe cada 35, metralleta cada 40, PIERCE THE
@@ -2577,6 +2577,11 @@
     }
 
     function rank(){
+      if(score >= 70000) return "dios de los patacridds";
+      if(score >= 50000) return "ese pa 100";
+      if(score >= 36000) return "mierda elegante";
+      if(score >= 26000) return "insanokridd";
+      if(score >= 18000) return "klamidioso";
       if(score >= 12000) return "FLAMA.BAND";
       if(score >= 7000) return "flamoso";
       if(score >= 3500) return "maquina de autismo";
@@ -2751,7 +2756,7 @@
       kills = 0; nextDoubleAt = 25; nextShieldAt = 35; nextGunAt = 40;
       nextPierceAt = 50; nextBeamAt = 100;
       gunTimer = 0; doubleTimer = 0; pierceTimer = 0; beamTimer = 0; beamOn = false;
-      shield = 0; powerups = []; lastHudSec = -1; boss = null; bossRush = [];
+      shield = 0; powerups = []; scorePops = []; lastHudSec = -1; boss = null; bossRush = [];
       prevBest = best; newRecord = false;
       player = {x:W/2, y:462, speed:410, invuln:0, tilt:0, prevX:W/2};
       setupWave(); hud();
@@ -2765,6 +2770,13 @@
           life:.45 + Math.random()*.4, t:0, s:2 + Math.random()*5,
           color:Math.random() < .25 ? "#f4fff8" : color});
       }
+    }
+    /* cada cubito muerto deja flotando el número de criddpoints
+       que dio, justo donde estaba, y se desvanece subiendo */
+    function popScore(x, y, points, color, size, delay){
+      scorePops.push({x:x, y:y, text:"+" + points, color:color,
+        size:size || 19, delay:delay || 0, t:0, life:.95 + (delay || 0)});
+      if(scorePops.length > 90) scorePops.splice(0, scorePops.length - 90);
     }
 
     function shoot(){
@@ -2881,9 +2893,12 @@
       burst(inv.x + inv.s/2, inv.y + inv.s/2, ROW_COLORS[inv.row], 18);
       if(byBullet){
         score += inv.points; combo++;
+        popScore(inv.x + inv.s/2, inv.y + inv.s/2, inv.points,
+                 ROW_COLORS[inv.row], inv.points >= 50 ? 22 : 19);
         hitSound();
         if(rowAlive[inv.row] === 0){
           score += 40;
+          popScore(inv.x + inv.s/2, inv.y - 8, 40, "#ffd21e", 18, .14);
           sfxArp(196 * Math.pow(2, (P.rows - 1 - inv.row) * 2 / 12), inv.row === 0);
           say(inv.mtts
             ? "<b>FILA MTTS DESTRUIDA.</b> El material sellado no sobrevivió. +40 criddpoints de bono."
@@ -3738,6 +3753,11 @@
         if(p.t >= p.life){ particles.splice(i,1); continue; }
         p.x += p.vx*dt; p.y += p.vy*dt; p.vy += (p.grav === undefined ? 260 : p.grav) * dt;
       }
+      for(i = scorePops.length - 1; i >= 0; i--){
+        var sp = scorePops[i]; sp.t += dt;
+        if(sp.t >= sp.life){ scorePops.splice(i,1); continue; }
+        if(sp.t > sp.delay) sp.y -= (reduced ? 16 : 44) * dt;
+      }
     }
 
     function drawShip(now){
@@ -3808,6 +3828,43 @@
       if(modo8Bits()) g.fillRect(px * 1.4 - 3, -10, 6, 6);
       else { g.beginPath(); g.arc(px * 1.4, -7, 2.6, 0, 6.29); g.fill(); }
 
+      g.restore();
+    }
+
+    /* vidas y puntaje también en la esquina inferior izquierda
+       del canvas, sin tocar la interfaz de arriba */
+    function drawBottomHud(){
+      var filled = "", empty = "", hi;
+      for(hi = 0; hi < lives; hi++) filled += "♥";
+      for(hi = lives; hi < 3; hi++) empty += "♡";
+      var scoreText = score + " criddpoints";
+      g.save();
+      g.textAlign = "left"; g.textBaseline = "middle";
+      g.font = pxFont("700 21px 'IBM Plex Mono', monospace");
+      var filledW = g.measureText(filled).width;
+      var emptyW = g.measureText(empty).width;
+      g.font = pxFont("700 19px 'IBM Plex Mono', monospace");
+      var scoreW = g.measureText(scoreText).width;
+      var w = 24 + filledW + emptyW + 14 + scoreW, h = 32;
+      var x = 12, y = H - h - 8;
+      g.fillStyle = "rgba(2,10,7,.74)";
+      g.fillRect(x, y, w, h);
+      g.strokeStyle = "rgba(55,255,154,.45)"; g.lineWidth = 1;
+      g.strokeRect(x + .5, y + .5, w - 1, h - 1);
+      var tx = x + 12, ty = y + h/2 + 1;
+      g.font = pxFont("700 21px 'IBM Plex Mono', monospace");
+      g.fillStyle = "#ff2e3f";
+      g.shadowColor = "rgba(255,46,63,.8)"; g.shadowBlur = 7;
+      g.fillText(filled, tx, ty); tx += filledW;
+      if(empty){
+        g.fillStyle = "rgba(255,139,150,.55)"; g.shadowBlur = 0;
+        g.fillText(empty, tx, ty); tx += emptyW;
+      }
+      tx += 14;
+      g.font = pxFont("700 19px 'IBM Plex Mono', monospace");
+      g.fillStyle = "#37ff9a";
+      g.shadowColor = "rgba(55,255,154,.75)"; g.shadowBlur = 7;
+      g.fillText(scoreText, tx, ty);
       g.restore();
     }
 
@@ -4314,6 +4371,29 @@
 
       drawShip(now);
 
+      /* los números de puntos que deja cada cubito al morir */
+      scorePops.forEach(function(sp){
+        if(sp.t < sp.delay) return;
+        var k = (sp.t - sp.delay) / (sp.life - sp.delay);
+        var alpha = k < .62 ? 1 : Math.max(0, 1 - (k - .62) / .38);
+        var scale = reduced ? 1
+          : k < .16 ? .72 + (k / .16) * .38
+          : 1.1 - Math.min(.1, (k - .16) * .14);
+        g.save();
+        g.translate(sp.x, sp.y);
+        g.scale(scale, scale);
+        g.globalAlpha = alpha;
+        g.font = pxFont("700 " + sp.size + "px 'IBM Plex Mono', monospace");
+        g.textAlign = "center"; g.textBaseline = "middle";
+        g.lineJoin = "round";
+        g.strokeStyle = "rgba(0,0,0,.88)"; g.lineWidth = 5;
+        g.strokeText(sp.text, 0, 0);
+        g.fillStyle = sp.color;
+        g.shadowColor = sp.color; g.shadowBlur = 9;
+        g.fillText(sp.text, 0, 0);
+        g.restore();
+      });
+
       if(boss && boss.intro > 0 && running){
         g.textAlign = "center";
         var tScale = reduced ? 1 : 1 + Math.sin(now / 90) * .02;
@@ -4424,6 +4504,7 @@
         g.fillText(over ? "captura y manden sus récords por DM · toca «Jugar otra vez»"
           : "toca «Jugar» para empezar", W/2, H/2 + 52);
       }
+      drawBottomHud();
       pixelate(g); /* código 8 BITS: el frame entero a modo cartucho */
     }
 
