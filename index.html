@@ -3498,13 +3498,14 @@
         <section class="gr-sec">
           <h4>Power-ups</h4>
           <ul class="gr-chips">
-            <li>metralleta</li>
+            <li>metralleta acumulable</li>
             <li>disparo doble</li>
             <li>escudo</li>
             <li>PIERCE THE VEIL</li>
             <li>rayo en línea</li>
             <li>vida</li>
             <li>MAGNET</li>
+            <li>RAMBO MODE · 1%</li>
           </ul>
         </section>
         <section class="gr-sec">
@@ -5531,10 +5532,14 @@
      aventarse) y cae una megabola del cielo (no la dispara él:
      cae del cielo, con aviso) que quita 2 corazones. Tumbar al
      jefe da vida extra. Power-ups por cubitos muertos: disparo
-     doble, escudo de 1 golpe, metralleta (5s), PIERCE THE VEIL
+     doble, escudo de 1 golpe, metralleta acumulable (cada una
+     +0.5 de velocidad por 5s con su propio reloj: x1.5, x2.0,
+     x2.5…), PIERCE THE VEIL
      (disparo a 0.5x por 10s, pero las balas perforan y
-     atraviesan a los cubitos), rayo en línea (3s), VIDA y
-     MAGNET, con el balanceo por probabilidades de abajo, y
+     atraviesan a los cubitos), rayo en línea (3s), VIDA,
+     MAGNET y RAMBO MODE (1% de aparecer: pantalla roja y
+     disparo x4 por 8s), con el balanceo por probabilidades
+     de abajo, y
      todos se combinan entre sí sin
      cancelarse (el mismo tipo suma tiempo; el escudo se acumula
      hasta x3), MENOS el rayo: al agarrarlo, los demás power-ups
@@ -5638,16 +5643,18 @@
       doubleImg.onload = beamImg.onload = pierceImg.onload =
       function(){ draw(performance.now()); };
     var POWERUP_SPRITES = {
-      gun:    {img:gunImg,    color:"#ff8a1e", glow:"255,138,30",  label:"METRALLETA", badge:"x1.5"},
+      gun:    {img:gunImg,    color:"#ff8a1e", glow:"255,138,30",  label:"METRALLETA", badge:"+0.5"},
       shield: {img:shieldImg, color:"#54e0ff", glow:"84,224,255",  label:"ESCUDO",     badge:"1"},
       double: {img:doubleImg, color:"#b26bff", glow:"178,107,255", label:"DOBLE",      badge:""},
       beam:   {img:beamImg,   color:"#ffd21e", glow:"255,210,30",  label:"RAYO",       badge:""},
       pierce: {img:pierceImg, color:"#ff2e3f", glow:"255,46,63",   label:"PIERCE THE VEIL", badge:"0.5x", labelSize:9},
       vida:   {img:null,      color:"#ff4d6d", glow:"255,77,109",  label:"VIDA",       badge:"+1"},
-      magnet: {img:null,      color:"#54e0ff", glow:"84,224,255",  label:"MAGNET",     badge:"8s"}
+      magnet: {img:null,      color:"#54e0ff", glow:"84,224,255",  label:"MAGNET",     badge:"8s"},
+      rambo:  {img:null,      color:"#ff1e1e", glow:"255,30,30",   label:"RAMBO MODE", badge:"x4", labelSize:10}
     };
-    /* iconos dibujados para los power-ups sin sprite (VIDA y
-       MAGNET): mismo lenguaje visual, sin duplicar recursos */
+    /* iconos dibujados para los power-ups sin sprite (VIDA,
+       MAGNET y RAMBO MODE): mismo lenguaje visual, sin
+       duplicar recursos */
     function drawPowerIcon(type, box){
       var u = box / 64;
       g.save(); g.scale(u, u); g.lineJoin = "round"; g.lineCap = "round";
@@ -5677,6 +5684,44 @@
         [-24, -8, 8, 24].forEach(function(fx){
           g.beginPath(); g.moveTo(fx, 20); g.lineTo(fx * .55, 31); g.stroke();
         });
+      }else if(type === "rambo"){
+        /* RAMBO MODE: bandana roja con nudo y colas, ojos
+           enojados y fila de balas doradas abajo */
+        g.shadowColor = "rgba(255,30,30,.95)"; g.shadowBlur = 14;
+        g.fillStyle = "#c40000";
+        g.beginPath(); /* colas de la bandana */
+        g.moveTo(-24, -16); g.lineTo(-34, -2); g.lineTo(-24, 2); g.closePath();
+        g.moveTo(24, -16); g.lineTo(34, -2); g.lineTo(24, 2); g.closePath();
+        g.fill();
+        g.fillStyle = "#ff1e1e";
+        g.beginPath();
+        if(g.roundRect) g.roundRect(-27, -27, 54, 17, 6);
+        else g.rect(-27, -27, 54, 17);
+        g.fill();
+        g.shadowBlur = 0;
+        g.fillStyle = "rgba(255,255,255,.85)";
+        g.fillRect(-27, -15, 54, 3);
+        g.beginPath(); g.arc(0, -18, 6, 0, 6.29);
+        g.fillStyle = "#8f0000"; g.fill();
+        g.strokeStyle = "#ffd7d7"; g.lineWidth = 2; g.stroke();
+        /* ojos enojados */
+        g.strokeStyle = "#ffffff"; g.lineWidth = 4.5;
+        g.beginPath();
+        g.moveTo(-20, -4); g.lineTo(-6, 2);
+        g.moveTo(20, -4); g.lineTo(6, 2);
+        g.stroke();
+        g.fillStyle = "#ffffff";
+        g.beginPath(); g.arc(-11, 6, 3.4, 0, 6.29); g.fill();
+        g.beginPath(); g.arc(11, 6, 3.4, 0, 6.29); g.fill();
+        /* balas doradas */
+        [-21, -7, 7, 21].forEach(function(bx){
+          g.fillStyle = "#ffd21e";
+          g.beginPath();
+          g.moveTo(bx - 4, 26); g.lineTo(bx - 4, 17);
+          g.lineTo(bx, 11); g.lineTo(bx + 4, 17); g.lineTo(bx + 4, 26);
+          g.closePath(); g.fill();
+          g.fillStyle = "#b45309"; g.fillRect(bx - 4, 23, 8, 3);
+        });
       }
       g.restore();
       return true;
@@ -5702,19 +5747,32 @@
        perfora cubitos, y el rayo en línea dura 3 segundos */
     var kills = 0;
     /* BALANCEO DE POWER-UPS: distribución de aparición que suma
-       100. "otros" (12%) cae en los power-ups existentes que no
-       son el rayo (metralleta/doble/escudo/pierce), porque no hay
-       un séptimo tipo escondido ni se agrega bomba. Reglas: máx.
-       5 en pantalla, mín. 2s entre apariciones, y las bajas
-       normales generan como máximo 1 aparición cada 5 bajas. */
+       100. RAMBO MODE es el del 1%: 1 de cada 100 drops, en
+       promedio (ese 1 salió de "otros", que bajó de 12 a 11).
+       "otros" cae en los power-ups existentes que no son el
+       rayo (metralleta/doble/escudo/pierce). Reglas: máx. 5 en
+       pantalla, mín. 2s entre apariciones, y las bajas normales
+       generan como máximo 1 aparición cada 5 bajas. */
     var POWER_DROP_TABLE = [
       {type:"gun", w:18}, {type:"double", w:15}, {type:"shield", w:15},
       {type:"pierce", w:15}, {type:"vida", w:5}, {type:"magnet", w:12},
-      {type:"beam", w:8}, {type:"otros", w:12}
+      {type:"beam", w:8}, {type:"rambo", w:1}, {type:"otros", w:11}
     ];
     var dropCounter = 0, lastDropAt = -10, pendingDrops = [], gameTime = 0;
     var beamDropsLeft = 0; /* el rayo: máx. 2 power-ups por activación */
     var gunTimer = 0, doubleTimer = 0, pierceTimer = 0, beamTimer = 0, magnetTimer = 0, shield = 0, lastHudSec = -1;
+    /* METRALLETA ACUMULABLE: cada metralleta que agarras suma
+       +0.5 de velocidad (1ra x1.5, 2da x2.0, 3ra x2.5 y así)
+       y trae su propio reloj de 5s: cuando a una se le acaba
+       el tiempo, solo se cae esa y bajas un escalón, no todo.
+       gunStacks guarda los segundos que le quedan a cada una;
+       gunTimer es el mayor, para el HUD y el estado. */
+    var gunStacks = [];
+    /* RAMBO MODE: el power-up del 1%. Pantalla roja y disparo
+       x4 (400%) por 8s; se multiplica con la metralleta
+       acumulada y con todo lo demás, menos el rayo, que lo
+       deja en pausa como a los demás. */
+    var ramboTimer = 0;
     var beamOn = false, beamSfxCd = 0;
     /* EL RAYO NO SE COMBINA: mientras beamTimer corre, los demás
        power-ups están EN PAUSA: sus relojes no bajan y sus efectos
@@ -5723,7 +5781,24 @@
        mejoras roguelike permanentes no son power-ups: esas siguen.
        Todo efecto de power-up pregunta por estos ayudantes. */
     function beamActive(){ return beamTimer > 0; }
-    function gunOn(){ return gunTimer > 0 && !beamActive(); }
+    function gunOn(){ return gunStacks.length > 0 && !beamActive(); }
+    function ramboOn(){ return ramboTimer > 0 && !beamActive(); }
+    function gunSpeedMult(){ return 1 + .5 * gunStacks.length; }
+    function gunNextExpiry(){
+      return gunStacks.length ? Math.min.apply(null, gunStacks) : 0;
+    }
+    function syncGunTimer(){
+      gunTimer = gunStacks.length ? Math.max.apply(null, gunStacks) : 0;
+    }
+    function fmtMult(x){ return "x" + x.toFixed(1); }
+    /* cadencia total de power-ups: metralleta acumulada,
+       RAMBO MODE x4 y PIERCE 0.5x se multiplican entre sí,
+       más la reliquia de velocidad. Con el rayo activo todo
+       eso está en pausa y no cuenta. */
+    function powerFireRateMult(){
+      return (gunOn() ? gunSpeedMult() : 1) * (ramboOn() ? 4 : 1) *
+        (pierceOn() ? .5 : 1) * fireRateMult();
+    }
     function doubleOn(){ return doubleTimer > 0 && !beamActive(); }
     function pierceOn(){ return pierceTimer > 0 && !beamActive(); }
     function magnetOn(){ return magnetTimer > 0 && !beamActive(); }
@@ -5766,7 +5841,8 @@
        corazón) y MAGNET (8s atrayendo power-ups y CP), y
        balanceo por probabilidades (metralleta 18, doble 15,
        escudo 15, pierce 15, vida 5, magnet 12, rayo 8, otros
-       12; máx. 5 en pantalla, mín. 2s entre apariciones, máx.
+       11 y RAMBO MODE 1; máx. 5 en pantalla, mín. 2s entre
+       apariciones, máx.
        1 drop por cada 5 bajas normales, rayo máx. 2 por
        activación). Enemigos nuevos, con fotos de nosotros de
        sprite: ARMORED (la cara pintada de blanco, escudo de
@@ -5958,7 +6034,11 @@
         var parts = [];
         var pausa = beamActive() ? " (en pausa por el rayo)" : "";
         if(beamTimer > 0) parts.push("¡RAYO EN LÍNEA! · " + Math.ceil(beamTimer) + "s");
-        if(gunTimer > 0) parts.push("metralleta x1.5 · " + Math.ceil(gunTimer) + "s" + pausa);
+        if(ramboTimer > 0) parts.push("¡RAMBO MODE! x4 · " + Math.ceil(ramboTimer) + "s" + pausa);
+        if(gunStacks.length) parts.push("metralleta " + fmtMult(gunSpeedMult()) +
+          (gunStacks.length > 1
+            ? " (" + gunStacks.length + " acumuladas) · baja en " + Math.ceil(gunNextExpiry()) + "s"
+            : " · " + Math.ceil(gunTimer) + "s") + pausa);
         if(doubleTimer > 0) parts.push("disparo doble · " + Math.ceil(doubleTimer) + "s" + pausa);
         if(pierceTimer > 0) parts.push("PIERCE THE VEIL 0.5x · perfora cubitos · " + Math.ceil(pierceTimer) + "s" + pausa);
         if(magnetTimer > 0) parts.push("MAGNET · atrae power-ups y CP · " + Math.ceil(magnetTimer) + "s" + pausa);
@@ -6303,7 +6383,8 @@
       score = 0; lives = 3; wave = 1; combo = 0; shots = 0; over = false;
       kills = 0; dropCounter = 0; lastDropAt = -10; pendingDrops = [];
       gameTime = 0; beamDropsLeft = 0;
-      gunTimer = 0; doubleTimer = 0; pierceTimer = 0; beamTimer = 0; magnetTimer = 0; beamOn = false;
+      gunTimer = 0; gunStacks = []; ramboTimer = 0;
+      doubleTimer = 0; pierceTimer = 0; beamTimer = 0; magnetTimer = 0; beamOn = false;
       shield = 0; powerups = []; scorePops = []; lastHudSec = -1; boss = null; bossRush = [];
       announcedRosa = false; announcedArcoiris = false; announcedExtra = false;
       rogue = {speed:0, damage:0, life:0, mini:0, diag:0, nuke:0,
@@ -6355,18 +6436,20 @@
       if(scorePops.length > 90) scorePops.splice(0, scorePops.length - 90);
     }
 
-    /* cadencia combinada: metralleta x1.5, PIERCE THE VEIL 0.5x y
-       la mejora de velocidad se multiplican entre sí, sin que
-       ninguno cancele al otro (metralleta+PIERCE = 0.75x, pero
-       perforando y con más balas en el aire). Con el rayo activo
-       metralleta y PIERCE están en pausa: no cuentan. */
+    /* cadencia combinada: metralleta acumulable (x1.5, x2.0,
+       x2.5…), RAMBO MODE x4, PIERCE THE VEIL 0.5x y la mejora
+       de velocidad se multiplican entre sí, sin que ninguno
+       cancele al otro. Con el rayo activo los power-ups están
+       en pausa: no cuentan. */
     function fireInterval(){
-      var rate = (gunOn() ? 1.5 : 1) * (pierceOn() ? .5 : 1) * fireRateMult();
-      return .19 / rate;
+      return .19 / powerFireRateMult();
     }
     function bulletCap(){
       var cap = 4;
-      if(gunOn()) cap = Math.max(cap, 8);
+      /* el tope de balas crece con la cadencia: si no, RAMBO
+         MODE y la metralleta acumulada se topaban con el cap
+         y el x4 no se sentía de verdad */
+      cap = Math.max(cap, Math.ceil(5 * powerFireRateMult()) - 1);
       if(doubleOn()) cap = Math.max(cap, 10);
       if(rogue.diag > 0) cap += synSpeedDiag() ? 2 : 1;
       if(mini.alive) cap += 2;
@@ -6425,6 +6508,8 @@
         if(rogue.afterimage > 0)
           afterShots.push({at:gameTime + afterDelay(), electric:electric,
                            double:doubleOn()});
+        if(ramboOn())
+          burst(player.x, player.y - 36, "#ff2e3f", 3);
         if(electric){
           burst(player.x, player.y - 34, "#54e0ff", 14);
           tone({f:1560, to:320, type:"sawtooth", d:.18, v:.06, cut:3400});
@@ -6449,7 +6534,7 @@
 
     var POWERUP_LABELS = {gun:"metralleta", double:"disparo doble",
       shield:"escudo", pierce:"PIERCE THE VEIL", beam:"rayo en línea",
-      vida:"vida", magnet:"MAGNET"};
+      vida:"vida", magnet:"MAGNET", rambo:"RAMBO MODE"};
     /* BUILD HISTORY: la pantalla de estadísticas al terminar la
        partida, ordenada y con la estética arcade de siempre */
     function showBuildHistory(why){
@@ -6563,7 +6648,7 @@
       powerups.push({x:x, baseX:x, y:y, type:type, phase:Math.random() * 6.28});
       if(quiet) return;
       tone({f:660, to:1320, type:"square", d:.16, v:.05, cut:2800});
-      if(type === "gun") say("<b>¡CAYÓ UNA METRALLETA!</b> Atrápala con el avión y disparas <b>x1.5 más rápido</b> por 5 segundos. Se combina con todo menos el rayo: si el rayo está activo, queda en pausa hasta que se apague.");
+      if(type === "gun") say("<b>¡CAYÓ UNA METRALLETA!</b> Atrápala y sumas <b>+0.5 de velocidad</b> por 5 segundos: la primera te pone a <b>x1.5</b>, si agarras otra antes de que se acabe subes a <b>x2.0</b>, luego <b>x2.5</b> y así. Cada una trae su propio reloj y se cae sola. Se combina con todo menos el rayo: si el rayo está activo, queda en pausa hasta que se apague.");
       else if(type === "shield") say("<b>¡CAYÓ UN ESCUDO!</b> Atrápalo y aguanta <b>1 golpe</b> por ti" +
         (rogue.mini > 0 ? " y <b>otro igualito para tu mini nave</b>, cada quien el suyo" : "") +
         ". Si ya traes escudo, se suma (hasta x3).");
@@ -6572,6 +6657,7 @@
       else if(type === "pierce") say("<b>¡CAYÓ PIERCE THE VEIL!</b> Atrápalo: disparas a velocidad <b>0.5x</b>, pero las balas <b>perforan y atraviesan a los cubitos</b> y siguen de largo. Se combina con todo menos el rayo.");
       else if(type === "vida") say("<b>¡CAYÓ UNA VIDA!</b> Atrápala y sumas <b>1 corazón</b> al instante. No es la reliquia de vida: esta es de la partida, no sube tu máximo permanente.");
       else if(type === "magnet") say("<b>¡CAYÓ UN MAGNET!</b> Por <b>8 segundos</b> los power-ups cercanos y los CP en pantalla vuelan hacia tu nave.");
+      else if(type === "rambo") say("<b>¡CAYÓ RAMBO MODE!</b> ¡El del <b>1%</b>! Atrápalo: <b>toda la pantalla se pone roja</b> y disparas <b>x4 más rápido (400%)</b> por 8 segundos. Se multiplica con la metralleta acumulada y con todo, menos el rayo, que lo deja en pausa.");
     }
     /* COMBINACIÓN DE POWER-UPS: ninguno cancela a otro y cada
        efecto conserva su propio reloj; recoger el mismo tipo suma
@@ -6580,7 +6666,9 @@
        paran y sus efectos se apagan, y al terminar vuelven. */
     function activePowerNames(except){
       var names = [];
-      if(gunTimer > 0 && except !== "gun") names.push("metralleta");
+      if(ramboTimer > 0 && except !== "rambo") names.push("RAMBO MODE x4");
+      if(gunStacks.length && except !== "gun")
+        names.push("metralleta " + fmtMult(gunSpeedMult()));
       if(doubleTimer > 0 && except !== "double") names.push("disparo doble");
       if(pierceTimer > 0 && except !== "pierce") names.push("PIERCE THE VEIL");
       if(magnetTimer > 0 && except !== "magnet") names.push("MAGNET");
@@ -6620,13 +6708,38 @@
         say((magnetWas ? "<b>¡MAGNET OTRA VEZ!</b> Se suma el tiempo: " : "<b>¡MAGNET!</b> Por ") +
             Math.ceil(magnetTimer) + " segundos los power-ups cercanos y los CP en pantalla vuelan hacia ti." +
             comboSuffix("magnet"));
+      }else if(p.type === "rambo"){
+        var ramboWas = ramboTimer > 0;
+        ramboTimer = Math.min(16, ramboTimer + 8);
+        burst(player.x, player.y - 18, "#ff1e1e", 34);
+        burst(player.x, player.y - 18, "#ffd21e", 16);
+        sfxArp(196); sfxGlitch();
+        tone({f:98, to:392, type:"sawtooth", d:.5, v:.1, cut:1600});
+        if(!beamActive()){
+          announceFx("¡RAMBO MODE! x4", "#ff2e3f");
+          fireCd = Math.min(fireCd, fireInterval());
+          if(mini.alive) mini.fireCd = Math.min(mini.fireCd, .36 / powerFireRateMult());
+        }
+        popText(player.x, player.y - 56, "RAMBO MODE x4", "#ff2e3f", 21);
+        say((ramboWas ? "<b>¡RAMBO MODE OTRA VEZ!</b> Se suma el tiempo: " : "<b>¡RAMBO MODE!</b> ¡El del 1%! Pantalla roja y disparas <b>x4 más rápido (400%)</b> por ") +
+            Math.ceil(ramboTimer) + " segundos. ¡A barrer todo!" + comboSuffix("rambo"));
       }else if(p.type === "gun"){
-        var gunWas = gunTimer > 0;
-        gunTimer = Math.min(10, gunTimer + 5);
+        gunStacks.push(5); /* cada metralleta: +0.5 y su reloj de 5s */
+        syncGunTimer();
         burst(player.x, player.y - 18, "#ff8a1e", 20);
         sfxArp(880);
-        say((gunWas ? "<b>¡METRALLETA OTRA VEZ!</b> Se suma el tiempo: " : "<b>¡METRALLETA!</b> Disparas <b>x1.5 más rápido</b> por ") +
-            Math.ceil(gunTimer) + " segundos. ¡A barrer cubitos!" + comboSuffix("gun"));
+        if(!beamActive()){
+          fireCd = Math.min(fireCd, fireInterval());
+          if(mini.alive) mini.fireCd = Math.min(mini.fireCd, .36 / powerFireRateMult());
+        }
+        popText(player.x, player.y - 52,
+          "METRALLETA " + fmtMult(gunSpeedMult()), "#ff8a1e", 17);
+        say((gunStacks.length > 1
+              ? "<b>¡METRALLETA ACUMULADA!</b> Ya traes <b>" + gunStacks.length +
+                "</b>: disparas a <b>" + fmtMult(gunSpeedMult()) + "</b>. "
+              : "<b>¡METRALLETA!</b> Disparas a <b>x1.5</b> por 5 segundos. ") +
+            "Cada metralleta suma <b>+0.5</b> (x1.5, x2.0, x2.5…) con su propio reloj de 5s: cuando a una se le acabe, bajas un escalón. ¡A barrer cubitos!" +
+            comboSuffix("gun"));
       }else if(p.type === "double"){
         var doubleWas = doubleTimer > 0;
         doubleTimer = Math.min(20, doubleTimer + 10);
@@ -6749,8 +6862,7 @@
       mini.fireCd -= dt;
       if(keys.fire && mini.fireCd <= 0 && bullets.length < bulletCap() + 2){
         addBullet(mini.x, mini.y - 20, 0, -545, miniDamage(), "mini");
-        var rate = (gunOn() ? 1.5 : 1) * (pierceOn() ? .5 : 1) * fireRateMult();
-        mini.fireCd = .36 / rate;
+        mini.fireCd = .36 / powerFireRateMult();
         tone({f:980 + (shots % 3) * 90, to:320, type:"square", d:.05, v:.02, cut:3000});
       }
       /* sinergia mini nave + ORBITAL CHAOS: la mini gana un
@@ -8071,9 +8183,25 @@
         beamTimer -= dt;
         if(beamTimer <= 0){ beamTimer = 0; beamOn = false; powerExpired("beam", "<b>Se apagó el rayo en línea.</b> Fueron segundos de gloria."); }
       }else{
-        if(gunTimer > 0){
-          gunTimer -= dt;
-          if(gunTimer <= 0){ gunTimer = 0; powerExpired("gun", "<b>Se acabó la metralleta.</b>"); }
+        if(ramboTimer > 0){
+          ramboTimer -= dt;
+          if(ramboTimer <= 0){ ramboTimer = 0; powerExpired("rambo", "<b>Se acabó RAMBO MODE.</b> La pantalla vuelve a su color."); }
+        }
+        if(gunStacks.length){
+          var gunBefore = gunStacks.length;
+          gunStacks = gunStacks.map(function(t){ return t - dt; })
+            .filter(function(t){ return t > 0; });
+          syncGunTimer();
+          if(gunStacks.length < gunBefore){
+            if(gunStacks.length){
+              /* se cayó una, pero sigues con las demás */
+              popText(player.x, player.y - 52,
+                "metralleta " + fmtMult(gunSpeedMult()), "#ff8a1e", 15);
+              hud();
+            }else{
+              powerExpired("gun", "<b>Se acabó la metralleta.</b>");
+            }
+          }
         }
         if(doubleTimer > 0){
           doubleTimer -= dt;
@@ -8106,7 +8234,7 @@
       /* con el rayo activo el HUD sigue su cuenta, no la de los
          power-ups en pausa (esos no bajan) */
       var hudSec = Math.ceil(Math.max(beamActive() ? beamTimer :
-          Math.max(gunTimer, doubleTimer, pierceTimer, magnetTimer),
+          Math.max(gunTimer, ramboTimer, doubleTimer, pierceTimer, magnetTimer),
         mini.alive ? 0 : mini.respawnT,
         phantomCharges < rogue.phantom ? phantomRechargeT : 0,
         phantomTempT));
@@ -8121,7 +8249,7 @@
       if(beamOn){
         /* rayo en línea: destruye toda la columna que tocas, SOLO.
            Nada de columnas extra del disparo doble, ni ancho de
-           PIERCE, ni x1.5 de metralleta: esos están en pausa. Solo
+           PIERCE, ni metralleta acumulada, ni RAMBO MODE: en pausa. Solo
            escala con la mejora roguelike de daño, que es permanente. */
         beamSfxCd -= dt;
         if(beamSfxCd <= 0){
@@ -8717,10 +8845,11 @@
         g.restore();
       }
 
-      /* flamita simple, del color del avión */
-      var len = 15 + (reduced ? 0 : Math.sin(now / 60) * 3 + Math.random() * 3);
+      /* flamita simple, del color del avión (roja y más grande
+         en RAMBO MODE) */
+      var len = (ramboOn() ? 24 : 15) + (reduced ? 0 : Math.sin(now / 60) * 3 + Math.random() * 3);
       g.globalAlpha *= .85;
-      g.fillStyle = shipColor;
+      g.fillStyle = ramboOn() ? "#ff2e3f" : shipColor;
       g.beginPath();
       g.moveTo(-6, 17);
       g.lineTo(0, 17 + len);
@@ -8729,9 +8858,9 @@
 
       g.globalAlpha = player.invuln > 0 ? .45 + .35 * Math.sin(now / 55) : 1;
       /* cuerpo: delta suave, negro con el contorno del color elegido */
-      g.fillStyle = "#101613";
-      g.strokeStyle = shipColor;
-      g.lineWidth = 2;
+      g.fillStyle = ramboOn() ? "#2a0205" : "#101613";
+      g.strokeStyle = ramboOn() ? "#ff2e3f" : shipColor;
+      g.lineWidth = ramboOn() ? 3 : 2;
       g.lineJoin = "round";
       g.beginPath();
       g.moveTo(0, -34);
@@ -8744,7 +8873,7 @@
       /* el ojo, del color del avión, mirando hacia donde vas;
          cuadrado cuando el código 8 BITS está activo */
       var px = tilt * 3;
-      g.fillStyle = shipColor;
+      g.fillStyle = ramboOn() ? "#ff2e3f" : shipColor;
       if(modo8Bits()) g.fillRect(px - 6, -13, 12, 12);
       else { g.beginPath(); g.arc(px, -7, 6, 0, 6.29); g.fill(); }
       g.fillStyle = "#02120a";
@@ -8826,8 +8955,10 @@
     function drawActivePowers(now){
       var act = [];
       var pausedByBeam = beamActive();
+      if(ramboTimer > 0) act.push({type:"rambo", t:ramboTimer, max:8, paused:pausedByBeam});
       if(beamTimer > 0) act.push({type:"beam", t:beamTimer, max:6});
-      if(gunTimer > 0) act.push({type:"gun", t:gunTimer, max:10, paused:pausedByBeam});
+      if(gunStacks.length) act.push({type:"gun", t:gunNextExpiry(), max:5,
+        paused:pausedByBeam, label:fmtMult(gunSpeedMult())});
       if(doubleTimer > 0) act.push({type:"double", t:doubleTimer, max:20, paused:pausedByBeam});
       if(pierceTimer > 0) act.push({type:"pierce", t:pierceTimer, max:20, paused:pausedByBeam});
       if(magnetTimer > 0) act.push({type:"magnet", t:magnetTimer, max:16, paused:pausedByBeam});
@@ -8857,6 +8988,7 @@
         g.textAlign = "center";
         g.fillStyle = a.paused ? "#9db8a9" : "#f4fff8";
         g.fillText(a.paused ? "pausa" :
+          a.label ? a.label :
           a.type === "shield" ? "x" + shield + (rogue.mini > 0 ? "+" + mini.shield : "")
                                : Math.ceil(a.t) + "s", x + box/2, y0 + box - 4);
         if(a.max > 0){
@@ -8977,7 +9109,18 @@
     function draw(now){
       if(running) placeInvaders(now);
       var px8 = modo8Bits();
-      if(px8){ g.fillStyle = "#000"; g.fillRect(0, 0, W, H); }
+      var rambo = ramboOn() && !over;
+      if(rambo){
+        /* RAMBO MODE: toda la pantalla roja, con viñeta que
+           late tantito (sin latido si hay reduced motion) */
+        var pulse = reduced ? 0 : .5 + .5 * Math.sin(now / 130);
+        var bgGrad = g.createRadialGradient(W/2, H/2, 60, W/2, H/2, 460);
+        bgGrad.addColorStop(0, px8 ? "#3d0006" : "#57060d");
+        bgGrad.addColorStop(1, "#180103");
+        g.fillStyle = bgGrad; g.fillRect(0, 0, W, H);
+        g.fillStyle = "rgba(255,20,35," + (.10 + pulse * .07) + ")";
+        g.fillRect(0, 0, W, H);
+      }else if(px8){ g.fillStyle = "#000"; g.fillRect(0, 0, W, H); }
       else g.clearRect(0, 0, W, H);
       stars.forEach(function(s){
         if(px8){
@@ -8988,7 +9131,7 @@
           g.fillRect(Math.round(s.x/4)*4, Math.round(s.y/4)*4, 4, 4);
         }else{
           g.globalAlpha = .35 + .35*Math.sin(now/700 + s.p);
-          g.fillStyle = "#cfe9da";
+          g.fillStyle = rambo ? "#ffb3ab" : "#cfe9da";
           g.fillRect(s.x, s.y, s.r, s.r);
         }
       });
@@ -8997,7 +9140,7 @@
         g.fillStyle = "#00e436";
         for(var gx = 12; gx < W - 12; gx += 24) g.fillRect(gx, 498, 16, 4);
       }else{
-        g.strokeStyle = "rgba(55,255,154,.4)"; g.lineWidth = 1;
+        g.strokeStyle = rambo ? "rgba(255,80,90,.55)" : "rgba(55,255,154,.4)"; g.lineWidth = 1;
         g.setLineDash([8,7]);
         g.beginPath(); g.moveTo(14, 500); g.lineTo(W-14, 500); g.stroke();
         g.setLineDash([]);
@@ -9546,6 +9689,7 @@
             : b.orbital ? "#ffd21e"
             : b.after ? "#ff6ec7"
             : b.mini ? "#54e0ff"
+            : ramboOn() ? "#ff2e3f"
             : b.ghostLeft > 0 ? "#e9d5ff" : shipColor;
           if(b.ghostLeft > 0 || b.orbital){
             g.shadowColor = g.fillStyle; g.shadowBlur = 10;
@@ -9740,6 +9884,24 @@
         g.fillText("NUKE", W/2 + 3, H/2 - 40);
         g.fillStyle = "#ffffff";
         g.fillText("NUKE", W/2, H/2 - 43);
+        g.restore();
+      }
+
+      /* RAMBO MODE: baño rojo sobre todo el mundo (bajo los
+         avisos, pa que se sigan leyendo) + borde que late */
+      if(rambo){
+        var rPulse = reduced ? 0 : .5 + .5 * Math.sin(now / 130);
+        g.fillStyle = "rgba(255,0,25," + (.13 + rPulse * .05) + ")";
+        g.fillRect(0, 0, W, H);
+        var vig = g.createRadialGradient(W/2, H/2, 190, W/2, H/2, 470);
+        vig.addColorStop(0, "rgba(160,0,12,0)");
+        vig.addColorStop(1, "rgba(160,0,12," + (.38 + rPulse * .14) + ")");
+        g.fillStyle = vig; g.fillRect(0, 0, W, H);
+        g.save();
+        g.strokeStyle = "rgba(255,30,45," + (.65 + rPulse * .3) + ")";
+        g.lineWidth = 5;
+        g.shadowColor = "rgba(255,30,45,.9)"; g.shadowBlur = 18;
+        g.strokeRect(3, 3, W - 6, H - 6);
         g.restore();
       }
 
@@ -10326,7 +10488,11 @@
           fx:fxCurrent ? fxCurrent.text : null,
           build:buildList().map(function(b){ return b.label; }),
           synergies:synergyList(), over:over, running:running, rulesOpen:rulesOpen,
-          timers:{gun:gunTimer, double:doubleTimer, pierce:pierceTimer, beam:beamTimer, magnet:magnetTimer, shield:shield},
+          timers:{gun:gunTimer, gunStacks:gunStacks.slice(),
+            gunSpeed:gunSpeedMult(), rambo:ramboTimer,
+            fireRate:powerFireRateMult(), fireInterval:fireInterval(),
+            bulletCap:bulletCap(),
+            double:doubleTimer, pierce:pierceTimer, beam:beamTimer, magnet:magnetTimer, shield:shield},
           phantom:{charges:phantomCharges, rechargeT:phantomRechargeT, tempT:phantomTempT},
           overcharge:{count:overchargeCount, threshold:overchargeThreshold()},
           ghostAllowance:ghostAllowance(), afterDelay:afterDelay(), afterFactor:afterFactor(),
@@ -11199,6 +11365,12 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"1.10", name:"RAMBO MODE", changes:[
+        "ISOFOBIA INVADERS: nuevo power-up RAMBO MODE, con 1% de aparecer en los drops.",
+        "Al agarrarlo, toda la pantalla se pone roja y disparas x4 más rápido (400%) por 8 segundos.",
+        "La metralleta ahora se acumula: cada una suma +0.5 de velocidad (x1.5, x2.0, x2.5…) con su propio reloj de 5s, y al acabarse una solo bajas un escalón.",
+        "RAMBO MODE se multiplica con la metralleta acumulada; el rayo lo deja en pausa como a los demás power-ups."
+      ]},
       { version:"1.9", name:"RELIQUIAS CAÓTICAS", changes:[
         "ISOFOBIA INVADERS: cada 2 oleadas limpias eliges 1 de 2 reliquias.",
         "Los jefes ya no regalan reliquia: al caer te bajan reliquias al azar. TAVIO 1, ESE PA NUEVE 2 y BREAD DURST 3.",
