@@ -522,6 +522,22 @@
   .game-page-brand em{font-style:normal;color:var(--green)}
   .game-page{padding-top:3.9rem}
   .game-back-bottom{margin-top:2rem}
+  /* Descarga directa de ISOFOBIA INVADERS (PC / APK): cortita,
+     sin anuncio enorme. Los archivos viven en descargas/ como
+     .b64 y el botón los baja, los decodifica y guarda el real. */
+  .game-downloads{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+  .game-dl-btn{min-height:44px;padding:.6rem 1.05rem;font-size:.8rem;
+    letter-spacing:.06em;text-transform:none}
+  .game-dl-btn[disabled]{opacity:.55;pointer-events:none}
+  .game-dl-help{font-family:var(--mono);font-size:.75rem;color:var(--dim);
+    letter-spacing:.05em;line-height:1.6;margin:.65rem 0 0}
+  .game-dl-status{font-family:var(--mono);font-size:.75rem;color:var(--cyan);
+    letter-spacing:.05em;line-height:1.6;margin:.35rem 0 0}
+  .game-dl-status:empty{display:none}
+  .game-dl-status.bad{color:var(--red)}
+  @media(max-width:560px){
+    .game-dl-btn{flex:1 1 100%;justify-content:center}
+  }
   @media(max-width:560px){
     .game-page-brand{display:none}
     .game-page-bar{justify-content:flex-start}
@@ -2500,6 +2516,93 @@
     </div>
     <!-- DESCRIPCIÓN FIJA de ISOFOBIA INVADERS: no cambiar ni ampliar, sin importar lo que se agregue al juego. -->
     <p class="lede">esto es isofobia invaders, una copia trucha de space invaders. cada que limpias la pantalla se rellena, esto es infinito, asi que suerte jajaa.</p>
+
+    <div class="game-downloads">
+      <button type="button" class="btn ghost game-dl-btn" data-dl-src="descargas/ISOFOBIA-INVADERS-PC.zip.b64" data-dl-name="ISOFOBIA-INVADERS-PC.zip" data-dl-type="application/zip">⬇ descargar para PC</button>
+      <button type="button" class="btn ghost game-dl-btn" data-dl-src="descargas/ISOFOBIA-INVADERS.apk.b64" data-dl-name="ISOFOBIA-INVADERS.apk" data-dl-type="application/vnd.android.package-archive">⬇ descargar APK (Android)</button>
+    </div>
+    <p class="game-dl-help">PC: descomprime y abre JUGAR.bat · Android: instala el APK (puede pedir permitir instalar)</p>
+    <p class="game-dl-status" id="gameDlStatus" aria-live="polite"></p>
+    <script>
+    /* Descarga directa de ISOFOBIA INVADERS: los archivos están
+       publicados en descargas/ como base64 (.b64) porque el
+       conector de GitHub no acepta binarios. Al picar, se baja
+       el .b64 (ruta relativa, para que funcione en GitHub
+       Pages), se decodifica a Blob y se guarda el archivo real
+       con su nombre (zip / apk). */
+    (function(){
+      var status = document.getElementById("gameDlStatus");
+      var btns = document.querySelectorAll(".game-dl-btn");
+      function say(msg, bad){
+        if(!status) return;
+        status.textContent = msg || "";
+        status.className = "game-dl-status" + (bad ? " bad" : "");
+      }
+      function b64ToBlob(b64, type){
+        var clean = b64.replace(/\s+/g, "");
+        var parts = [], CHUNK = 32768; /* múltiplo de 4: atob por pedazos */
+        for(var i = 0; i < clean.length; i += CHUNK){
+          var bin = atob(clean.slice(i, i + CHUNK));
+          var bytes = new Uint8Array(bin.length);
+          for(var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
+          parts.push(bytes);
+        }
+        return new Blob(parts, {type: type});
+      }
+      function save(blob, name){
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      }
+      function download(btn){
+        var src = btn.getAttribute("data-dl-src");
+        var name = btn.getAttribute("data-dl-name");
+        var type = btn.getAttribute("data-dl-type");
+        var label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "⬇ descargando…";
+        say("bajando " + name + "…");
+        fetch(src).then(function(res){
+          if(!res.ok) throw new Error("http " + res.status);
+          var total = parseInt(res.headers.get("content-length") || "0", 10);
+          if(!res.body || !res.body.getReader) return res.text();
+          var reader = res.body.getReader(), chunks = [], got = 0, dec = new TextDecoder();
+          function pump(){
+            return reader.read().then(function(r){
+              if(r.done) return chunks.join("");
+              got += r.value.length;
+              chunks.push(dec.decode(r.value, {stream: true}));
+              if(total > 0){
+                var pct = Math.min(99, Math.floor(got / total * 100));
+                btn.textContent = "⬇ descargando… " + pct + "%";
+                say("bajando " + name + "… " + pct + "%");
+              }
+              return pump();
+            });
+          }
+          return pump();
+        }).then(function(b64){
+          save(b64ToBlob(b64, type), name);
+          say("listo: " + name + " guardado. suerte jajaa 👾");
+        }).catch(function(){
+          say("no se pudo descargar " + name + ", inténtalo otra vez.", true);
+        }).then(function(){
+          btn.disabled = false;
+          btn.textContent = label;
+        });
+      }
+      for(var i = 0; i < btns.length; i++){
+        (function(btn){
+          btn.addEventListener("click", function(){ download(btn); });
+        })(btns[i]);
+      }
+    })();
+    </script>
 
     <div class="game-wrap">
       <div class="game-hud">
@@ -8905,8 +9008,8 @@
      se los digas a nadie):
        veriso        → la versión de la web: sube 1 con cada
                        actualización que se publica en GitHub
-                       (empezó en 1; el CONTENT UPDATE de
-                       ISOFOBIA INVADERS es la 2)
+                       (empezó en 1; la 4 trajo ISOFOBIA
+                       INVADERS descargable para PC y Android)
        DESTROY       → la navecita sobre la página principal:
                        WASD/flechitas + click para destruirla
                        entera (todo 100 de vida, la nave quita
@@ -8947,9 +9050,9 @@
     var bsodTimer = null, bsodOpenedAt = 0;
     /* VERISO: la versión de la web. Empezó en 1 y sube 1 cada
        vez que se publica una actualización en GitHub; esta
-       (reglas con «?» en ISOFOBIA INVADERS + reliquias) es la 3.
+       (ISOFOBIA INVADERS descargable para PC y Android) es la 4.
        Al publicar la siguiente, súbelo aquí y ya. */
-    var CRIDD_VERISO = 3;
+    var CRIDD_VERISO = 4;
     window.__criddVeriso = CRIDD_VERISO;
 
     var history = [], histAt = -1;
@@ -9125,7 +9228,7 @@
         dNav();
         say("<b>veriso " + CRIDD_VERISO + "</b> — corpse romance in your.web va en la versión <b>" +
             CRIDD_VERISO + "</b>. cada actualización que se publica en github suma 1; la " +
-            CRIDD_VERISO + " trajo las reglas de ISOFOBIA INVADERS en el botón «?» junto al título, y el sistema roguelike ahora se llama reliquias.");
+            CRIDD_VERISO + " trajo ISOFOBIA INVADERS descargable para PC y Android: botones de descarga directa en la sección del juego, y la app entra directo a jugar.");
       }else if(code === "exit" || code === "salir" || code === "cerrar"){
         closeMenu();
         dClick();
