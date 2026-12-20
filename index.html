@@ -660,7 +660,10 @@
 
   /* ---- Código 8 BITS: toda la página en modo consola retro ----
      Fuente pixel, paleta de consola, bordes gruesos y cuadrados,
-     imágenes pixeladas y saturadas, scanlines más marcadas. */
+     imágenes pixeladas y saturadas, scanlines más marcadas.
+     Los minijuegos también: su canvas se reescala desde 180x130
+     con paleta limitada y el texto del juego en fuente pixel
+     (ver makePixelator/pxFont en el script). */
   html.modo-8bits{
     --bg:#000; --bg2:#0d0d0d; --ink:#fcfcfc; --dim:#bcbcbc;
     --green:#00e436; --cyan:#3cbcfc; --red:#f83800; --line:#585858;
@@ -724,6 +727,16 @@
   html.modo-8bits .code-msg,html.modo-8bits .code-hint{font-size:.62rem;line-height:2}
   html.modo-8bits .code-go{font-size:.64rem}
   html.modo-8bits .tv-word{letter-spacing:-.04em}
+  /* y los minijuegos: canvas pixelado con marco de cartucho;
+     el pixelado de verdad (180x130 reescalado) lo hace el JS */
+  html.modo-8bits #gameCanvas,html.modo-8bits #flapCanvas{
+    image-rendering:pixelated;background:#000}
+  html.modo-8bits .game-wrap{box-shadow:8px 8px 0 rgba(0,228,54,.55),
+    -5px -5px 0 rgba(248,56,0,.5)}
+  html.modo-8bits .game-stage::after{opacity:.5;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.65) 0 2px,transparent 2px 5px)}
+  html.modo-8bits .game-hud,html.modo-8bits .ship-colors{
+    border-bottom-width:3px}
 
   @media(prefers-reduced-motion:reduce){
     .back-link{transition:none}
@@ -1094,6 +1107,64 @@
 <script>
 (function(){
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Código 8 BITS dentro de los minijuegos ----
+     Con el código activo, ISOFOBIA INVADERS y FLAPPY CRIDD se
+     dibujan igual que siempre (misma jugabilidad, mismos
+     hitboxes) y al final de cada frame el canvas se baja a
+     180x130, se le recorta la paleta a pasos de consola y se
+     vuelve a subir a 720x520 sin suavizar: cada píxel gordo
+     mide 4x4, como cartucho viejo. El texto que va dentro del
+     canvas (carteles de jefes, títulos, puntaje) cambia a la
+     fuente pixel con pxFont, un poco más chica porque esa
+     fuente es ancha y si no, los carteles se salen. */
+  function modo8Bits(){
+    return document.documentElement.classList.contains("modo-8bits");
+  }
+  function pxFont(spec){
+    if(!modo8Bits()) return spec;
+    var m = String(spec).match(/(\d+(?:\.\d+)?)px/);
+    if(!m) return spec;
+    return Math.max(8, Math.round(parseFloat(m[1]) * .58)) +
+      "px 'Press Start 2P', monospace";
+  }
+  function makePixelator(canvas, W, H){
+    var small = document.createElement("canvas");
+    small.width = 180; small.height = 130;
+    var sg = small.getContext("2d");
+    var quantize = true;
+    return function(g){
+      if(!modo8Bits() || !sg) return;
+      sg.globalAlpha = 1;
+      sg.globalCompositeOperation = "source-over";
+      if(sg.filter !== undefined) sg.filter = "none";
+      sg.imageSmoothingEnabled = true;
+      sg.clearRect(0, 0, 180, 130);
+      sg.drawImage(canvas, 0, 0, 180, 130);
+      if(quantize){
+        try{
+          var img = sg.getImageData(0, 0, 180, 130), d = img.data;
+          for(var i = 0; i < d.length; i += 4){
+            d[i]     = Math.round(d[i] / 51) * 51;
+            d[i + 1] = Math.round(d[i + 1] / 51) * 51;
+            d[i + 2] = Math.round(d[i + 2] / 51) * 51;
+            d[i + 3] = 255;
+          }
+          sg.putImageData(img, 0, 0);
+        }catch(e){ quantize = false; }
+      }
+      g.save();
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = "source-over";
+      g.shadowBlur = 0;
+      if(g.filter !== undefined) g.filter = "saturate(1.5) contrast(1.18)";
+      g.imageSmoothingEnabled = false;
+      g.clearRect(0, 0, W, H);
+      g.drawImage(small, 0, 0, W, H);
+      g.restore();
+    };
+  }
 
   /* ---- Soniditos VHS (WebAudio, sin archivos) ---- */
   var soundOn = true, actx = null, master = null;
@@ -1626,6 +1697,7 @@
     if(!canvas || !canvas.getContext) return;
     var g = canvas.getContext("2d");
     var W = 720, H = 520;
+    var pixelate = makePixelator(canvas, W, H);
     var scoreEl = document.getElementById("gameScore");
     var bestEl = document.getElementById("gameBest");
     var livesEl = document.getElementById("gameLives");
@@ -2948,29 +3020,47 @@
       g.quadraticCurveTo(-12, -9, 0, -34);
       g.closePath(); g.fill(); g.stroke();
 
-      /* el ojo, del color del avión, mirando hacia donde vas */
+      /* el ojo, del color del avión, mirando hacia donde vas;
+         cuadrado cuando el código 8 BITS está activo */
       var px = tilt * 3;
       g.fillStyle = shipColor;
-      g.beginPath(); g.arc(px, -7, 6, 0, 6.29); g.fill();
+      if(modo8Bits()) g.fillRect(px - 6, -13, 12, 12);
+      else { g.beginPath(); g.arc(px, -7, 6, 0, 6.29); g.fill(); }
       g.fillStyle = "#02120a";
-      g.beginPath(); g.arc(px * 1.4, -7, 2.6, 0, 6.29); g.fill();
+      if(modo8Bits()) g.fillRect(px * 1.4 - 3, -10, 6, 6);
+      else { g.beginPath(); g.arc(px * 1.4, -7, 2.6, 0, 6.29); g.fill(); }
 
       g.restore();
     }
 
     function draw(now){
       if(running) placeInvaders(now);
-      g.clearRect(0, 0, W, H);
+      var px8 = modo8Bits();
+      if(px8){ g.fillStyle = "#000"; g.fillRect(0, 0, W, H); }
+      else g.clearRect(0, 0, W, H);
       stars.forEach(function(s){
-        g.globalAlpha = .35 + .35*Math.sin(now/700 + s.p);
-        g.fillStyle = "#cfe9da";
-        g.fillRect(s.x, s.y, s.r, s.r);
+        if(px8){
+          /* estrellas de un píxel gordo, en colores de consola,
+             parpadeando a saltos en vez de desvanecerse */
+          g.globalAlpha = (reduced || Math.sin(now/700 + s.p) > -.2) ? 1 : .25;
+          g.fillStyle = s.r > 1.5 ? "#3cbcfc" : s.r > 1 ? "#fcfcfc" : "#00e436";
+          g.fillRect(Math.round(s.x/4)*4, Math.round(s.y/4)*4, 4, 4);
+        }else{
+          g.globalAlpha = .35 + .35*Math.sin(now/700 + s.p);
+          g.fillStyle = "#cfe9da";
+          g.fillRect(s.x, s.y, s.r, s.r);
+        }
       });
       g.globalAlpha = 1;
-      g.strokeStyle = "rgba(55,255,154,.4)"; g.lineWidth = 1;
-      g.setLineDash([8,7]);
-      g.beginPath(); g.moveTo(14, 500); g.lineTo(W-14, 500); g.stroke();
-      g.setLineDash([]);
+      if(px8){
+        g.fillStyle = "#00e436";
+        for(var gx = 12; gx < W - 12; gx += 24) g.fillRect(gx, 498, 16, 4);
+      }else{
+        g.strokeStyle = "rgba(55,255,154,.4)"; g.lineWidth = 1;
+        g.setLineDash([8,7]);
+        g.beginPath(); g.moveTo(14, 500); g.lineTo(W-14, 500); g.stroke();
+        g.setLineDash([]);
+      }
 
       invaders.forEach(function(inv){
         if(!inv.alive) return;
@@ -2987,7 +3077,7 @@
           g.drawImage(img, inv.x, inv.y, inv.s, inv.s);
         }else{
           g.fillStyle = "#0a100d"; g.fillRect(inv.x, inv.y, inv.s, inv.s);
-          g.fillStyle = "#e8f2ec"; g.font = "700 13px 'IBM Plex Mono', monospace";
+          g.fillStyle = "#e8f2ec"; g.font = pxFont("700 13px 'IBM Plex Mono', monospace");
           g.textAlign = "center"; g.fillText(inv.mtts ? "MTTS" : "ISO", inv.x+inv.s/2, inv.y+inv.s/2+4);
         }
         g.strokeStyle = inv.state === "dive" ? "#ff2e3f" : ROW_COLORS[inv.row];
@@ -3031,7 +3121,7 @@
           g.fillStyle = isEse ? "#07142e" : isBread ? "#1d0b2e" : "#1a0d10";
           g.fillRect(-boss.w/2, -boss.h/2, boss.w, boss.h);
           g.fillStyle = isEse ? "#4da3ff" : isBread ? "#a855f7" : "#ff2e3f";
-          g.font = (isEse || isBread ? "34px" : "44px") + " Anton, Impact, sans-serif";
+          g.font = pxFont((isEse || isBread ? "34px" : "44px") + " Anton, Impact, sans-serif");
           g.textAlign = "center"; g.fillText(boss.name, 0, 14);
         }
         g.restore();
@@ -3073,10 +3163,10 @@
             g.lineTo(30, player.y + 6);
             g.stroke(); g.setLineDash([]);
             g.fillStyle = "rgba(140,195,255," + warnBlink + ")";
-            g.font = "700 25px 'IBM Plex Mono', monospace";
+            g.font = pxFont("700 25px 'IBM Plex Mono', monospace");
             g.textAlign = "center";
             g.fillText("› › ›", W/2, 438);
-            g.font = "700 15px 'IBM Plex Mono', monospace";
+            g.font = pxFont("700 15px 'IBM Plex Mono', monospace");
             g.fillStyle = "#dbeaff";
             g.fillText("¡RÁFAGA! AGARRA UN ESCUDO", W/2, 416);
           }else if(boss.barrageSpawnT > 0){
@@ -3120,7 +3210,7 @@
             g.shadowColor = "rgba(84,224,255,.9)"; g.shadowBlur = 16;
             if(!drawSprite(shieldImg, 48)){
               g.fillStyle = "#ffffff";
-              g.font = "700 19px 'IBM Plex Mono', monospace";
+              g.font = pxFont("700 19px 'IBM Plex Mono', monospace");
               g.textAlign = "center";
               g.fillText("1", 0, 7);
             }
@@ -3130,11 +3220,11 @@
             g.beginPath(); g.arc(23, -23, 10, 0, 6.29); g.fill();
             g.strokeStyle = "#02120a"; g.lineWidth = 2; g.stroke();
             g.fillStyle = "#02120a";
-            g.font = "700 12px 'IBM Plex Mono', monospace";
+            g.font = pxFont("700 12px 'IBM Plex Mono', monospace");
             g.textAlign = "center";
             g.fillText("1", 23, -19);
             g.fillStyle = "#9fdcff";
-            g.font = "700 10px 'IBM Plex Mono', monospace";
+            g.font = pxFont("700 10px 'IBM Plex Mono', monospace");
             g.fillText("ESCUDO", 0, 50);
             g.restore();
           });
@@ -3164,10 +3254,10 @@
           g.closePath(); g.fill();
           g.strokeStyle = "#dbeaff"; g.lineWidth = 2; g.stroke();
           g.fillStyle = "#ffffff";
-          g.font = "700 17px 'IBM Plex Mono', monospace";
+          g.font = pxFont("700 17px 'IBM Plex Mono', monospace");
           g.textAlign = "center";
           g.fillText("2", mx, ay + 20);
-          g.font = "700 14px 'IBM Plex Mono', monospace";
+          g.font = pxFont("700 14px 'IBM Plex Mono', monospace");
           g.fillStyle = "#dbeaff";
           g.fillText("¡MEGABOLA!", Math.max(72, Math.min(W - 72, mx)), ay + 80);
           g.restore();
@@ -3205,7 +3295,7 @@
         if(boss.intro <= 0){
           var barW = 430, barX = (W - barW) / 2;
           g.textAlign = "center";
-          g.font = "26px Anton, Impact, sans-serif";
+          g.font = pxFont("26px Anton, Impact, sans-serif");
           g.fillStyle = isEse ? "#2f7bff" : isBread ? "#a855f7" : "#ff2e3f";
           g.fillText(boss.name, W/2 + 2, 30);
           g.fillStyle = "#f4fff8";
@@ -3226,18 +3316,18 @@
               g.lineWidth = 1.5;
               g.strokeRect(barX, by, barW, 11);
               g.fillStyle = "#dbeaff";
-              g.font = "700 10px 'IBM Plex Mono', monospace";
+              g.font = pxFont("700 10px 'IBM Plex Mono', monospace");
               g.textAlign = "right";
               g.fillText("FASE " + ph, barX - 8, by + 10);
               g.textAlign = "center";
             }
             if(boss.transition > 0){
-              g.font = "44px Anton, Impact, sans-serif";
+              g.font = pxFont("44px Anton, Impact, sans-serif");
               g.fillStyle = "#2f7bff";
               g.fillText("FASE 2", W/2 + 3, H/2 + 4);
               g.fillStyle = "#ffffff";
               g.fillText("FASE 2", W/2, H/2);
-              g.font = "700 15px 'IBM Plex Mono', monospace";
+              g.font = pxFont("700 15px 'IBM Plex Mono', monospace");
               g.fillStyle = "#dbeaff";
               g.fillText("más grande · doble de rápido · megabola del cielo", W/2, H/2 + 30);
             }
@@ -3251,7 +3341,7 @@
             g.strokeRect(barX, 38, barW, 12);
           }
           if(boss.rushStep){
-            g.font = "700 12px 'IBM Plex Mono', monospace";
+            g.font = pxFont("700 12px 'IBM Plex Mono', monospace");
             g.strokeStyle = "rgba(2,4,3,.9)"; g.lineWidth = 3;
             var rushLabel = "MINI RUSH · JEFE " + boss.rushStep + " DE 3";
             var rushY = isEse ? 82 : 68;
@@ -3315,11 +3405,11 @@
           g.beginPath(); g.ellipse(27, -27, badgeRx, 11, 0, 0, 6.29); g.fill();
           g.strokeStyle = "#02120a"; g.lineWidth = 2; g.stroke();
           g.fillStyle = "#02120a";
-          g.font = "700 " + (sp.badge.length > 2 ? 10 : 11) + "px 'IBM Plex Mono', monospace";
+          g.font = pxFont("700 " + (sp.badge.length > 2 ? 10 : 11) + "px 'IBM Plex Mono', monospace");
           g.textAlign = "center";
           g.fillText(sp.badge, 27, -23);
         }
-        g.font = "700 " + (sp.labelSize || 10) + "px 'IBM Plex Mono', monospace";
+        g.font = pxFont("700 " + (sp.labelSize || 10) + "px 'IBM Plex Mono', monospace");
         g.textAlign = "center";
         g.strokeStyle = "rgba(2,4,3,.9)"; g.lineWidth = 3;
         g.strokeText(sp.label, 0, 48);
@@ -3407,7 +3497,7 @@
           g.beginPath(); g.arc(b.r - 3, b.r - 5, 13, 0, 6.29); g.fill();
           g.strokeStyle = "#ffffff"; g.lineWidth = 2; g.stroke();
           g.fillStyle = "#ffffff";
-          g.font = "17px Anton, Impact, sans-serif";
+          g.font = pxFont("17px Anton, Impact, sans-serif");
           g.textAlign = "center";
           g.fillText("2", b.r - 3, b.r + 1);
           g.restore();
@@ -3466,16 +3556,16 @@
           g.strokeRect(-332, -48, 664, 84);
           var banner = "THE ESE PA NUEVE IS GONNA KILL YOU";
           var bannerSize = 52;
-          g.font = bannerSize + "px Anton, Impact, sans-serif";
+          g.font = pxFont(bannerSize + "px Anton, Impact, sans-serif");
           while(g.measureText(banner).width > 648 && bannerSize > 24){
             bannerSize -= 2;
-            g.font = bannerSize + "px Anton, Impact, sans-serif";
+            g.font = pxFont(bannerSize + "px Anton, Impact, sans-serif");
           }
           g.fillStyle = "#061a45";
           g.fillText(banner, 3, 3);
           g.fillStyle = "#ffffff";
           g.fillText(banner, 0, 0);
-          g.font = "500 15px 'IBM Plex Mono', monospace";
+          g.font = pxFont("500 15px 'IBM Plex Mono', monospace");
           g.fillStyle = "#dbeaff";
           g.fillText(boss.rushStep
             ? "MINI RUSH · jefe 2 de 3 · oleada " + wave + " · después, BREAD DURST"
@@ -3499,21 +3589,21 @@
           g.strokeRect(-332, -56, 664, 102);
           var breadBanner = "introducing, the chocolate starfish";
           var breadSize = 46;
-          g.font = "italic 700 " + breadSize + "px Georgia, 'Times New Roman', serif";
+          g.font = pxFont("italic 700 " + breadSize + "px Georgia, 'Times New Roman', serif");
           while(g.measureText(breadBanner).width > 640 && breadSize > 22){
             breadSize -= 2;
-            g.font = "italic 700 " + breadSize + "px Georgia, 'Times New Roman', serif";
+            g.font = pxFont("italic 700 " + breadSize + "px Georgia, 'Times New Roman', serif");
           }
           g.fillStyle = "#12041f";
           g.fillText(breadBanner, 3, -8);
           g.fillStyle = "#ffffff";
           g.fillText(breadBanner, 0, -11);
-          g.font = "500 15px 'IBM Plex Mono', monospace";
+          g.font = pxFont("500 15px 'IBM Plex Mono', monospace");
           g.fillStyle = "#e9d5ff";
           g.fillText(boss.solo
             ? "BREAD DURST · directo, sin mini rush · " + boss.maxHp + " de vida"
             : "BREAD DURST · último jefe del mini rush · " + boss.maxHp + " de vida", 0, 24);
-          g.font = "500 13px 'IBM Plex Mono', monospace";
+          g.font = pxFont("500 13px 'IBM Plex Mono', monospace");
           g.fillStyle = "#c9a7f5";
           g.fillText("se mueve súper rápido y te trackea · chocolate starfish + bolitas moradas", 0, 45);
           g.restore();
@@ -3522,14 +3612,14 @@
           g.save();
           g.translate(W/2, H/2 + 66);
           g.scale(tScale, tScale);
-          g.font = "76px Anton, Impact, sans-serif";
+          g.font = pxFont("76px Anton, Impact, sans-serif");
           g.fillStyle = "#37ff9a";
           g.fillText("TAVIO IS COMING", 4, 4);
           g.fillStyle = "#54e0ff";
           g.fillText("TAVIO IS COMING", -4, -3);
           g.fillStyle = "#ff2e3f";
           g.fillText("TAVIO IS COMING", 0, 0);
-          g.font = "500 16px 'IBM Plex Mono', monospace";
+          g.font = pxFont("500 16px 'IBM Plex Mono', monospace");
           g.fillStyle = "#f4fff8";
           g.fillText(boss.rushStep
             ? "MINI RUSH · jefe 1 de 3 · oleada " + wave + " · después ESE PA NUEVE y BREAD DURST"
@@ -3542,20 +3632,21 @@
         g.fillStyle = "rgba(2,5,4,.62)"; g.fillRect(0, 0, W, H);
         g.textAlign = "center";
         g.fillStyle = over ? "#ff2e3f" : "#f4fff8";
-        g.font = "58px Anton, Impact, sans-serif";
+        g.font = pxFont("58px Anton, Impact, sans-serif");
         var title = over ? "SEÑAL PERDIDA" : (paused ? "PAUSA" : "ISOFOBIA INVADERS");
         g.fillText(title, W/2 + 3, H/2 - 14);
         g.fillStyle = over ? "#f4fff8" : "#37ff9a";
         g.fillText(title, W/2, H/2 - 17);
-        g.font = "500 17px 'IBM Plex Mono', monospace";
+        g.font = pxFont("500 17px 'IBM Plex Mono', monospace");
         g.fillStyle = "#cfe9da";
         g.fillText(over ? ("criddpoints: " + score + " · oleada " + wave + " · " + rank())
           : (paused ? "la cinta está en pausa" : "modo infinito · no dejes que te alcancen"), W/2, H/2 + 24);
-        g.font = "500 14px 'IBM Plex Mono', monospace";
+        g.font = pxFont("500 14px 'IBM Plex Mono', monospace");
         g.fillStyle = "#9db8a9";
         g.fillText(over ? "captura y manden sus récords por DM · toca «Jugar otra vez»"
           : "toca «Jugar» para empezar", W/2, H/2 + 52);
       }
+      pixelate(g); /* código 8 BITS: el frame entero a modo cartucho */
     }
 
     function loop(ts){
@@ -3694,6 +3785,9 @@
       }
     }
     window.addEventListener("hashchange", route);
+    /* si metes el código 8 BITS con el juego en pausa, que se
+       transforme en el acto y no hasta el siguiente frame */
+    window.addEventListener("cridd-8bits", function(){ draw(performance.now()); });
 
     /* ---- Color del avión: verde, azul, rojo, morado, rosa o naranja ---- */
     var colorBtns = document.querySelectorAll(".ship-color");
@@ -3767,7 +3861,9 @@
        autism machine→ pantallazo azul: error 404, archivo de
                        cridd clasificado, "autism machine
                        leftovers, 2027..."
-       8 bits        → toda la estética de la página a 8 bits
+       8 bits        → toda la estética de la página Y los
+                       minijuegos a 8 bits (canvas pixelado,
+                       paleta de consola, fuente pixel)
      No importan mayúsculas ni acentos. */
   (function(){
     var slot = document.getElementById("codeSlot");
@@ -3925,9 +4021,12 @@
       }else if(code === "8 bits" || code === "8 bit"){
         input.value = "";
         var on = document.documentElement.classList.toggle("modo-8bits");
+        /* los minijuegos se enteran y se redibujan ya pixelados
+           (o ya normales), aunque estén en pausa */
+        window.dispatchEvent(new Event("cridd-8bits"));
         if(on) sfxArp(659.25); else sfxNav();
         say(on
-          ? "<b>modo 8 bits.</b> sopla el cartucho si algo se ve raro. otra vez el código y vuelve."
+          ? "<b>modo 8 bits.</b> la página y los minijuegos en modo cartucho. sopla el cartucho si algo se ve raro. otra vez el código y vuelve."
           : "de vuelta al VHS. los píxeles se fueron a dormir.");
       }else{
         menu.classList.remove("shake"); void menu.offsetWidth;
@@ -3953,6 +4052,7 @@
     if(!canvas || !canvas.getContext) return;
     var g = canvas.getContext("2d");
     var W = 720, H = 520, GROUND = 54, PIPE_W = 86, SPACING = 305;
+    var pixelate = makePixelator(canvas, W, H);
     var scoreEl = document.getElementById("flapScore");
     var bestEl = document.getElementById("flapBest");
     var rankEl = document.getElementById("flapRank");
@@ -4112,7 +4212,7 @@
       g.beginPath(); g.rect(x, y, PIPE_W, h); g.clip();
       g.fillStyle = "#000"; g.fillRect(x, y, PIPE_W, h);
       if(coverImg.complete && coverImg.naturalWidth){
-        g.globalAlpha = .85;
+        g.globalAlpha = modo8Bits() ? 1 : .85;
         for(var ty = y - (y % PIPE_W); ty < y + h; ty += PIPE_W)
           g.drawImage(coverImg, x, ty, PIPE_W, PIPE_W);
         g.globalAlpha = 1;
@@ -4120,23 +4220,32 @@
         g.fillStyle = "#1a1a1a"; g.fillRect(x, y, PIPE_W, h);
       }
       g.restore();
+      if(modo8Bits()){
+        /* borde grueso de consola para que el hueco se lea
+           entre tanto píxel gordo */
+        g.strokeStyle = "#00e436"; g.lineWidth = 4;
+        g.strokeRect(x + 2, y + 2, PIPE_W - 4, Math.max(0, h - 4));
+      }
     }
 
     function drawPlane(){
       g.save();
       g.translate(bird.x, bird.y);
       g.rotate(bird.rot);
-      /* avión de papel súper minimalista: dos triángulos y un doblez */
-      g.fillStyle = "#ffffff";
+      /* avión de papel súper minimalista: dos triángulos y un doblez;
+         en 8 bits el doblez va cian y le sale un ojo cuadrado */
+      var px8 = modo8Bits();
+      g.fillStyle = px8 ? "#fcfcfc" : "#ffffff";
       g.beginPath();
       g.moveTo(26, 0); g.lineTo(-22, -14); g.lineTo(-10, 1);
       g.closePath(); g.fill();
-      g.fillStyle = "#aeb8b2";
+      g.fillStyle = px8 ? "#3cbcfc" : "#aeb8b2";
       g.beginPath();
       g.moveTo(26, 0); g.lineTo(-10, 1); g.lineTo(-18, 15);
       g.closePath(); g.fill();
       g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 1.4; g.lineCap = "round";
       g.beginPath(); g.moveTo(26, 0); g.lineTo(-10, 1); g.stroke();
+      if(px8){ g.fillStyle = "#000"; g.fillRect(7, -5, 5, 5); }
       g.restore();
     }
 
@@ -4150,15 +4259,29 @@
         drawPipe(p.x, p.gapY + p.gap/2, H - GROUND - (p.gapY + p.gap/2), false);
       });
 
-      /* suelo: negro, solo la línea del piso */
+      /* suelo: negro, solo la línea del piso; en 8 bits se
+         vuelve damero verde de consola que avanza a saltos */
       g.fillStyle = "#000"; g.fillRect(0, H - GROUND, W, GROUND);
-      g.fillStyle = "#37ff9a"; g.fillRect(0, H - GROUND, W, 2);
+      if(modo8Bits()){
+        var goff = -(Math.floor(scrollX/4)*4 % 64);
+        for(var gi = 0, gx = goff - 64; gx < W; gx += 32, gi++){
+          g.fillStyle = gi % 2 ? "#007a24" : "#00e436";
+          g.fillRect(gx, H - GROUND + 4, 32, 14);
+          g.fillStyle = gi % 2 ? "#00e436" : "#007a24";
+          g.fillRect(gx, H - GROUND + 18, 32, 14);
+          g.fillStyle = "#003d12";
+          g.fillRect(gx, H - GROUND + 32, 32, GROUND - 32);
+        }
+        g.fillStyle = "#fcfcfc"; g.fillRect(0, H - GROUND, W, 4);
+      }else{
+        g.fillStyle = "#37ff9a"; g.fillRect(0, H - GROUND, W, 2);
+      }
 
       drawPlane();
 
       if(mode === "running" || mode === "paused"){
         g.textAlign = "center";
-        g.font = "64px Anton, Impact, sans-serif";
+        g.font = pxFont("64px Anton, Impact, sans-serif");
         g.fillStyle = "rgba(255,46,63,.75)"; g.fillText(score, W/2 + 3, 84);
         g.fillStyle = "#f4fff8"; g.fillText(score, W/2, 81);
       }
@@ -4166,20 +4289,21 @@
         g.fillStyle = "rgba(0,0,0,.55)"; g.fillRect(0, 0, W, H - GROUND);
         g.textAlign = "center";
         var title = mode === "over" ? "SEÑAL PERDIDA" : (mode === "paused" ? "PAUSA" : "FLAPPY CRIDD");
-        g.font = "58px Anton, Impact, sans-serif";
+        g.font = pxFont("58px Anton, Impact, sans-serif");
         g.fillStyle = mode === "over" ? "#ff2e3f" : "#f4fff8";
         g.fillText(title, W/2 + 3, H/2 - 66);
         g.fillStyle = mode === "over" ? "#f4fff8" : "#37ff9a";
         g.fillText(title, W/2, H/2 - 69);
-        g.font = "500 17px 'IBM Plex Mono', monospace";
+        g.font = pxFont("500 17px 'IBM Plex Mono', monospace");
         g.fillStyle = "#cfe9da";
         g.fillText(mode === "over" ? ("criddpoints: " + score + " · " + rank())
           : (mode === "paused" ? "la cinta está en pausa" : "wow, lo encontraste · toma un flappy bird"), W/2, H/2 - 30);
-        g.font = "500 14px 'IBM Plex Mono', monospace";
+        g.font = pxFont("500 14px 'IBM Plex Mono', monospace");
         g.fillStyle = "#9db8a9";
         g.fillText(mode === "over" ? "toca para otra vez · captura y manden sus récords"
           : "toca la pantalla, el botón o ESPACIO para volar", W/2, H/2 - 2);
       }
+      pixelate(g); /* código 8 BITS: el frame entero a modo cartucho */
     }
 
     function loop(ts){
@@ -4212,6 +4336,9 @@
       }
     }
     window.addEventListener("hashchange", routeSecret);
+    /* si metes el código 8 BITS con el vuelo en pausa, que se
+       transforme en el acto y no hasta el siguiente frame */
+    window.addEventListener("cridd-8bits", function(){ draw(performance.now()); });
 
     startBtn.addEventListener("click", function(){
       if(mode === "paused"){ flap(); return; }
