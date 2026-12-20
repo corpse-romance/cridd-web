@@ -657,6 +657,51 @@
     .records-cta .btn{width:100%;justify-content:center}
   }
 
+  /* TROFEOS de ISOFOBIA INVADERS: 10, fáciles, salen jugando
+     algunas partidas; el gabinete vive bajo los controles y el
+     aviso de desbloqueo sale sobre el cuadro del juego */
+  .trophy-cabinet{margin-top:1.4rem;border:1px solid #2c4638;padding:1.1rem 1.2rem;
+    background:linear-gradient(135deg,rgba(255,210,30,.08),rgba(55,255,154,.05) 55%,rgba(255,46,63,.07)),var(--bg2);
+    box-shadow:6px 6px 0 rgba(255,210,30,.14)}
+  .trophy-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem 1rem;margin-bottom:.9rem}
+  .trophy-head h3{margin:0;font-family:Anton,Impact,sans-serif;font-size:1.6rem;
+    letter-spacing:.05em;text-transform:uppercase;color:#f4fff8;
+    text-shadow:3px 3px 0 rgba(255,210,30,.55),-2px -2px 0 rgba(84,224,255,.4)}
+  .trophy-head .trophy-count{font-family:var(--mono);font-weight:700;color:#ffd21e;letter-spacing:.12em}
+  .trophy-head p{margin:0;font-family:var(--mono);font-size:.8rem;color:#9db8a9}
+  .trophy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:.65rem;
+    margin:0;padding:0;list-style:none}
+  .trophy{border:1px solid #2c4638;background:rgba(3,10,7,.72);padding:.75rem .8rem;
+    font-family:var(--mono);opacity:.55}
+  .trophy .t-star{display:block;font-size:1.35rem;line-height:1;color:#5f7a68}
+  .trophy .t-name{display:block;margin:.45rem 0 .25rem;font-weight:700;font-size:.82rem;
+    letter-spacing:.08em;text-transform:uppercase;color:#9db8a9}
+  .trophy .t-desc{display:block;font-size:.76rem;line-height:1.55;color:#7fa08d}
+  .trophy .t-progress{display:block;margin-top:.4rem;font-size:.72rem;font-weight:700;
+    letter-spacing:.1em;color:#ffd21e}
+  .trophy.unlocked{opacity:1;border-color:var(--tc,#ffd21e);
+    box-shadow:4px 4px 0 color-mix(in srgb,var(--tc,#ffd21e) 45%,transparent)}
+  .trophy.unlocked .t-star{color:var(--tc,#ffd21e);text-shadow:0 0 12px var(--tc,#ffd21e)}
+  .trophy.unlocked .t-name{color:#f4fff8}
+  .trophy.unlocked .t-desc{color:#cfe0d5}
+  .trophy-toast{position:absolute;top:.8rem;left:50%;z-index:9;max-width:min(92%,430px);
+    transform:translate(-50%,-8px);opacity:0;pointer-events:none;text-align:center;
+    font-family:var(--mono);padding:.65rem 1rem;border:2px solid #ffd21e;
+    background:rgba(20,16,2,.92);box-shadow:5px 5px 0 rgba(255,46,63,.55);
+    transition:opacity .25s,transform .25s}
+  .trophy-toast.show{opacity:1;transform:translate(-50%,0)}
+  .trophy-toast .tt-kicker{display:block;font-size:.66rem;font-weight:700;
+    letter-spacing:.26em;text-transform:uppercase;color:#ffd21e}
+  .trophy-toast .tt-name{display:block;margin-top:.2rem;font-family:Anton,Impact,sans-serif;
+    font-size:1.35rem;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+  .trophy-toast .tt-desc{display:block;margin-top:.15rem;font-size:.76rem;color:#fff3c4}
+  @media(max-width:560px){
+    .trophy-cabinet{padding:.9rem}
+    .trophy-grid{grid-template-columns:1fr 1fr;gap:.5rem}
+    .trophy{padding:.65rem .7rem}
+  }
+  @media(prefers-reduced-motion:reduce){.trophy-toast{transition:none}}
+
   /* ---- Subpágina del juego (#/juego) ---- */
   .view-game{display:none}
   html.in-game .view-game{display:block}
@@ -3551,8 +3596,14 @@
             <li><b>TAVIO</b> (oleada 5): mucha vida, 5 bolitas verdes y un rayo azul que quita 2 corazones. Al caer te baja <b>1 reliquia</b> al azar.</li>
             <li><b>ESE PA NUEVE</b> (oleada 10): 2 fases, no suelta power-ups, dispara rapidísimo y en fase 2 se te avalanza. Al caer te baja <b>2 reliquias</b> al azar.</li>
             <li><b>BREAD DURST</b> (oleada 20): el último del mini rush, rapidísimo, te persigue y lanza chocolate starfish. Al caer te baja <b>3 reliquias</b> al azar.</li>
-            <li><b>???</b> (desde la oleada 2): algo enorme puede interrumpir una oleada al azar. Trae <b>2 barras de vida</b> y los ataques de <b>TAVIO</b> y <b>ESE PA NUEVE</b> —de BREAD DURST no trae nada: ni tracking, ni bolitas moradas, ni chocolate starfish—. En su segunda fase se vuelve rojo e inmune, pero cuando cargue su <b>NUKE</b> de 3 corazones aparecerá un <b>escudo triple</b>: tienes 5 segundos para agarrarlo y dispararle mientras carga. Este no roba reliquias: si cae, te deja elegir <b>5</b>.</li>
+            <li><b>???</b> (desde la oleada 2): algo enorme puede interrumpir una oleada al azar. Trae <b>2 barras de vida</b>, el <b>rayo azul de TAVIO</b> y los ataques de <b>ESE PA NUEVE</b> —ya <b>no</b> trae el abanico de 5 bolitas verdes de TAVIO, y de BREAD DURST tampoco trae nada: ni tracking, ni bolitas moradas, ni chocolate starfish—. En su segunda fase se vuelve rojo e inmune, pero cuando cargue su <b>NUKE</b> de 3 corazones aparecerá un <b>escudo triple</b>: tienes 5 segundos para agarrarlo y dispararle mientras carga. Este no roba reliquias: si cae, te deja elegir <b>5</b>.</li>
+            <li><b>Vida por oleada:</b> todos los jefes aguantan más entre más avanzada la oleada en la que aparecen. TAVIO trae <b>150</b> en la oleada 5 y suma <b>+12 por oleada</b>; ESE PA NUEVE trae <b>102 por fase</b> en la 10 y suma <b>+6.6 por oleada</b>; BREAD DURST trae <b>585</b> en la 20 y suma <b>+18 por oleada</b>; y el <b>???</b> trae <b>500 + 100</b> en la oleada 2 y suma <b>+20 / +5 por oleada</b> en cada barra. La vida exacta sale en su entrada.</li>
+            <li>Y ojo: <b>cada vez que te toque el ???</b> —al azar o por código— antes de que empiece la pelea eliges <b>3 reliquias a nv.3</b> (1 de 2, tres veces; si ya traes una más arriba de nv.3, sube +1). Prepárate, que viene con todo.</li>
           </ul>
+        </section>
+        <section class="gr-sec">
+          <h4>Trofeos</h4>
+          <p>Hay <b>10 trofeos</b> y son fáciles: salen jugando <b>algunas partidas</b>, sin grind imposible. El gabinete está bajo el juego, con tu avance en cada uno; al desbloquear sale el aviso en pantalla. Uno es <b>???</b> hasta que te encuentre…</p>
         </section>
       </div>
     </div>
@@ -3570,6 +3621,7 @@
         <div class="fs-stat"><span>récord</span><b id="fsBest">0</b></div>
         <div class="fs-stat"><span>oleada</span><b id="fsWave">1</b></div>
         <div class="fs-stat"><span>rango</span><b class="fs-rank" id="fsRank">ese pa ocho</b></div>
+        <div class="fs-stat"><span>trofeos</span><b id="fsTrophies">0/10</b></div>
         <div class="fs-gains" id="fsGains" aria-hidden="true"></div>
         <div class="fs-tools">
           <button class="fs-pause" id="fsPause" type="button" disabled>⏸ pausa</button>
@@ -3624,6 +3676,11 @@
       <div class="game-stage">
         <canvas id="gameCanvas" width="720" height="520" role="img"
           aria-label="Minijuego ISOFOBIA INVADERS"></canvas>
+        <div class="trophy-toast" id="trophyToast" role="status" aria-live="polite" hidden>
+          <span class="tt-kicker">★ trofeo desbloqueado</span>
+          <span class="tt-name" id="trophyToastName"></span>
+          <span class="tt-desc" id="trophyToastDesc"></span>
+        </div>
         <div class="rogue-overlay" id="rogueOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="rogueTitle">
           <div class="rogue-box">
             <p class="rogue-kicker" id="rogueKicker">¡OLEADA LIMPIA!</p>
@@ -3642,6 +3699,7 @@
               <section class="bh-sec"><h4>Sinergias activadas</h4><ul id="bhSynergies"></ul></section>
               <section class="bh-sec"><h4>Power-ups recogidos</h4><ul id="bhPowerups"></ul></section>
               <section class="bh-sec"><h4>La partida</h4><dl class="bh-stats" id="bhStats"></dl></section>
+              <section class="bh-sec wide"><h4>Trofeos · <span id="bhTrophyCount">0/10</span></h4><ul id="bhTrophies"></ul></section>
             </div>
             <div class="bh-actions">
               <button class="bh-btn" id="bhAgain" type="button">▶ Jugar otra vez</button>
@@ -3663,6 +3721,15 @@
       <button type="button" id="btnFire" class="fire" aria-label="Disparar">¡FUEGO!</button>
       <button type="button" id="btnRight" aria-label="Mover la nave a la derecha">▶</button>
     </div>
+
+    <section class="trophy-cabinet" aria-label="Trofeos de ISOFOBIA INVADERS">
+      <div class="trophy-head">
+        <h3>trofeos</h3>
+        <span class="trophy-count" id="trophyCount">0/10</span>
+        <p>10 trofeos fáciles · salen jugando algunas partidas · de la sesión, como el récord</p>
+      </div>
+      <ul class="trophy-grid" id="trophyGrid"></ul>
+    </section>
 
     <div class="records-cta">
       <p><b>★ MANDEN SUS RÉCORDS</b><br />Cuando caigas, captura tus criddpoints y la oleada a la que llegaste, y mándala por DM. A ver quién aguanta más en modo infinito.</p>
@@ -5584,10 +5651,16 @@
      cae del cielo, con aviso) que quita 2 corazones. Tumbar al
      jefe da vida extra. Y desde la oleada 2 puede interrumpir
      al azar MEGA ISOFOBIA, el jefe secreto de la portada
-     (500 + 100 de vida, ataques de TAVIO y ESE PA NUEVE, sin
-     nada de BREAD DURST; fase 2 roja e inmune con NUKE de 3 corazones,
-     escudo triple y ventana vulnerable de 5 segundos; al caer
-     no roba reliquias, da a elegir 5). Power-ups por cubitos muertos: disparo
+     (500 + 100 de vida en la oleada 2, el rayo azul de TAVIO
+     —ya sin su abanico de 5 bolitas verdes— y los ataques de
+     ESE PA NUEVE, sin nada de BREAD DURST; fase 2 roja e
+     inmune con NUKE de 3 corazones, escudo triple y ventana
+     vulnerable de 5 segundos; al caer no roba reliquias, da a
+     elegir 5). Cada vez que toca MEGA ISOFOBIA, antes de la
+     pelea eliges 3 reliquias a nv.3. Y la vida de TODOS los
+     jefes depende de la oleada (bossHpFor): cada oleada suma
+     vida, pa que el infinito siga apretando. De pilón hay 10
+     trofeos fáciles de la sesión, en el gabinete bajo el juego. Power-ups por cubitos muertos: disparo
      doble, escudo de 1 golpe, metralleta acumulable (cada una
      +0.5 de velocidad por 5s con su propio reloj: x1.5, x2.0,
      x2.5…), PIERCE THE VEIL
@@ -5648,6 +5721,8 @@
     var bhSynergiesEl = document.getElementById("bhSynergies");
     var bhPowerupsEl = document.getElementById("bhPowerups");
     var bhStatsEl = document.getElementById("bhStats");
+    var bhTrophiesEl = document.getElementById("bhTrophies");
+    var bhTrophyCountEl = document.getElementById("bhTrophyCount");
     var rulesBtn = document.getElementById("gameRulesBtn");
     var rulesEl = document.getElementById("gameRules");
     var rulesCloseBtn = document.getElementById("gameRulesClose");
@@ -5666,6 +5741,7 @@
     var fsBestEl = document.getElementById("fsBest");
     var fsWaveEl = document.getElementById("fsWave");
     var fsRankEl = document.getElementById("fsRank");
+    var fsTrophiesEl = document.getElementById("fsTrophies");
     var fsPowerEl = document.getElementById("fsPower");
     var fsRelicsEl = document.getElementById("fsRelics");
     var fsGainsEl = document.getElementById("fsGains");
@@ -6030,9 +6106,149 @@
               relicsStolen:[]};
     }
     runStats = freshStats();
+    /* ---- TROFEOS: 10, fáciles, pensados pa salir en algunas
+       partidas. Los contadores son de la sesión (como el récord:
+       se quedan entre partidas mientras no recargues) y el
+       gabinete bajo el juego muestra el avance de cada uno.
+       checkTrophies() corre desde hud(), que ya se llama tras
+       cada baja, power-up, elección y jefe caído. ---- */
+    var trophyStats = {wavesCleared:0, kills:0, powerups:0,
+      bossesDefeated:0, megaSeen:false, maxCombo:0, bestScore:0,
+      maxWave:1};
+    var trophiesUnlocked = {}, trophiesThisRun = [];
+    var trophyGridEl = document.getElementById("trophyGrid");
+    var trophyCountEl = document.getElementById("trophyCount");
+    var trophyToastEl = document.getElementById("trophyToast");
+    var trophyToastNameEl = document.getElementById("trophyToastName");
+    var trophyToastDescEl = document.getElementById("trophyToastDesc");
+    var trophyToastQueue = [], trophyToastBusy = false, trophyRenderSig = "";
+    function distinctRelics(){
+      return Object.keys(rogue).filter(function(id){
+        return rogue[id] > 0;
+      }).length;
+    }
+    var TROPHIES = [
+      {id:"primera-senal", name:"Primera señal", color:"#37ff9a",
+       desc:"limpia tu primera oleada",
+       test:function(){ return trophyStats.wavesCleared >= 1; }},
+      {id:"criddkoso", name:"Criddkoso", color:"#54e0ff",
+       desc:"junta 500 criddpoints en una partida",
+       progress:function(){
+         return Math.min(trophyStats.bestScore, 500) + "/500 CP"; },
+       test:function(){ return trophyStats.bestScore >= 500; }},
+      {id:"combo-x10", name:"Combo x10", color:"#ff8a1e",
+       desc:"10 bajas seguidas sin que te peguen",
+       progress:function(){
+         return Math.min(trophyStats.maxCombo, 10) + "/10 bajas"; },
+       test:function(){ return trophyStats.maxCombo >= 10; }},
+      {id:"cazador", name:"Cazador de cubitos", color:"#ff2e3f",
+       desc:"elimina 50 enemigos en total",
+       progress:function(){
+         return Math.min(trophyStats.kills, 50) + "/50 enemigos"; },
+       test:function(){ return trophyStats.kills >= 50; }},
+      {id:"power-up", name:"¡Power-up!", color:"#ffd21e",
+       desc:"recoge 5 power-ups en total",
+       progress:function(){
+         return Math.min(trophyStats.powerups, 5) + "/5 power-ups"; },
+       test:function(){ return trophyStats.powerups >= 5; }},
+      {id:"reliquia", name:"¡Reliquia!", color:"#b26bff",
+       desc:"consigue tu primera reliquia",
+       test:function(){ return distinctRelics() >= 1; }},
+      {id:"build", name:"Arma tu build", color:"#ff6ec7",
+       desc:"trae 4 reliquias distintas a la vez",
+       progress:function(){
+         return Math.min(distinctRelics(), 4) + "/4 reliquias"; },
+       test:function(){ return distinctRelics() >= 4; }},
+      {id:"oleada-5", name:"Ahí viene TAVIO", color:"#37ff9a",
+       desc:"llega a la oleada 5",
+       progress:function(){
+         return "oleada " + Math.min(trophyStats.maxWave, 5) + "/5"; },
+       test:function(){ return trophyStats.maxWave >= 5; }},
+      {id:"jefe-caido", name:"Jefe caído", color:"#54e0ff",
+       desc:"derrota a cualquier jefe",
+       test:function(){ return trophyStats.bossesDefeated >= 1; }},
+      {id:"mega", name:"MEGA ISOFOBIA", color:"#ff2e3f", hidden:true,
+       lockedDesc:"algo enorme puede interrumpir una oleada…",
+       desc:"te encontró el jefe secreto",
+       test:function(){ return trophyStats.megaSeen; }}
+    ];
+    function trophyCount(){
+      return TROPHIES.filter(function(t){
+        return trophiesUnlocked[t.id];
+      }).length;
+    }
+    function renderTrophies(){
+      var count = trophyCount();
+      if(trophyCountEl) trophyCountEl.textContent = count + "/10";
+      if(fsTrophiesEl) fsTrophiesEl.textContent = count + "/10";
+      if(!trophyGridEl) return;
+      trophyGridEl.innerHTML = TROPHIES.map(function(t){
+        var on = !!trophiesUnlocked[t.id];
+        var name = on || !t.hidden ? t.name : "???";
+        var desc = on ? t.desc : (t.hidden ? t.lockedDesc : t.desc);
+        var prog = !on && t.progress
+          ? '<span class="t-progress">' + t.progress() + "</span>" : "";
+        return '<li class="trophy' + (on ? " unlocked" : "") +
+          '" style="--tc:' + t.color + '">' +
+          '<span class="t-star" aria-hidden="true">' +
+          (on ? "★" : "☆") + "</span>" +
+          '<span class="t-name">' + name + "</span>" +
+          '<span class="t-desc">' + desc + "</span>" + prog + "</li>";
+      }).join("");
+    }
+    function showTrophyToast(t){
+      trophyToastQueue.push(t);
+      if(trophyToastBusy || !trophyToastEl) return;
+      trophyToastBusy = true;
+      var next = function(){
+        var cur = trophyToastQueue.shift();
+        if(!cur){
+          trophyToastBusy = false;
+          trophyToastEl.hidden = true;
+          trophyToastEl.classList.remove("show");
+          return;
+        }
+        if(trophyToastNameEl) trophyToastNameEl.textContent = cur.name;
+        if(trophyToastDescEl) trophyToastDescEl.textContent = cur.desc;
+        trophyToastEl.hidden = false;
+        /* reflow pa que la transición entre siempre */
+        void trophyToastEl.offsetWidth;
+        trophyToastEl.classList.add("show");
+        setTimeout(function(){
+          trophyToastEl.classList.remove("show");
+          setTimeout(next, 280);
+        }, 2600);
+      };
+      next();
+    }
+    function checkTrophies(){
+      if(combo > trophyStats.maxCombo) trophyStats.maxCombo = combo;
+      if(score > trophyStats.bestScore) trophyStats.bestScore = score;
+      if(wave > trophyStats.maxWave) trophyStats.maxWave = wave;
+      TROPHIES.forEach(function(t){
+        if(trophiesUnlocked[t.id] || !t.test()) return;
+        trophiesUnlocked[t.id] = true;
+        trophiesThisRun.push(t.name);
+        showTrophyToast(t);
+        sfxArp(880);
+      });
+      var sig = TROPHIES.map(function(t){
+        return (trophiesUnlocked[t.id] ? "1" : "0") +
+          (t.progress ? t.progress() : "");
+      }).join("|");
+      if(sig !== trophyRenderSig){
+        trophyRenderSig = sig;
+        renderTrophies();
+      }
+    }
     var invaderIdSeq = 0;
     var mini = {alive:false, hp:0, x:0, y:462, side:-1, fireCd:0, invuln:0, respawnT:0, regenT:0, shield:0};
     var choosing = false, rewardChoices = [], rewardContinue = null, rewardOpenedAt = 0;
+    /* elección especial de MEGA ISOFOBIA: la reliquia elegida va
+       directo a este nivel (nv.3); rewardStayPaused deja la
+       partida en pausa al terminar (comando /cambio desde la
+       mini terminal, donde ya estabas en pausa escribiendo) */
+    var rewardTargetLevel = 0, rewardStayPaused = false;
     var rewardAnnounce = "";
     /* ANUNCIOS: casi ninguno. En partida ya no sale cartel por
        todo (ni power-ups, ni golpes, ni mini nave, ni filas):
@@ -6133,8 +6349,9 @@
        Interrumpe oleadas normales (no pisa a los jefes de cada
        5 ni el mini rush) con una probabilidad chica y, si ya
        salió, no vuelve a interrumpir hasta varias oleadas
-       después. El código /MEGAiso lo llama directo: oleada 2
-       y eliges 3 reliquias antes de pelear. */
+       después. El código /MEGAiso lo llama directo: oleada 2.
+       Toque al azar o por código, antes de la pelea siempre
+       eliges 3 reliquias a nv.3 (offerMegaRelics). */
     var MEGA_CHANCE = .05, megaCooldownUntilWave = 0;
     /* color del avión: el contorno (y ojo, flama y balas) a tu gusto */
     var shipColor = "#37ff9a", shipColorName = "verde";
@@ -6243,6 +6460,7 @@
         }
       }
       updateRogueBar();
+      checkTrophies();
       syncFs();
     }
     function announceFx(text, color){
@@ -6350,21 +6568,42 @@
        abanicos de 5 bolitas verdes y un rayo azul que quita 2
        corazones. ESE PA NUEVE trae 2 fases con 2 barras de vida,
        no suelta power-ups y su cartel de presentación es azul.
-       BREAD DURST es el último: 1.5x la vida de TAVIO, se mueve
+       BREAD DURST es el último: el que más vida trae, se mueve
        súper rápido trackeando al avión y en vez de balas normales
        lanza chocolate starfish que giran como estrella ninja,
        más bolitas moradas. Y desde la oleada 2 puede interrumpir
-       al azar MEGA ISOFOBIA, el jefe secreto: la portada,
-       500 de vida en la primera barra y 100 en la segunda, con
-       los ataques de TAVIO y ESE PA NUEVE y nada de BREAD
-       DURST. En fase 2 se vuelve rojo e inmune y carga una
+       al azar MEGA ISOFOBIA, el jefe secreto: la portada, con
+       el rayo azul de TAVIO (sin su abanico verde) y los ataques
+       de ESE PA NUEVE, nada de BREAD DURST. La vida de todos
+       sale de la oleada (bossHpFor). En fase 2 se vuelve rojo e inmune y carga una
        NUKE de 3 corazones; solo durante esos 5 segundos de carga
        (quieto enmedio, aura dorada) se le puede pegar, y aparece
        un escudo triple en un lugar aleatorio para agarrarlo. No
        roba reliquias: al caer deja elegir 5. */
+    /* VIDA POR OLEADA: todos los jefes aguantan más entre más
+       avanzada la oleada en la que aparecen; cada oleada suma.
+       Los valores en su oleada de siempre quedan como estaban
+       (TAVIO 150 en la 5, ESE PA NUEVE 102 por fase en la 10,
+       BREAD DURST 585 en la 20, MEGA ISOFOBIA 500 + 100 en la
+       2) y de ahí la fórmula manda: TAVIO +12 por oleada (el
+       del mini rush trae +60 de pilón, como antes), ESE PA
+       NUEVE +6.6 por oleada en cada fase, BREAD DURST +18 por
+       oleada y MEGA ISOFOBIA +20 en la primera barra y +5 en
+       la segunda por oleada. La vida exacta sale en la entrada
+       de cada jefe. */
+    function bossHpFor(kind, w){
+      w = Math.max(1, w || wave);
+      if(kind === "mega")
+        return {phase1:Math.round(460 + 20 * w),
+                phase2:Math.round(90 + 5 * w)};
+      if(kind === "ese") return Math.round(36 + 6.6 * w); /* por fase */
+      if(kind === "bread") return Math.round(225 + 18 * w);
+      return Math.round(90 + 12 * w); /* tavio, sin el pilón del rush */
+    }
     /* solo = pelea directa por código (sk8/sk9/sk10/MEGAiso):
        entra ese jefe solito, sin mini rush aunque sea la oleada
-       20, y con su nivel 1 de siempre */
+       20. Su vida sale de la oleada en la que entra (bossHpFor),
+       igual que si hubiera llegado jugando. */
     function setupBoss(forceKind, solo){
       var rush = !solo && wave % 20 === 0;
       var kind = forceKind || (rush ? "tavio" : wave % 10 === 0 ? "ese" : "tavio");
@@ -6376,12 +6615,16 @@
       var rushStep = rush && kind !== "mega"
         ? (kind === "tavio" ? 1 : kind === "ese" ? 2 : 3) : 0;
       if(kind === "mega"){
-        /* LA PORTADA: 500 + 100 exactos, sin escalar por
-           oleada ni por reliquia de daño. Un poco más chiquito
-           que antes (284px) y sin nada de BREAD DURST: trae el
-           arsenal de TAVIO y ESE PA NUEVE, y su entrada es la
-           más larga y dramática de todas: pantalla parpadeando
-           en rojo. */
+        /* LA PORTADA: vida por oleada (500 + 100 en la oleada 2,
+           +20/+5 por oleada extra). Un poco más chiquito que
+           antes (284px), sin nada de BREAD DURST y ya sin el
+           abanico de 5 bolitas verdes de TAVIO: de él solo
+           queda el rayo azul, más todo ESE PA NUEVE. Su entrada
+           es la más larga y dramática de todas: pantalla
+           parpadeando en rojo. Antes de la pelea, 3 reliquias
+           a nv.3 (offerMegaRelics, lo llaman los flujos). */
+        var megaHp = bossHpFor("mega", wave);
+        trophyStats.megaSeen = true;
         var megaSpecials = ["beam", "barrage", "meteor", "lunge"];
         for(var msi = megaSpecials.length - 1; msi > 0; msi--){
           var msj = Math.floor(Math.random() * (msi + 1));
@@ -6390,12 +6633,14 @@
         }
         boss = {
           kind:"mega", name:"MEGA ISOFOBIA", level:level, rushStep:0,
-          hp:500, maxHp:500, phase1MaxHp:500, phase2MaxHp:100,
+          hp:megaHp.phase1, maxHp:megaHp.phase1,
+          phase1MaxHp:megaHp.phase1, phase2MaxHp:megaHp.phase2,
+          megaPicksOffered:false,
           phaseNum:1, transition:0,
           w:284, h:284, x:W/2, y:-326, startY:-326, baseY:42,
           phase:Math.random() * 6.28, intro:5.8, introDur:5.8, flash:0,
           vx:0, dropped66:false, dropped33:false,
-          fanCd:1.15, beamCd:0, beamState:"idle", beamT:0, beamX:W/2,
+          beamCd:0, beamState:"idle", beamT:0, beamX:W/2,
           shotCd:1.65, barrageCd:0, barrageState:"idle", barrageT:0,
           barrageSpawnCd:0, barrageSpawnT:0, barrageSweepX:30,
           barrageFlip:false, barrageShields:[],
@@ -6419,7 +6664,7 @@
         noise({d:.9, f:520, v:.05, q:.7, at:2.55});
         noise({d:1.2, f:180, v:.08, q:.5, at:4.45});
       }else if(kind === "ese"){
-        var eseHp = 3 * (34 + 22 * (level - 1)); /* vida triplicada, por fase: son 2 barras */
+        var eseHp = bossHpFor("ese", wave); /* por fase: son 2 barras, vida por oleada */
         boss = {
           kind:"ese", name:"ESE PA NUEVE", level:level, rushStep:rushStep,
           hp:eseHp, maxHp:eseHp, phaseNum:1, transition:0,
@@ -6438,10 +6683,10 @@
         tone({f:466, to:233, type:"square", d:.5, v:.05, cut:1500, at:.55});
         noise({d:.65, f:380, v:.055, q:.7});
       }else if(kind === "bread"){
-        /* 1.5x la vida del TAVIO de este mismo rush (el más
-           aguantador de los otros dos): en la oleada 20, TAVIO
-           trae 390 y BREAD DURST 585 */
-        var breadHp = Math.round(1.5 * 3 * (50 + 40 * (wave / 10)));
+        /* vida por oleada: 585 en la oleada 20, +18 por oleada.
+           Sigue siendo el que más aguanta del rush (TAVIO trae
+           390 ahí mismo, con su pilón de rush incluido) */
+        var breadHp = bossHpFor("bread", wave);
         boss = {
           kind:"bread", name:"BREAD DURST", level:level, rushStep:rushStep,
           hp:breadHp, maxHp:breadHp,
@@ -6454,7 +6699,9 @@
         tone({f:294, to:147, type:"square", d:.55, v:.05, cut:1300, at:.62});
         noise({d:.8, f:300, v:.06, q:.6});
       }else{
-        var hp = 3 * (50 + 40 * (level - 1)); /* vida triplicada */
+        /* vida por oleada: 150 en la oleada 5, +12 por oleada;
+           el del mini rush trae +60 de pilón (390 en la 20) */
+        var hp = bossHpFor("tavio", wave) + (rushStep ? 60 : 0);
         boss = {
           kind:"tavio", name:"TAVIO", level:level, rushStep:rushStep, hp:hp, maxHp:hp,
           w:182, h:217, x:W/2, y:-235, startY:-235, baseY:56,
@@ -6647,6 +6894,8 @@
       runStats = freshStats();
       mini = {alive:false, hp:0, x:0, y:462, side:-1, fireCd:0, invuln:0, respawnT:0, regenT:0, shield:0};
       choosing = false; rewardChoices = []; rewardContinue = null;
+      rewardTargetLevel = 0; rewardStayPaused = false;
+      trophiesThisRun = [];
       clearFx(); fxTime = 0;
       if(rogueOverlay) rogueOverlay.hidden = true;
       if(buildHistoryEl) buildHistoryEl.hidden = true;
@@ -6816,6 +7065,12 @@
         .filter(function(t){ return runStats.powerups[t] > 0; })
         .map(function(t){ return POWERUP_LABELS[t] + " ×" + runStats.powerups[t]; });
       fillList(bhPowerupsEl, puItems, "ninguno esta partida");
+      if(bhTrophyCountEl)
+        bhTrophyCountEl.textContent = trophyCount() + "/10";
+      fillList(bhTrophiesEl,
+        TROPHIES.filter(function(t){ return trophiesUnlocked[t.id]; })
+          .map(function(t){ return "★ " + t.name + " — " + t.desc; }),
+        "ninguno todavía · son 10 y salen jugando algunas partidas");
       if(bhStatsEl) bhStatsEl.innerHTML =
         "<div><dt>enemigos eliminados</dt><dd>" + runStats.enemiesKilled + "</dd></div>" +
         "<div><dt>jefes derrotados</dt><dd>" + runStats.bossesDefeated + "</dd></div>" +
@@ -6823,7 +7078,8 @@
         "<div><dt>power-ups recogidos</dt><dd>" + runStats.powerupsTotal + "</dd></div>" +
         "<div><dt>CP obtenidos</dt><dd>" + score + "</dd></div>" +
         "<div><dt>oleada</dt><dd>" + wave + "</dd></div>" +
-        "<div><dt>rango</dt><dd>" + rank() + "</dd></div>";
+        "<div><dt>rango</dt><dd>" + rank() + "</dd></div>" +
+        "<div><dt>trofeos</dt><dd>" + trophyCount() + "/10</dd></div>";
       buildHistoryEl.hidden = false;
     }
     function gameOver(why){
@@ -6851,6 +7107,10 @@
           (runStats.relicsStolen.length
             ? "<br><b>Reliquias que te robaron los jefes:</b> " +
               runStats.relicsStolen.join(" · ") : "") +
+          (trophiesThisRun.length
+            ? "<br><b>Trofeos desbloqueados esta partida:</b> ★ " +
+              trophiesThisRun.join(" · ★ ") +
+              " (" + trophyCount() + "/10 de la sesión)" : "") +
           "<br><b>BUILD HISTORY:</b> enemigos eliminados <b>" + runStats.enemiesKilled +
           "</b> · jefes derrotados <b>" + runStats.bossesDefeated +
           "</b> · reliquias robadas <b>" + runStats.relicsStolen.length +
@@ -6970,6 +7230,7 @@
     }
     function collectPowerup(p){
       runStats.powerupsTotal++;
+      trophyStats.powerups++;
       runStats.powerups[p.type] = (runStats.powerups[p.type] || 0) + 1;
       if(p.type === "vida"){
         lives = Math.min(12, lives + 1);
@@ -7464,9 +7725,88 @@
         return locuras[Math.floor(Math.random() * locuras.length)];
       });
     }
-    function openReward(kicker, announce, sayHtml, continueFn){
+    /* descripción cortita cuando la reliquia va directo a un
+       nivel (las 3 a nv.3 de antes de MEGA ISOFOBIA): los
+       números son los del nivel destino, no los de +1 */
+    function rogueDescTarget(id, target){
+      var gain = target - rogue[id];
+      if(id === "speed") return "Velocidad de disparo <b>+" +
+        (target * 2) + "% permanente</b> en total, directo a nv." + target + ".";
+      if(id === "damage") return "Daño <b>+" + (target * 15) +
+        "% permanente</b> contra jefes y enemigos, y con nv." + target +
+        " los que aguantaban <b>" + target + " golpes</b> caen de <b>1</b>.";
+      if(id === "life") return "<b>+" + gain + (gain === 1 ? " corazón" : " corazones") +
+        "</b> de vida máxima permanente y te curas " + gain + " ahora mismo (máx " +
+        (maxLives + gain) + ").";
+      if(id === "mini") return "Mini nave auxiliar <b>nv." + target +
+        "</b>: vuela a tu lado, dispara contigo, es tu nave de reserva y cada escudo que agarres genera otro igualito para ella.";
+      if(id === "diag") return "Doble disparo diagonal permanente al <b>" +
+        Math.min(100, 50 + 2 * (target - 1)) + "% de daño</b>, directo a nv." + target + ".";
+      if(id === "phantom") return "PHANTOM SHIELD <b>nv." + target +
+        "</b>: guardas <b>" + target + " cargas</b> listas, cada una bloquea 1 impacto completo y recarga en " +
+        phantomRechargeSecs() + " segundos.";
+      if(id === "orbital") return "ORBITAL CHAOS <b>nv." + target +
+        "</b>: dos navecitas orbitan y disparan solas, con daño <b>+" +
+        (15 * (target - 1)) + "%</b>.";
+      if(id === "ghost") return "GHOST BULLETS <b>nv." + target +
+        "</b>: tus balas atraviesan <b>" + target + " enemigos extra</b> antes de gastarse.";
+      if(id === "overcharge") return "OVERCHARGE <b>nv." + target +
+        "</b>: cada " + overchargeThreshold() + " disparos, el siguiente sale eléctrico al <b>" +
+        Math.round((2.5 + .25 * (target - 1)) * 100) + "% de daño</b>.";
+      if(id === "afterimage") return "AFTERIMAGE <b>nv." + target +
+        "</b>: un clon fantasma repite tus movimientos y dispara contigo, directo a nv." + target + ".";
+      return "<b>NUKE +" + gain + (gain === 1 ? " carga" : " cargas") +
+        "</b> (tendrías " + (nukeCharges + gain) +
+        "): limpia la pantalla y a los jefes les hace daño de explosión. Se activa con <b>ESPACIO</b> o el botón NUKE.";
+    }
+    /* sube la reliquia nivel por nivel hasta el destino, pa que
+       cada nivel aplique sus efectos (corazones, cargas, mini
+       nave reparada, sinergias) igual que si la hubieras
+       elegido varias veces */
+    function applyUpgradeToLevel(id, target){
+      var label = "", synNote = "";
+      while(rogue[id] < target){
+        label = applyUpgrade(id);
+        var at = label.indexOf(" · sinergia:");
+        if(at >= 0) synNote = label.slice(at);
+      }
+      if(synNote && label.indexOf("sinergia:") < 0) label += synNote;
+      return label;
+    }
+    /* CADA VEZ QUE TOCA MEGA ISOFOBIA —al azar, por /MEGAiso o
+       por /cambio— antes de que empiece la pelea eliges 3
+       reliquias a nv.3 (1 de 2, tres veces; si ya traes una más
+       arriba de nv.3, esa sube +1 pa que nunca se desperdicie).
+       El jefe ya está creado pero su intro no corre mientras
+       eliges: openReward pausa todo. */
+    function offerMegaRelics(opts){
+      opts = opts || {};
+      if(!boss || boss.kind !== "mega" || boss.megaPicksOffered){
+        if(opts.done) opts.done();
+        return false;
+      }
+      boss.megaPicksOffered = true;
+      trophyStats.megaSeen = true;
+      var left = 3;
+      var step = function(){
+        if(left <= 0){ if(opts.done) opts.done(); return; }
+        var n = 4 - left;
+        left--;
+        openReward("MEGA ISOFOBIA · RELIQUIA NV.3 · " + n + " DE 3",
+          "mega isofobia · reliquia nv.3 " + n + " de 3",
+          (n === 1 && opts.introHtml ? opts.introHtml + " " : "") +
+          "<b>¡VIENE MEGA ISOFOBIA!</b> Antes de que empiece, elige <b>3 reliquias a nv.3</b>: esta es la <b>" +
+          n + " de 3</b> (1 de 2, directo a nv.3; si ya la traes más arriba, sube +1).",
+          step, {targetLevel:3, stayPaused:!!opts.stayPaused});
+      };
+      step();
+      return true;
+    }
+    function openReward(kicker, announce, sayHtml, continueFn, opts){
       choosing = true;
       rewardAnnounce = announce;
+      rewardTargetLevel = opts && opts.targetLevel ? opts.targetLevel : 0;
+      rewardStayPaused = !!(opts && opts.stayPaused);
       clearFx();
       rewardContinue = continueFn;
       rewardChoices = rollRewardChoices();
@@ -7484,11 +7824,17 @@
         btn.className = "rogue-card" + (def.locura ? " locura" : "");
         btn.style.setProperty("--rc", def.color);
         var syn = rogueSynergyNote(id);
+        var target = rewardTargetLevel
+          ? Math.max(rewardTargetLevel, rogue[id] + 1)
+          : rogue[id] + 1;
         btn.innerHTML =
           '<span class="rc-cat">' + def.cat + '</span>' +
           '<span class="rc-name">' + def.name + '</span>' +
-          '<span class="rc-level">nivel ' + rogue[id] + ' → ' + (rogue[id] + 1) + '</span>' +
-          '<span class="rc-desc">' + rogueDesc(id) + '</span>' +
+          '<span class="rc-level">nivel ' + rogue[id] + ' → ' + target +
+          (rewardTargetLevel ? ' · directo a nv.' + target : '') + '</span>' +
+          '<span class="rc-desc">' +
+          (rewardTargetLevel ? rogueDescTarget(id, target) : rogueDesc(id)) +
+          '</span>' +
           (syn ? '<span class="rc-syn">' + syn + '</span>' : "") +
           '<span class="rc-key">tecla ' + (idx + 1) + '</span>';
         btn.addEventListener("click", function(){ chooseReward(idx); });
@@ -7635,10 +7981,16 @@
       var id = rewardChoices[idx];
       choosing = false;
       rogueOverlay.hidden = true;
-      var label = applyUpgrade(id);
+      var label = rewardTargetLevel
+        ? applyUpgradeToLevel(id,
+            Math.max(rewardTargetLevel, rogue[id] + 1))
+        : applyUpgrade(id);
+      rewardTargetLevel = 0;
       sfxArp(523.25);
       var cont = rewardContinue;
       var announce = rewardAnnounce;
+      var stayPaused = rewardStayPaused;
+      rewardStayPaused = false;
       rewardContinue = null; rewardChoices = [];
       /* el detalle de lo que sigue (otro jefe u oleada nueva)
          queda en el texto verde de abajo, sin cartel */
@@ -7654,7 +8006,14 @@
       if(!choosing)
         announceFx(announce + " · " + label, ROGUE_DEFS[id].color);
       hud();
-      play();
+      if(choosing){
+        /* sigue otra elección (las 3 de MEGA, las 5 del premio) */
+      }else if(stayPaused){
+        paused = true; running = false;
+        startBtn.textContent = "▶ Seguir";
+        syncFs();
+        draw(performance.now());
+      }else play();
     }
 
 
@@ -7663,8 +8022,18 @@
     function startNextWave(cleared, bonus, extraLife){
       setupWave(); hud();
       if(boss && boss.kind === "mega"){
-        say("<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + wave +
-            " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>, el jefe secreto. La portada, 500 + 100 de vida y los ataques de TAVIO y ESE PA NUEVE, sin nada de BREAD DURST. Suerte, la vas a necesitar jajaa.");
+        var megaWave = wave, megaP1 = boss.phase1MaxHp, megaP2 = boss.phase2MaxHp;
+        offerMegaRelics({
+          introHtml:"<b>¡ZONA LIMPIA!</b> Bono de +" + bonus +
+            " criddpoints. Pero la oleada " + megaWave +
+            " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>, el jefe secreto.",
+          done:function(){
+            say("<b>¡MEGA ISOFOBIA!</b> Oleada " + megaWave + ": la portada con <b>" +
+              megaP1 + " + " + megaP2 + " de vida</b> (sube con la oleada), el rayo azul de TAVIO sin su abanico verde y los ataques de ESE PA NUEVE, sin nada de BREAD DURST. Build lista con tus 3 reliquias nv.3. Suerte, la vas a necesitar jajaa.");
+            hud();
+          }
+        });
+        return;
       }else if(boss){
         say(wave % 20 === 0
           ? "<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + wave +
@@ -7848,6 +8217,7 @@
       burst(inv.x + inv.s/2, inv.y + inv.s/2, inv.color, 18);
       if(byBullet){
         runStats.enemiesKilled++;
+        trophyStats.kills++;
         score += inv.points; combo++;
         popScore(inv.points, inv.color);
         hitSound();
@@ -7946,7 +8316,7 @@
           tone({f:73, to:36, type:"sawtooth", d:.9, v:.13, cut:560});
           tone({f:440, to:880, type:"square", d:.5, v:.06, cut:2400, at:.18});
           announceFx("FASE 2 · MEGA ISOFOBIA INMUNE", "#ff2e3f");
-          say("<b>¡FASE 2!</b> Le vaciaste los 500 a <b>MEGA ISOFOBIA</b> y se puso <b>rojo e inmune a todo</b>, con solo <b>100 de vida</b> en la segunda barra. Va a cargar una <b>NUKE de 3 corazones</b>: cuando se quede quieto enmedio con el <b>aura dorada</b>, aparece un <b>escudo triple</b> en un lugar aleatorio y tienes <b>5 segundos</b> para agarrarlo… y solo durante esa carga se le puede pegar. Aprovecha cada ventana.");
+          say("<b>¡FASE 2!</b> Le vaciaste los " + boss.phase1MaxHp + " a <b>MEGA ISOFOBIA</b> y se puso <b>rojo e inmune a todo</b>, con solo <b>" + boss.phase2MaxHp + " de vida</b> en la segunda barra. Va a cargar una <b>NUKE de 3 corazones</b>: cuando se quede quieto enmedio con el <b>aura dorada</b>, aparece un <b>escudo triple</b> en un lugar aleatorio y tienes <b>5 segundos</b> para agarrarlo… y solo durante esa carga se le puede pegar. Aprovecha cada ventana.");
         }else if(boss.phaseNum === 1 && !boss.dropped66 &&
                  boss.hp <= boss.phase1MaxHp * .66){
           boss.dropped66 = true;
@@ -8011,12 +8381,16 @@
     }
     function bossDefeated(){
       var kind = boss.kind, level = boss.level, solo = !!boss.solo,
-          bx = boss.x, by = boss.y + boss.h/2;
+          bx = boss.x, by = boss.y + boss.h/2,
+          megaHpText = kind === "mega"
+            ? boss.phase1MaxHp + " + " + boss.phase2MaxHp : "";
       var bonus = kind === "mega" ? 5000 + 250 * (level - 1)
         : kind === "bread" ? 2000 + 750 * (level - 1)
         : kind === "ese" ? 900 + 300 * (level - 1) : 750 + 250 * (level - 1);
       boss = null;
       runStats.bossesDefeated++;
+      trophyStats.bossesDefeated++;
+      trophyStats.wavesCleared++;
       score += bonus; combo = 0;
       popScore(bonus, "#ffd21e");
       var extraLife = false;
@@ -8069,20 +8443,31 @@
       }
       wave++;
       setupWave(); hud();
-      if(kind === "mega"){
-        say("<b>¡MEGA ISOFOBIA CAYÓ!</b> El jefe secreto, completito: 500 + 100, la NUKE y todo. Bono de +" + bonus + " criddpoints" +
-            (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
-            (boss && boss.kind === "mega"
-              ? " Y no puede ser: <b>otra vez MEGA ISOFOBIA</b> en la oleada " + wave + " jajaa."
-              : boss
-              ? " Oleada " + wave + ": sigue <b>" + boss.name + "</b>, sin respiro. Suerte."
-              : " Oleada " + wave + ": vuelven los cubitos… presume esa build, que con 5 reliquias nuevas ya eres otra cosa."));
+      if(boss && boss.kind === "mega"){
+        /* otra vez el jefe secreto: también tocan las 3
+           reliquias a nv.3 antes de que empiece */
+        var nextMegaWave = wave, nextP1 = boss.phase1MaxHp,
+            nextP2 = boss.phase2MaxHp;
+        offerMegaRelics({
+          introHtml:"<b>¡" + bossName + " CAYÓ!</b> Bono de +" + bonus +
+            " criddpoints" + (extraLife ? " y <b>VIDA EXTRA</b>" : "") +
+            "." + theftHtml + " Pero la oleada " + nextMegaWave +
+            " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>" +
+            (kind === "mega" ? " otra vez jajaa" : "") + ".",
+          done:function(){
+            say("<b>¡MEGA ISOFOBIA!</b> Oleada " + nextMegaWave +
+              ": <b>" + nextP1 + " + " + nextP2 + " de vida</b>. Build lista con tus 3 reliquias nv.3. Suerte, la vas a necesitar.");
+            hud();
+          }
+        });
         return;
       }
-      if(boss && boss.kind === "mega"){
-        say("<b>¡" + bossName + " CAYÓ!</b> Bono de +" + bonus + " criddpoints" +
+      if(kind === "mega"){
+        say("<b>¡MEGA ISOFOBIA CAYÓ!</b> El jefe secreto, completito: " + megaHpText + ", la NUKE y todo. Bono de +" + bonus + " criddpoints" +
             (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
-            " Pero la oleada " + wave + " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>. Suerte, la vas a necesitar.");
+            (boss
+              ? " Oleada " + wave + ": sigue <b>" + boss.name + "</b>, sin respiro. Suerte."
+              : " Oleada " + wave + ": vuelven los cubitos… presume esa build, que con 5 reliquias nuevas ya eres otra cosa."));
         return;
       }
       var extraNote = (!boss && P.extras)
@@ -8174,16 +8559,17 @@
     }
 
     /* ---- MEGA ISOFOBIA, el jefe secreto ----
-       La portada con los ataques de TAVIO y ESE PA NUEVE:
-       abanico verde y rayo azul de TAVIO; doble azul, ráfaga
-       con escudos laterales, megabola del cielo y avalanzada
-       de ESE PA NUEVE. De BREAD DURST ya no trae nada: ni
-       tracking que te persiga, ni bolitas moradas, ni
-       chocolate starfish. Los básicos se turnan con los
-       especiales (uno a la vez, en orden aleatorio) pa que
+       La portada con el rayo azul de TAVIO (su abanico de 5
+       bolitas verdes ya no lo trae) y los ataques de ESE PA
+       NUEVE: doble azul, ráfaga con escudos laterales,
+       megabola del cielo y avalanzada. De BREAD DURST ya no
+       trae nada: ni tracking que te persiga, ni bolitas
+       moradas, ni chocolate starfish. El básico se turna con
+       los especiales (uno a la vez, en orden aleatorio) pa que
        sea el más difícil pero con salida.
-       Fase 1: 500 de vida. Fase 2: rojo, inmune a todo y solo
-       100 de vida, pero solo se le puede pegar durante los 5
+       Vida por oleada: 500 + 100 en la oleada 2 y sube con
+       cada oleada (bossHpFor). Fase 2: rojo, inmune a todo,
+       pero solo se le puede pegar durante los 5
        segundos en que se queda quieto enmedio cargando su NUKE
        con aura dorada; en ese momento aparece el escudo triple
        en un lugar aleatorio y hay que agarrarlo antes de que la
@@ -8537,18 +8923,11 @@
         return;
       }
 
-      /* --- básicos de TAVIO y ESE PA NUEVE, turnándose --- */
+      /* --- básico de ESE PA NUEVE: la doble azul. El abanico
+         de 5 bolitas verdes de TAVIO ya NO lo trae MEGA
+         ISOFOBIA (de TAVIO solo queda su rayo azul, especial) --- */
       normalMove(1);
       var mouthY2 = boss.y + boss.h - 28;
-      boss.fanCd -= dt;
-      if(boss.fanCd <= 0){
-        boss.fanCd = Math.max(1.72, 2.35 - boss.level * .08) /
-          (enemyFireMult() * (phase2 ? 1.18 : 1));
-        for(var fi = -2; fi <= 2; fi++)
-          ebullets.push({x:boss.x, y:mouthY2, vx:fi * 92, vy:234,
-            color:"#37ff9a", r:6});
-        tone({f:880, to:330, type:"square", d:.14, v:.04, cut:2400});
-      }
       boss.shotCd -= dt;
       if(boss.shotCd <= 0){
         var tavioInterval = Math.max(1.5, 2.35 - boss.level * .12);
@@ -8917,7 +9296,7 @@
           boss.y = boss.baseY;
           if(boss.kind === "mega"){
             announceFx("MEGA ISOFOBIA", "#ff2e3f");
-            say("<b>¡MEGA ISOFOBIA!</b> El jefe secreto interrumpió la oleada " + wave + ": la portada con <b>500 de vida</b> en la primera barra y <b>100</b> en la segunda. Trae los ataques de <b>TAVIO y ESE PA NUEVE</b>, sin nada de BREAD DURST. Y ojo con su fase 2: se vuelve rojo e inmune y carga una <b>NUKE de 3 corazones</b>. Si le ganas no te roba nada: te da <b>5 reliquias</b>.");
+            say("<b>¡MEGA ISOFOBIA!</b> El jefe secreto interrumpió la oleada " + wave + ": la portada con <b>" + boss.phase1MaxHp + " de vida</b> en la primera barra y <b>" + boss.phase2MaxHp + "</b> en la segunda (la vida sube con la oleada). Trae el <b>rayo azul de TAVIO</b> —sin su abanico verde— y los ataques de <b>ESE PA NUEVE</b>, sin nada de BREAD DURST. Y ojo con su fase 2: se vuelve rojo e inmune y carga una <b>NUKE de 3 corazones</b>. Si le ganas no te roba nada: te da <b>5 reliquias</b>.");
           }else if(boss.kind === "bread"){
             say("<i>introducing, the chocolate starfish</i> — <b>¡BREAD DURST!</b> " +
               (boss.solo ? "Directo, sin mini rush de por medio" : "El último jefe del mini rush") +
@@ -9363,6 +9742,7 @@
       });
       if(!boss && alive === 0){
         var cleared = wave, bonus = 100 * wave;
+        trophyStats.wavesCleared++;
         score += bonus; wave++; combo = 0;
         popScore(bonus, "#ffd21e");
         var extraLife = false;
@@ -10532,10 +10912,10 @@
           g.fillText(boss.name, W/2, 28);
           if(isMega){
             var megaBars = [
-              {label:"FASE 1 · 500", color:"#37ff9a",
+              {label:"FASE 1 · " + boss.phase1MaxHp, color:"#37ff9a",
                frac:boss.phaseNum > 1 ? 0
                  : Math.max(0, boss.hp / boss.phase1MaxHp)},
-              {label:"FASE 2 · 100", color:"#ff2e3f",
+              {label:"FASE 2 · " + boss.phase2MaxHp, color:"#ff2e3f",
                frac:boss.phaseNum < 2 ? 1
                  : Math.max(0, boss.hp / boss.phase2MaxHp)}
             ];
@@ -10566,7 +10946,7 @@
               ? "CARGANDO NUKE · VULNERABLE · ¡DISPARA!"
               : boss.phaseNum === 2
               ? "INMUNE · espera a que cargue la NUKE"
-              : "ataques de TAVIO y ESE PA NUEVE · sin BREAD DURST",
+              : "rayo de TAVIO + ESE PA NUEVE · sin abanico verde",
               W/2, 86);
             if(boss.transition > 0){
               g.font = pxFont("52px Anton, Impact, sans-serif");
@@ -10576,7 +10956,7 @@
               g.fillText("FASE 2 · INMUNE", W/2, H/2);
               g.font = pxFont("700 15px 'IBM Plex Mono', monospace");
               g.fillStyle = "#ffd7d7";
-              g.fillText("rojo · 100 de vida · NUKE de 3 corazones", W/2, H/2 + 32);
+              g.fillText("rojo · " + boss.phase2MaxHp + " de vida · NUKE de 3 corazones", W/2, H/2 + 32);
             }
             if(megaCharging){
               g.fillStyle = "rgba(20,12,0,.86)";
@@ -11057,10 +11437,11 @@
           g.fillText("MEGA ISOFOBIA", 0, -10);
           g.font = pxFont("700 15px 'IBM Plex Mono', monospace");
           g.fillStyle = "#ffd7d7";
-          g.fillText("JEFE SECRETO · OLEADA " + wave + " · 500 + 100 DE VIDA", 0, 24);
+          g.fillText("JEFE SECRETO · OLEADA " + wave + " · " +
+            boss.phase1MaxHp + " + " + boss.phase2MaxHp + " DE VIDA", 0, 24);
           g.font = pxFont("500 14px 'IBM Plex Mono', monospace");
           g.fillStyle = "#fff3c4";
-          g.fillText("ataques de TAVIO y ESE PA NUEVE · sin BREAD DURST", 0, 48);
+          g.fillText("rayo de TAVIO + ESE PA NUEVE · sin abanico verde ni BREAD", 0, 48);
           g.restore();
         }else if(boss.kind === "ese"){
           /* cartel azul de ESE PA NUEVE */
@@ -11477,6 +11858,21 @@
           "</b> con <b>" + cambioCount + " reliquias</b> al azar" +
           (boss ? "… y trae a <b>" + boss.name + "</b>. suerte jajaa."
                 : ". suerte jajaa."));
+        if(boss && boss.kind === "mega"){
+          /* tocó MEGA ISOFOBIA: 3 reliquias a nv.3 antes de
+             pelear, y si estabas en pausa escribiendo en la
+             terminal, en pausa te quedas al terminar */
+          var cambioMegaWave = wave;
+          offerMegaRelics({
+            stayPaused: paused || !running,
+            introHtml:"<b>CAMBIO.</b> Oleada " + cambioMegaWave +
+              " y trae a <b>MEGA ISOFOBIA</b>.",
+            done:function(){
+              termSay("<b>build lista:</b> 3 reliquias a nv.3. a pelear contra <b>MEGA ISOFOBIA</b>.");
+              hud();
+            }
+          });
+        }
       }
       hud();
       draw(performance.now());
@@ -11740,8 +12136,8 @@
        sk8/sk9/sk10 te avientan directo contra TAVIO / ESE PA NUEVE /
        BREAD DURST en su oleada de siempre (5/10/20) pero solitos,
        sin cubitos ni mini rush. /MEGAiso te pone en la oleada 2,
-       te deja elegir 3 reliquias y luego directo contra MEGA
-       ISOFOBIA. Y el pantallazo azul pausa la partida mientras
+       te deja elegir 3 reliquias a nv.3 y luego directo contra
+       MEGA ISOFOBIA. Y el pantallazo azul pausa la partida mientras
        "reinicia". */
     window.__criddInvaders = {
       rush: function(){
@@ -11761,25 +12157,18 @@
         bgmPlay();
         sfxPower();
         if(kind === "mega"){
-          /* /MEGAiso: oleada 2 y eliges 3 reliquias (1 de 2,
-             tres veces) antes de que entre el jefe; su intro
-             dramática arranca hasta que acabas de elegir */
-          var megaPicksLeft = 3;
-          var megaPickStep = function(){
-            if(megaPicksLeft <= 0){
-              say("<b>CÓDIGO MEGAISO.</b> Oleada 2, build lista: directo contra <b>MEGA ISOFOBIA</b>, 500 + 100 de vida, ataques de TAVIO y ESE PA NUEVE sin nada de BREAD DURST, y una NUKE en fase 2. Suerte, la vas a necesitar jajaa.");
+          /* /MEGAiso: oleada 2 y eliges 3 reliquias a nv.3
+             antes de que entre el jefe; su intro dramática
+             arranca hasta que acabas de elegir */
+          offerMegaRelics({
+            introHtml:"<b>CÓDIGO MEGAISO.</b> Estás en la <b>oleada 2</b>.",
+            done:function(){
+              say("<b>CÓDIGO MEGAISO.</b> Oleada 2, build lista con tus 3 reliquias nv.3: directo contra <b>MEGA ISOFOBIA</b>, " +
+                boss.phase1MaxHp + " + " + boss.phase2MaxHp +
+                " de vida, el rayo azul de TAVIO sin su abanico verde y los ataques de ESE PA NUEVE, sin nada de BREAD DURST, y una NUKE en fase 2. Suerte, la vas a necesitar jajaa.");
               hud();
-              return;
             }
-            var pickN = 4 - megaPicksLeft;
-            megaPicksLeft--;
-            openReward("MEGA ISOFOBIA · RELIQUIA " + pickN + " DE 3",
-              "codigo megaiso",
-              "<b>CÓDIGO MEGAISO.</b> Estás en la <b>oleada 2</b> y viene <b>MEGA ISOFOBIA</b>: elige tu reliquia <b>" +
-                pickN + " de 3</b> antes de pelear.",
-              megaPickStep);
-          };
-          megaPickStep();
+          });
           return;
         }
         say(kind === "bread"
@@ -11819,6 +12208,13 @@
           }),
           megaEncounter:{chance:MEGA_CHANCE,
             cooldownUntilWave:megaCooldownUntilWave},
+          trophies:{count:trophyCount(),
+            unlocked:TROPHIES.filter(function(t){
+              return trophiesUnlocked[t.id];
+            }).map(function(t){ return t.id; }),
+            thisRun:trophiesThisRun.slice(),
+            stats:Object.assign({}, trophyStats)},
+          bossHpFor:function(kind, w){ return bossHpFor(kind, w); },
           pendingDrops:pendingDrops.length, dropCounter:dropCounter,
           beamDropsLeft:beamDropsLeft,
           specials:(invaders || []).filter(function(v){ return v.alive && v.kind !== "normal" && v.kind !== "extra"; })
@@ -11852,6 +12248,7 @@
             intro:boss.intro, introDur:boss.introDur,
             transition:boss.transition || 0,
             vulnerable:boss.kind === "mega" ? megaVulnerable() : true,
+            megaPicksOffered:!!boss.megaPicksOffered,
             nukeState:boss.nukeState || null,
             nukeT:boss.nukeT || 0, nukeCd:boss.nukeCd || 0,
             nukeShieldGrabbed:!!boss.nukeShieldGrabbed,
@@ -12660,8 +13057,10 @@
        sk8           → directo contra TAVIO en ISOFOBIA INVADERS
        sk9           → directo contra ESE PA NUEVE
        sk10          → directo contra BREAD DURST
-       MEGAiso       → oleada 2, eliges 3 reliquias y directo
-                       contra MEGA ISOFOBIA, el jefe secreto
+       MEGAiso       → oleada 2, eliges 3 reliquias a nv.3 y
+                       directo contra MEGA ISOFOBIA, el jefe
+                       secreto (cada vez que toca, al azar o por
+                       código, tocan las 3 a nv.3 antes)
        (en pantalla completa de INVADERS hay botón de pausa y
        mini terminal con comandos del juego: /inmortal, /x3,
        /hack, /isoinvaders, /cambio, /reliquia, /help iso)
@@ -12716,6 +13115,12 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"2.4", name:"TROFEOS", changes:[
+        "ISOFOBIA INVADERS: cada que te toque un MEGA ISOFOBIA, eliges 3 reliquias a nv.3 antes de empezar la pelea.",
+        "MEGA ISOFOBIA ya no trae el abanico de 5 bolitas verdes de TAVIO: de él solo le queda el rayo azul.",
+        "Vida de jefes por oleada: todos los jefes aguantan más entre más avanzada la oleada en la que aparecen, y su vida exacta sale en su entrada.",
+        "Nuevo sistema de trofeos: 10, fáciles de desbloquear en algunas partidas, con gabinete bajo el juego y aviso al desbloquear. Son de la sesión, como el récord."
+      ]},
       { version:"2.3", name:"MINI TERMINAL DE INVADERS", changes:[
         "ISOFOBIA INVADERS: MEGA ISOFOBIA un poco más chiquito y sin ataques de BREAD DURST: ya no trackea ni lanza bolitas moradas. Quedan los ataques de TAVIO y ESE PA NUEVE, más su NUKE en fase 2.",
         "El código /MEGAiso ahora te pone en la oleada 2 y te deja elegir 3 reliquias antes de pelear contra él.",
@@ -13074,7 +13479,7 @@
       say("<b>/sk8</b> — directo contra TAVIO en ISOFOBIA INVADERS.");
       say("<b>/sk9</b> — directo contra ESE PA NUEVE.");
       say("<b>/sk10</b> — directo contra BREAD DURST.");
-      say("<b>/MEGAiso</b> — te pone en la oleada 2, eliges 3 reliquias y directo contra MEGA ISOFOBIA, el jefe secreto: 500 + 100 de vida, ataques de TAVIO y ESE PA NUEVE sin nada de BREAD DURST, fase 2 roja e inmune con NUKE de 3 corazones y escudo triple. También puede interrumpir al azar desde la oleada 2. Si le ganas no roba reliquias: te da 5.");
+      say("<b>/MEGAiso</b> — te pone en la oleada 2, eliges 3 reliquias a nv.3 y directo contra MEGA ISOFOBIA, el jefe secreto: 500 + 100 de vida en la oleada 2 (la vida de todos los jefes sube con la oleada), el rayo azul de TAVIO sin su abanico de 5 bolitas verdes y los ataques de ESE PA NUEVE, sin nada de BREAD DURST, fase 2 roja e inmune con NUKE de 3 corazones y escudo triple. También puede interrumpir al azar desde la oleada 2, y cada vez que toque eliges 3 reliquias a nv.3 antes de pelear. Si le ganas no roba reliquias: te da 5.");
       say("&nbsp;");
       say("— <b>mini terminal de ISOFOBIA INVADERS</b> (solo en pantalla completa, panel izquierdo, junto al botón de pausa; picarle pausa la partida, ESC o ▶ seguir pa volver) —");
       say("<b>/inmortal</b> — no pierdes corazones. otra vez y se apaga.");
