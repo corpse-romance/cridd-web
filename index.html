@@ -3624,6 +3624,20 @@
           </ul>
         </section>
         <section class="gr-sec">
+          <h4>Enemigos especiales</h4>
+          <p>Desde la oleada 5, algunos cubitos normales son <b>sustituidos</b> por enemigos especiales: ocupan su lugar en la formación, no se suman. Al principio son poquitos (10%) y entre más avanzas más hay, hasta 35–40% desde la oleada 30. La fila de arriba (MTTS, los rojos que disparan doble) nunca se sustituye, y la composición cambia cada oleada.</p>
+          <ul>
+            <li><span class="gr-cat" style="--cc:#9fdcff"></span><b>ARMORED</b>: escudo de 3 impactos; al romperse queda vulnerable.</li>
+            <li><span class="gr-cat" style="--cc:#b26bff"></span><b>SPLITTER</b>: al morir se parte en dos cubitos pequeños.</li>
+            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>SNIPER</b>: se queda atrás, apunta con línea roja y dispara un tiro esquivable.</li>
+            <li><span class="gr-cat" style="--cc:#a855f7"></span><b>PHASER</b> (oleada 6): el rombo morado se cambia de lugar con otro de su fila cada pocos segundos.</li>
+            <li><span class="gr-cat" style="--cc:#37ff9a"></span><b>MEDIC</b> (oleada 8): cura a los enemigos cercanos de a poco, con tope. Mátalo primero.</li>
+            <li><span class="gr-cat" style="--cc:#ff8a1e"></span><b>BOMBER</b> (oleada 10): al morir explota y daña a los enemigos de cerca. Úsalo a tu favor.</li>
+            <li><span class="gr-cat" style="--cc:#c1121f"></span><b>BERSERKER</b> (oleada 15): entre más daño recibe, más rápido se mueve. No lo dejes a medias.</li>
+            <li><span class="gr-cat" style="--cc:#2f7bff"></span><b>REGENERATOR</b> (oleada 20): si pasa unos segundos sin que le pegues, recupera vida solo.</li>
+          </ul>
+        </section>
+        <section class="gr-sec">
           <h4>Jefes</h4>
           <ul>
             <li><b>TAVIO</b> (oleada 5): mucha vida, 5 bolitas verdes y un rayo azul que quita 2 corazones. Al caer te baja <b>1 reliquia</b> al azar.</li>
@@ -6084,6 +6098,7 @@
       if(rogue.mini > 0) mini.shield = Math.min(3, mini.shield + 1);
     }
     var announcedRosa = false, announcedArcoiris = false, announcedExtra = false;
+    var announcedSpecials = {}, pendingSpecialAnnounce = ""; /* primera aparición de cada especial nuevo (veriso 2.8) */
     /* MEJORAS ROGUELIKE (reliquias caóticas): cada 2 oleadas
        limpias se pausa el juego y se elige 1 de 2 mejoras al
        azar; se acumulan toda la partida, PERO los jefes ya no
@@ -7013,6 +7028,48 @@
       boss.solo = !!solo;
       enemyCd = 1.4; diveCd = 2.8;
     }
+    /* ---- SISTEMA DE ENEMIGOS ESPECIALES (veriso 2.8) ----
+       Los especiales SUSTITUYEN cubitos normales dentro de la
+       formación: ocupan su posición, no se suman, y la población
+       total sigue siendo la de waveParams. La fila 0 (MTTS, los
+       rojos de doble bolita) nunca se sustituye, los extras de
+       Gabriel/Yafte tampoco, y los jefes no cuentan en el %.
+       Vida: la escala del juego es chica (normal 1, especiales
+       viejos 2-3, tu disparo principal 1), así que el HP base
+       propuesto (18-35) va dividido entre 10 conservando el
+       orden: BOMBER 1.8 < PHASER 2.4 < MEDIC 2.8 < BERSERKER 3
+       < REGENERATOR 3.5. Los nuevos escalan +2% de vida por
+       oleada desde su desbloqueo, con tope +60%; ARMORED,
+       SPLITTER y SNIPER conservan su vida de siempre. */
+    var SPECIAL_DEFS = {
+      armored:    {unlock:5,  cap:4, weight:3,   zone:"front", hp:2,   scale:false, color:"#9fdcff", points:90},
+      splitter:   {unlock:5,  cap:4, weight:3,   zone:"mid",   hp:3,   scale:false, color:"#b26bff", points:70},
+      sniper:     {unlock:5,  cap:3, weight:2,   zone:"back",  hp:2,   scale:false, color:"#ff2e3f", points:80},
+      phaser:     {unlock:6,  cap:3, weight:2.5, zone:"mid",   hp:2.4, scale:true,  color:"#a855f7", points:85},
+      medic:      {unlock:8,  cap:2, weight:2,   zone:"back",  hp:2.8, scale:true,  color:"#37ff9a", points:95},
+      bomber:     {unlock:10, cap:3, weight:2.5, zone:"front", hp:1.8, scale:true,  color:"#ff8a1e", points:75},
+      berserker:  {unlock:15, cap:3, weight:2.5, zone:"front", hp:3,   scale:true,  color:"#c1121f", points:100},
+      regenerator:{unlock:20, cap:2, weight:2,   zone:"mid",   hp:3.5, scale:true,  color:"#2f7bff", points:110}
+    };
+    /* % de posiciones de la formación base ocupadas por
+       especiales según la oleada (con variación +-10% al
+       asignar, pa que no todas las oleadas salgan iguales) */
+    function specialSubstitutionPct(w){
+      if(w <= 4) return 0;
+      if(w <= 7) return .10;
+      if(w <= 9) return .15;
+      if(w <= 14) return .20;
+      if(w <= 19) return .25;
+      if(w <= 29) return .30;
+      return Math.min(.40, .35 + (w - 30) * .002);
+    }
+    var SPECIAL_ANNOUNCE = {
+      phaser:"<b>¡PHASER!</b> El rombo morado se cambia de lugar con otro de su fila cada pocos segundos. No le pierdas la pista.",
+      medic:"<b>¡MEDIC!</b> El de la cruz verde cura a los enemigos cercanos. Mátalo primero o la oleada no se acaba jajaa.",
+      bomber:"<b>¡BOMBER!</b> La bomba naranja explota al morir y daña a los enemigos de cerca. Úsala a tu favor.",
+      berserker:"<b>¡BERSERKER!</b> El rojo oscuro se enoja: entre más daño recibe, más rápido se mueve. No lo dejes a medias.",
+      regenerator:"<b>¡REGENERATOR!</b> El hexágono azul se regenera si lo dejas en paz unos segundos. Pégale seguido."
+    };
     function setupWave(forceKind){
       P = waveParams(wave);
       invaders = []; bullets = []; ebullets = []; particles = [];
@@ -7066,6 +7123,9 @@
             alive:true, mtts:(r === 0), extra:false, who:null,
             kind:"normal", shieldHits:0, shieldBeamAcc:0,
             sniperCd:2 + Math.random() * 2, sniperWarnT:0, aimX:0, aimY:0,
+            lastHurtAt:-99, medicHealed:0, healCd:0, healFx:[],
+            phaseCd:0, phaseFxT:0, ghostX:0, ghostY:0,
+            rageT:0, rageMult:1, regenFxT:0,
             hp:1, maxHp:1, flash:0, color:ROW_COLORS[r],
             points: Math.max(10, 50 - r * 10) + (wave - 1) * 2,
             phase: Math.random() * 6.28,
@@ -7090,6 +7150,9 @@
           alive:true, mtts:false, extra:true, who:who,
           kind:"extra", shieldHits:0, shieldBeamAcc:0,
           sniperCd:0, sniperWarnT:0, aimX:0, aimY:0,
+          lastHurtAt:-99, medicHealed:0, healCd:0, healFx:[],
+          phaseCd:0, phaseFxT:0, ghostX:0, ghostY:0,
+          rageT:0, rageMult:1, regenFxT:0,
           hp:2, maxHp:2, flash:0,
           color:who === "gabriel" ? "#ff6ec7" : "#b26bff",
           points: 60 + (wave - 1) * 2,
@@ -7100,56 +7163,93 @@
         rowAlive[eRow]++;
       }
       invaderIdSeq = nextId;
-      /* ENEMIGOS NUEVOS dentro de la misma formación:
-         ARMORED (la cara pintada de blanco, escudo de 3 impactos,
-         al frente), SPLITTER (los dos en el piso, morado, se parte
-         en dos, en medio) y SNIPER (el ojo en la oscuridad, rojo,
-         atrás a distancia, apunta con aviso y dispara esquivable).
-         Entran de a poco
-         por oleada y con tope, para que la formación siga siendo
-         la de siempre pero con sorpresas. */
+      /* SUSTITUCIÓN DE ESPECIALES (veriso 2.8): un % de las
+         posiciones base (sin fila MTTS ni extras) se convierte
+         en especiales, con composición aleatoria controlada:
+         pesos por tipo, 2 tipos destacados al azar por oleada
+         con más peso, tope simultáneo por tipo y zona de filas
+         preferida (ARMORED/BOMBER/BERSERKER al frente, SNIPER y
+         MEDIC atrás a distancia, el resto en medio). */
       (function assignSpecials(){
-        var base = invaders.filter(function(v){ return !v.extra; });
-        function pick(rows, count){
+        var pct = specialSubstitutionPct(wave);
+        if(pct <= 0) return;
+        var base = invaders.filter(function(v){ return !v.extra && v.row > 0; });
+        var target = Math.round(P.cols * P.rows * pct *
+                                (.9 + Math.random() * .2));
+        target = Math.min(target, base.length);
+        if(target <= 0) return;
+        var unlocked = Object.keys(SPECIAL_DEFS).filter(function(k){
+          return wave >= SPECIAL_DEFS[k].unlock;
+        });
+        /* destacados de la oleada: la composición varía, unas
+           oleadas salen de ARMORED, otras de PHASER + MEDIC... */
+        var featured = unlocked.slice();
+        for(var fi = featured.length - 1; fi > 0; fi--){
+          var fj = Math.floor(Math.random() * (fi + 1));
+          var ft = featured[fi]; featured[fi] = featured[fj]; featured[fj] = ft;
+        }
+        featured = featured.slice(0, 2);
+        var zones = {front:[P.rows - 1, P.rows - 2], mid:[], back:[1, 2]};
+        for(var mr = 1; mr < P.rows - 1; mr++) zones.mid.push(mr);
+        if(!zones.mid.length) zones.mid = [P.rows - 1];
+        var counts = {};
+        function poolFor(kind){
+          var rows = zones[SPECIAL_DEFS[kind].zone];
           var pool = base.filter(function(v){
             return v.kind === "normal" && rows.indexOf(v.row) >= 0;
           });
-          var chosen = [];
-          while(pool.length && chosen.length < count){
-            var idx = Math.floor(Math.random() * pool.length);
-            chosen.push(pool.splice(idx, 1)[0]);
+          if(!pool.length) pool = base.filter(function(v){
+            return v.kind === "normal";
+          });
+          return pool;
+        }
+        function weightOf(k){
+          return SPECIAL_DEFS[k].weight *
+            (featured.indexOf(k) >= 0 ? 1.8 : 1);
+        }
+        var guard = 0;
+        while(target > 0 && guard++ < 300){
+          var options = unlocked.filter(function(k){
+            if((counts[k] || 0) >= SPECIAL_DEFS[k].cap) return false;
+            /* MEDIC + REGENERATOR juntos curan demasiado: tope
+               combinado de soporte */
+            if((k === "medic" || k === "regenerator") &&
+               (counts.medic || 0) + (counts.regenerator || 0) >= 3)
+              return false;
+            return poolFor(k).length > 0;
+          });
+          if(!options.length) break;
+          var totalW = 0;
+          options.forEach(function(k){ totalW += weightOf(k); });
+          var roll = Math.random() * totalW, kind = options[0];
+          for(var oi = 0; oi < options.length; oi++){
+            roll -= weightOf(options[oi]);
+            if(roll <= 0){ kind = options[oi]; break; }
           }
-          return chosen;
-        }
-        var frontRows = [P.rows - 1, P.rows - 2];
-        var midRows = [];
-        for(var mr = 1; mr < P.rows - 1; mr++) midRows.push(mr);
-        if(!midRows.length) midRows = [P.rows - 1];
-        var backRows = [0, 1];
-        if(wave >= 2){
-          var nArmored = Math.min(4, 1 + Math.floor((wave - 2) / 3));
-          pick(frontRows, nArmored).forEach(function(v){
-            v.kind = "armored"; v.mtts = false;
-            v.hp = v.maxHp = 2; v.shieldHits = 3; v.shieldBeamAcc = 0;
-            v.color = "#9fdcff"; v.points = 90 + (wave - 1) * 2;
-          });
-        }
-        if(wave >= 3){
-          var nSplitter = Math.min(4, 1 + Math.floor((wave - 3) / 3));
-          pick(midRows, nSplitter).forEach(function(v){
-            v.kind = "splitter"; v.mtts = false;
-            v.hp = v.maxHp = 3;
-            v.color = "#b26bff"; v.points = 70 + (wave - 1) * 2;
-          });
-        }
-        if(wave >= 4){
-          var nSniper = Math.min(3, 1 + Math.floor((wave - 4) / 4));
-          pick(backRows, nSniper).forEach(function(v){
-            v.kind = "sniper"; v.mtts = false;
-            v.hp = v.maxHp = 2;
-            v.color = "#ff2e3f"; v.points = 80 + (wave - 1) * 2;
+          var def = SPECIAL_DEFS[kind];
+          var pool = poolFor(kind);
+          var v = pool[Math.floor(Math.random() * pool.length)];
+          v.kind = kind; v.mtts = false;
+          var hp = def.hp;
+          if(def.scale)
+            hp = Math.round(hp * (1 + Math.min(.6,
+              Math.max(0, wave - def.unlock) * .02)) * 10) / 10;
+          v.hp = v.maxHp = hp;
+          v.color = def.color;
+          v.points = def.points + (wave - 1) * 2;
+          if(kind === "armored"){ v.shieldHits = 3; v.shieldBeamAcc = 0; }
+          if(kind === "sniper"){
             v.sniperCd = 2.4 + Math.random() * 1.6; v.sniperWarnT = 0;
-          });
+          }
+          if(kind === "phaser") v.phaseCd = 2.2 + Math.random() * 1.8;
+          if(kind === "medic") v.healCd = 1.6 + Math.random() * 1.4;
+          counts[kind] = (counts[kind] || 0) + 1;
+          target--;
+          if(SPECIAL_ANNOUNCE[kind] && !announcedSpecials[kind]){
+            announcedSpecials[kind] = true;
+            pendingSpecialAnnounce = SPECIAL_ANNOUNCE[kind];
+            announceFx("¡" + kind.toUpperCase() + "!", def.color);
+          }
         }
       })();
       placeInvaders(performance.now());
@@ -7162,11 +7262,17 @@
       invaders.forEach(function(inv){
         if(inv.state === "dive" || inv.state === "child") return;
         var fx = ox + inv.gx, fy = oy + inv.gy;
-        inv.x = fx + Math.sin(t * P.freq + inv.phase + inv.row * 0.9) * P.ampX;
-        inv.y = fy + Math.cos(t * P.freq * 1.35 + inv.phase * 1.7) * P.ampY;
+        /* BERSERKER enojado: su oscilación personal acelera y se
+           abre (con tope, sin salirse de su lugar en la formación) */
+        var rm = inv.kind === "berserker" ? (inv.rageMult || 1) : 1;
+        var freq = P.freq * rm;
+        var ampX = P.ampX * Math.min(1.6, rm);
+        var ampY = P.ampY * Math.min(1.6, rm);
+        inv.x = fx + Math.sin(t * freq + inv.phase + inv.row * 0.9) * ampX;
+        inv.y = fy + Math.cos(t * freq * 1.35 + inv.phase * 1.7) * ampY;
         if(wave >= 3){ /* vueltitas extra, porque sí */
-          inv.x += Math.sin(t * P.freq * 2.2 + inv.phase * 3) * P.ampX * 0.35;
-          inv.y += Math.sin(t * P.freq * 2.2 + inv.phase * 3) * P.ampY * 0.5;
+          inv.x += Math.sin(t * freq * 2.2 + inv.phase * 3) * ampX * 0.35;
+          inv.y += Math.sin(t * freq * 2.2 + inv.phase * 3) * ampY * 0.5;
         }
       });
     }
@@ -7181,6 +7287,7 @@
       powerups = []; scorePops = []; lastHudSec = -1; boss = null; bossRush = [];
       megaCooldownUntilWave = 0;
       announcedRosa = false; announcedArcoiris = false; announcedExtra = false;
+      announcedSpecials = {}; pendingSpecialAnnounce = "";
       rogue = {velocidad:0, dano:0, vida:0,
                error404:0, estrella:0, corazon:0, flor:0,
                archivo:0, papel:0, cinta:0, pixel:0,
@@ -8529,7 +8636,9 @@
               " de Gabriel/Yafte</b> al frente que aguantan <b>dos disparos</b> y ya no se hacen más pequeños" : "") +
             ", y se mueven por todos lados." +
             (extraLife ? " <b>VIDA EXTRA</b> por aguantar 5 oleadas." : "") +
-            (wave === 2 ? " Ah, y algunos se van a lanzar contra ti. JAJA." : ""));
+            (wave === 2 ? " Ah, y algunos se van a lanzar contra ti. JAJA." : "") +
+            (pendingSpecialAnnounce ? " " + pendingSpecialAnnounce : ""));
+        pendingSpecialAnnounce = "";
       }
     }
 
@@ -8682,6 +8791,8 @@
         return false;
       }
       inv.hp -= enemyDamage(dmg, source); inv.flash = .14;
+      inv.lastHurtAt = gameTime; /* REGENERATOR: reinicia su espera */
+      if(inv.kind === "berserker") inv.rageT = 3; /* se enoja */
       if(inv.hp > 0){
         if(!quiet){
           burst(inv.x + inv.s/2, inv.y + inv.s/2, inv.color, 8);
@@ -8767,6 +8878,13 @@
          (menos si la NUKE lo vaporizó o si se estrelló contigo) */
       if(inv.kind === "splitter" && byBullet && source !== "nuke")
         spawnSplitterChildren(inv);
+      /* BOMBER: al morir explota y daña a los enemigos cercanos
+         (no a ti). La NUKE lo vaporiza sin explosión, como al
+         splitter, y un BOMBER muerto por la explosión de otro
+         BOMBER no explota: nada de cadenas infinitas. */
+      if(inv.kind === "bomber" && byBullet &&
+         source !== "nuke" && source !== "bomber")
+        bomberExplosion(inv);
       /* FLOR AUTISTA: cada N bajas florece una explosión en el
          último enemigo tumbado. Las bajas de la propia explosión
          no cuentan pa la siguiente (nada de cadenas infinitas). */
@@ -8777,6 +8895,27 @@
           florExplosion(inv.x + inv.s/2, inv.y + inv.s/2);
         }
       }
+      hud();
+    }
+    function bomberExplosion(inv){
+      var cx = inv.x + inv.s/2, cy = inv.y + inv.s/2;
+      var radius = 98;
+      fxRings.push({x:cx, y:cy, r:10, maxR:radius, t:0, life:.42,
+                    color:"#ff8a1e"});
+      fxRings.push({x:cx, y:cy, r:4, maxR:radius * .62, t:0, life:.34,
+                    color:"#ffd21e"});
+      burst(cx, cy, "#ff8a1e", 36);
+      burst(cx, cy, "#ffd21e", 22);
+      burst(cx, cy, "#ff2e3f", 14);
+      popText(cx, cy - 24, "¡BOOM!", "#ffb020", 17);
+      noise({d:.4, f:700, v:.11, q:.6});
+      tone({f:160, to:40, type:"sawtooth", d:.4, v:.1, cut:900});
+      invaders.slice().forEach(function(v){
+        if(!v.alive || v === inv) return;
+        var dx = v.x + v.s/2 - cx, dy = v.y + v.s/2 - cy;
+        if(dx*dx + dy*dy <= radius*radius)
+          damageInvader(v, 1.5, true, false, "bomber");
+      });
       hud();
     }
     function florExplosion(cx, cy){
@@ -8815,6 +8954,99 @@
       hud();
     }
 
+    /* Habilidades de los especiales nuevos (veriso 2.8). Corre
+       solo en oleadas de formación (sin jefe) y con sdt, así la
+       cámara lenta del ARCHIVO FANTASMA también los frena. */
+    function updateSpecials(sdt, now){
+      invaders.forEach(function(v){
+        if(!v.alive || v.state !== "formation") return;
+        if(v.phaseFxT > 0) v.phaseFxT -= sdt;
+        if(v.regenFxT > 0) v.regenFxT -= sdt;
+        if(v.healFx && v.healFx.length)
+          v.healFx = v.healFx.filter(function(h){
+            h.t -= sdt; return h.t > 0;
+          });
+        if(v.kind === "phaser"){
+          /* se cambia de lugar con otro de su misma fila, a 2-4
+             columnas: nunca sale de la formación ni entra a tu
+             zona, y con enfriamiento pa que no sea imposible */
+          v.phaseCd -= sdt;
+          if(v.phaseCd <= 0 && v.y > -6){
+            var partners = invaders.filter(function(o){
+              return o !== v && o.alive && o.state === "formation" &&
+                !o.extra && o.row === v.row &&
+                Math.abs(o.col - v.col) >= 2 &&
+                Math.abs(o.col - v.col) <= 4;
+            });
+            if(partners.length){
+              var o = partners[Math.floor(Math.random() * partners.length)];
+              v.ghostX = v.x; v.ghostY = v.y; v.phaseFxT = .45;
+              var gx = v.gx, col = v.col;
+              v.gx = o.gx; v.col = o.col;
+              o.gx = gx; o.col = col;
+              burst(v.ghostX + v.s/2, v.ghostY + v.s/2, "#a855f7", 16);
+              burst(o.x + o.s/2, o.y + o.s/2, "#e9d5ff", 10);
+              tone({f:1560, to:520, type:"sine", d:.16, v:.04, cut:3200});
+              v.phaseCd = 3.5 + Math.random() * 1.6;
+              placeInvaders(now);
+            }else{
+              v.phaseCd = 1;
+            }
+          }
+        }else if(v.kind === "medic"){
+          /* cura de a poco a hasta 2 aliados cercanos cada ~3s,
+             con tope total por enemigo (medicHealed) pa que no
+             sea infinito; no repara el escudo del ARMORED, solo
+             vida, y nunca pasa de la vida máxima */
+          v.healCd -= sdt;
+          if(v.healCd <= 0 && v.y > -6){
+            v.healCd = 3.2;
+            var cx = v.x + v.s/2, cy = v.y + v.s/2, healed = 0;
+            invaders.forEach(function(o){
+              if(healed >= 2 || o === v || !o.alive ||
+                 o.state !== "formation" || o.kind === "child") return;
+              if(o.hp >= o.maxHp || (o.medicHealed || 0) >= 1.5) return;
+              var dx = o.x + o.s/2 - cx, dy = o.y + o.s/2 - cy;
+              if(dx*dx + dy*dy > 150*150) return;
+              var amount = Math.min(.5, o.maxHp - o.hp,
+                                    1.5 - (o.medicHealed || 0));
+              if(amount <= 0) return;
+              o.hp += amount;
+              o.medicHealed = (o.medicHealed || 0) + amount;
+              o.flash = Math.max(o.flash, .08);
+              v.healFx.push({x:o.x + o.s/2, y:o.y + o.s/2, t:.55});
+              burst(o.x + o.s/2, o.y + o.s/2, "#37ff9a", 8);
+              popText(o.x + o.s/2, o.y - 8, "+vida", "#37ff9a", 12);
+              healed++;
+            });
+            if(healed)
+              tone({f:880, to:1320, type:"sine", d:.18, v:.035, cut:3000});
+          }
+        }else if(v.kind === "regenerator"){
+          /* se regenera despacio tras 3.5s sin recibir daño;
+             cualquier impacto reinicia la espera (lastHurtAt) */
+          if(v.hp < v.maxHp && gameTime - (v.lastHurtAt || -99) > 3.5){
+            v.hp = Math.min(v.maxHp, v.hp + .35 * sdt);
+            v.regenFxT = .2;
+            if(Math.random() < .25)
+              particles.push({x:v.x + Math.random() * v.s, y:v.y + v.s,
+                vx:0, vy:-42, life:.5, t:0, s:3,
+                color:"#54e0ff", round:true, grav:0});
+          }
+        }else if(v.kind === "berserker"){
+          /* enojado tras recibir daño y más agresivo entre menos
+             vida le queda, con tope x2.2 de velocidad personal */
+          if(v.rageT > 0) v.rageT -= sdt;
+          var missing = 1 - Math.max(0, v.hp) / v.maxHp;
+          v.rageMult = Math.min(2.2,
+            1 + missing * (v.rageT > 0 ? 1.2 : .5));
+          if(v.rageT > 0 && Math.random() < .3)
+            particles.push({x:v.x + Math.random() * v.s, y:v.y + 4,
+              vx:Math.random() * 30 - 15, vy:-55, life:.35, t:0, s:3,
+              color:"#ff2e3f", round:true, grav:0});
+        }
+      });
+    }
     function megaVulnerable(){
       return !!boss && boss.kind === "mega" &&
         (boss.phaseNum === 1 || boss.nukeState === "charge");
@@ -10301,6 +10533,7 @@
           }
         }
       });
+      updateSpecials(sdt, now);
       /* hijos del SPLITTER: cubitos pequeños que rebotan y se
          quedan a media pantalla; dan puntos, no sueltan power-ups
          y hay que tumbarlos para limpiar la oleada */
@@ -11231,6 +11464,26 @@
         g.restore();
       });
 
+      /* rayitos de curación del MEDIC, bajo los enemigos */
+      invaders.forEach(function(inv){
+        if(!inv.alive || inv.kind !== "medic" || !inv.healFx) return;
+        inv.healFx.forEach(function(h){
+          var a = Math.max(0, Math.min(1, h.t / .55));
+          g.save();
+          g.strokeStyle = "rgba(55,255,154," + (.75 * a) + ")";
+          g.lineWidth = 2.5;
+          g.setLineDash([6, 6]);
+          g.beginPath();
+          g.moveTo(inv.x + inv.s/2, inv.y + inv.s/2);
+          g.lineTo(h.x, h.y);
+          g.stroke(); g.setLineDash([]);
+          g.fillStyle = "rgba(244,255,248," + a + ")";
+          g.fillRect(h.x - 2, h.y - 8, 4, 16);
+          g.fillRect(h.x - 8, h.y - 2, 16, 4);
+          g.restore();
+        });
+      });
+
       invaders.forEach(function(inv){
         if(!inv.alive) return;
         var cx = inv.x + inv.s/2, cy = inv.y + inv.s/2;
@@ -11299,6 +11552,211 @@
           g.stroke();
           g.fillStyle = inv.sniperWarnT > 0 ? "#ffffff" : "#ffd21e";
           g.beginPath(); g.arc(cx, cy, 3.5, 0, 6.29); g.fill();
+        }else if(inv.kind === "phaser"){
+          /* PHASER: rombo morado con núcleo cian y estelas; al
+             cambiar de lugar deja un fantasma donde estaba */
+          if(inv.phaseFxT > 0){
+            g.save();
+            g.globalAlpha = Math.max(0, inv.phaseFxT / .45) * .5;
+            g.fillStyle = "#a855f7";
+            g.beginPath();
+            g.moveTo(inv.ghostX + inv.s/2, inv.ghostY + 2);
+            g.lineTo(inv.ghostX + inv.s - 2, inv.ghostY + inv.s/2);
+            g.lineTo(inv.ghostX + inv.s/2, inv.ghostY + inv.s - 2);
+            g.lineTo(inv.ghostX + 2, inv.ghostY + inv.s/2);
+            g.closePath(); g.fill();
+            g.restore();
+          }
+          var phPulse = reduced ? 0 : Math.sin(now / 160 + inv.phase) * 2;
+          g.fillStyle = "rgba(168,85,247,.35)";
+          g.beginPath();
+          g.moveTo(cx - inv.s * .62, cy);
+          g.lineTo(cx, cy - inv.s * .3);
+          g.lineTo(cx + inv.s * .62, cy);
+          g.lineTo(cx, cy + inv.s * .3);
+          g.closePath(); g.fill();
+          var gradP = g.createLinearGradient(inv.x, inv.y, inv.x, inv.y + inv.s);
+          gradP.addColorStop(0, "#d8b4fe"); gradP.addColorStop(1, "#7c3aed");
+          g.fillStyle = gradP;
+          g.beginPath();
+          g.moveTo(cx, inv.y + 1 - phPulse);
+          g.lineTo(inv.x + inv.s - 1, cy);
+          g.lineTo(cx, inv.y + inv.s - 1 + phPulse);
+          g.lineTo(inv.x + 1, cy);
+          g.closePath(); g.fill();
+          g.fillStyle = "#54e0ff";
+          g.beginPath();
+          g.moveTo(cx, cy - inv.s * .22);
+          g.lineTo(cx + inv.s * .16, cy);
+          g.lineTo(cx, cy + inv.s * .22);
+          g.lineTo(cx - inv.s * .16, cy);
+          g.closePath(); g.fill();
+          g.fillStyle = "#f4fff8";
+          g.beginPath(); g.arc(cx, cy, 3, 0, 6.29); g.fill();
+        }else if(inv.kind === "medic"){
+          /* MEDIC: cuerpo verde redondeado, cruz blanca y antena
+             que pulsa; la cruz brilla cuando está curando */
+          var gradM = g.createLinearGradient(inv.x, inv.y, inv.x, inv.y + inv.s);
+          gradM.addColorStop(0, "#37ff9a"); gradM.addColorStop(1, "#0d7a44");
+          g.fillStyle = gradM;
+          var mr = inv.s * .24;
+          g.beginPath();
+          g.moveTo(inv.x + mr, inv.y);
+          g.lineTo(inv.x + inv.s - mr, inv.y);
+          g.quadraticCurveTo(inv.x + inv.s, inv.y, inv.x + inv.s, inv.y + mr);
+          g.lineTo(inv.x + inv.s, inv.y + inv.s - mr);
+          g.quadraticCurveTo(inv.x + inv.s, inv.y + inv.s, inv.x + inv.s - mr, inv.y + inv.s);
+          g.lineTo(inv.x + mr, inv.y + inv.s);
+          g.quadraticCurveTo(inv.x, inv.y + inv.s, inv.x, inv.y + inv.s - mr);
+          g.lineTo(inv.x, inv.y + mr);
+          g.quadraticCurveTo(inv.x, inv.y, inv.x + mr, inv.y);
+          g.closePath(); g.fill();
+          var healing = inv.healFx && inv.healFx.length;
+          g.fillStyle = healing ? "#ffffff" : "#eafff3";
+          var cw = inv.s * .16, cl = inv.s * .34;
+          g.fillRect(cx - cw/2, cy - cl/2, cw, cl);
+          g.fillRect(cx - cl/2, cy - cw/2, cl, cw);
+          g.strokeStyle = "#0d7a44"; g.lineWidth = 2.5;
+          g.beginPath();
+          g.moveTo(cx, inv.y); g.lineTo(cx, inv.y - 8);
+          g.stroke();
+          g.fillStyle = (reduced || Math.sin(now / 240 + inv.phase) > 0)
+            ? "#37ff9a" : "#0d7a44";
+          g.beginPath(); g.arc(cx, inv.y - 11, 4, 0, 6.29); g.fill();
+        }else if(inv.kind === "bomber"){
+          /* BOMBER: bomba naranja redonda con mecha chispeante y
+             franjas de advertencia; la mecha parpadea más rápido
+             entre menos vida le queda */
+          var gradB = g.createRadialGradient(
+            cx - inv.s * .16, cy - inv.s * .18, inv.s * .08,
+            cx, cy, inv.s * .55);
+          gradB.addColorStop(0, "#ffd21e");
+          gradB.addColorStop(.55, "#ff8a1e");
+          gradB.addColorStop(1, "#c2410c");
+          g.fillStyle = gradB;
+          g.beginPath(); g.arc(cx, cy + 2, inv.s * .46, 0, 6.29); g.fill();
+          g.save();
+          g.beginPath(); g.arc(cx, cy + 2, inv.s * .46, 0, 6.29); g.clip();
+          g.fillStyle = "rgba(20,10,0,.55)";
+          for(var bs = -2; bs <= 2; bs++)
+            g.fillRect(cx + bs * inv.s * .24 - 3, cy + inv.s * .18, 6, inv.s * .3);
+          g.restore();
+          g.fillStyle = "#3f2a12";
+          g.fillRect(cx - 7, inv.y + 1, 14, 8);
+          g.strokeStyle = "#d6b25e"; g.lineWidth = 2.5;
+          g.beginPath();
+          g.moveTo(cx, inv.y + 2);
+          g.quadraticCurveTo(cx + 10, inv.y - 8, cx + 16, inv.y - 5);
+          g.stroke();
+          var sparkRate = inv.hp < inv.maxHp * .5 ? 45 : 110;
+          if(reduced || Math.sin(now / sparkRate + inv.phase) > -.2){
+            g.fillStyle = "#fff3c4";
+            var sxp = cx + 17, syp = inv.y - 6;
+            g.beginPath();
+            g.moveTo(sxp, syp - 7); g.lineTo(sxp + 2.5, syp - 2.5);
+            g.lineTo(sxp + 7, syp); g.lineTo(sxp + 2.5, syp + 2.5);
+            g.lineTo(sxp, syp + 7); g.lineTo(sxp - 2.5, syp + 2.5);
+            g.lineTo(sxp - 7, syp); g.lineTo(sxp - 2.5, syp - 2.5);
+            g.closePath(); g.fill();
+          }
+          g.fillStyle = "#2a1503";
+          g.beginPath(); g.arc(cx - inv.s * .14, cy, 3.2, 0, 6.29); g.fill();
+          g.beginPath(); g.arc(cx + inv.s * .14, cy, 3.2, 0, 6.29); g.fill();
+        }else if(inv.kind === "regenerator"){
+          /* REGENERATOR: hexágono azul con arcos que giran; al
+             regenerarse pulsa un anillo cian */
+          if(inv.regenFxT > 0){
+            g.save();
+            g.strokeStyle = "rgba(84,224,255,.85)";
+            g.lineWidth = 3;
+            g.shadowColor = "rgba(84,224,255,.9)"; g.shadowBlur = 12;
+            var rr = inv.s * (.58 + (reduced ? 0 :
+              .06 * Math.sin(now / 130 + inv.phase)));
+            g.beginPath(); g.arc(cx, cy, rr, 0, 6.29); g.stroke();
+            g.restore();
+          }
+          var gradRg = g.createLinearGradient(inv.x, inv.y, inv.x, inv.y + inv.s);
+          gradRg.addColorStop(0, "#54e0ff"); gradRg.addColorStop(1, "#1d4ed8");
+          g.fillStyle = gradRg;
+          g.beginPath();
+          for(var hx = 0; hx < 6; hx++){
+            var ha = Math.PI / 3 * hx - Math.PI / 2;
+            var hpx = cx + Math.cos(ha) * inv.s * .48;
+            var hpy = cy + Math.sin(ha) * inv.s * .48;
+            if(hx === 0) g.moveTo(hpx, hpy); else g.lineTo(hpx, hpy);
+          }
+          g.closePath(); g.fill();
+          g.strokeStyle = "rgba(244,255,248,.9)"; g.lineWidth = 3;
+          var rot = reduced ? inv.phase : now / 420 + inv.phase;
+          for(var arcI = 0; arcI < 3; arcI++){
+            g.beginPath();
+            g.arc(cx, cy, inv.s * .3,
+                  rot + arcI * (Math.PI * 2/3),
+                  rot + arcI * (Math.PI * 2/3) + Math.PI * .42);
+            g.stroke();
+          }
+          g.fillStyle = "#f4fff8";
+          g.beginPath(); g.arc(cx, cy, 3.5, 0, 6.29); g.fill();
+        }else if(inv.kind === "berserker"){
+          /* BERSERKER: cuadrado rojo oscuro con púas y ojos
+             enojados; enojado tiembla y trae aura roja */
+          var rage = inv.rageT > 0;
+          var shakeX = rage && !reduced ? Math.sin(now / 32 + inv.phase) * 2 : 0;
+          if(rage){
+            g.save();
+            g.strokeStyle = "rgba(255,46,63,.8)";
+            g.lineWidth = 3;
+            g.shadowColor = "rgba(255,46,63,.95)"; g.shadowBlur = 14;
+            g.beginPath();
+            g.arc(cx, cy, inv.s * (.6 + (reduced ? 0 :
+              .05 * Math.sin(now / 90))), 0, 6.29);
+            g.stroke();
+            g.restore();
+          }
+          var gradBk = g.createLinearGradient(inv.x, inv.y, inv.x, inv.y + inv.s);
+          gradBk.addColorStop(0, "#e01e2b"); gradBk.addColorStop(1, "#5c0a12");
+          g.fillStyle = gradBk;
+          var bx0 = inv.x + 3 + shakeX, by0 = inv.y + 5;
+          var bw = inv.s - 6, bh = inv.s - 8;
+          g.fillRect(bx0, by0, bw, bh);
+          /* púas arriba y a los lados */
+          g.beginPath();
+          for(var spk = 0; spk < 4; spk++){
+            var spx = bx0 + bw * (spk + .5) / 4;
+            g.moveTo(spx - 5, by0 + 2);
+            g.lineTo(spx, by0 - 8);
+            g.lineTo(spx + 5, by0 + 2);
+          }
+          g.moveTo(bx0 + 2, by0 + bh * .3);
+          g.lineTo(bx0 - 7, by0 + bh * .45);
+          g.lineTo(bx0 + 2, by0 + bh * .6);
+          g.moveTo(bx0 + bw - 2, by0 + bh * .3);
+          g.lineTo(bx0 + bw + 7, by0 + bh * .45);
+          g.lineTo(bx0 + bw - 2, by0 + bh * .6);
+          g.closePath(); g.fill();
+          /* ojos enojados */
+          g.strokeStyle = "#f4fff8"; g.lineWidth = 3;
+          g.beginPath();
+          g.moveTo(cx - inv.s * .24 + shakeX, cy - inv.s * .16);
+          g.lineTo(cx - inv.s * .06 + shakeX, cy - inv.s * .05);
+          g.moveTo(cx + inv.s * .24 + shakeX, cy - inv.s * .16);
+          g.lineTo(cx + inv.s * .06 + shakeX, cy - inv.s * .05);
+          g.stroke();
+          g.fillStyle = rage ? "#ffd21e" : "#f4fff8";
+          g.beginPath();
+          g.arc(cx - inv.s * .14 + shakeX, cy + 1, 3.4, 0, 6.29); g.fill();
+          g.beginPath();
+          g.arc(cx + inv.s * .14 + shakeX, cy + 1, 3.4, 0, 6.29); g.fill();
+          /* boca de dientes */
+          g.fillStyle = "#f4fff8";
+          for(var tooth = 0; tooth < 4; tooth++){
+            var tx = cx - inv.s * .18 + tooth * inv.s * .12 + shakeX;
+            g.beginPath();
+            g.moveTo(tx, cy + inv.s * .18);
+            g.lineTo(tx + inv.s * .05, cy + inv.s * .3);
+            g.lineTo(tx + inv.s * .1, cy + inv.s * .18);
+            g.closePath(); g.fill();
+          }
         }else{
           /* normales y extras: portada o foto. ARMORED: la cara
              pintada de blanco, más grande y con presencia de tanque
@@ -11366,7 +11824,7 @@
         if(inv.maxHp > 1 && inv.kind !== "child"){
           var pips = Math.ceil(inv.maxHp);
           for(var pip = 0; pip < pips; pip++){
-            var pipX = cx + (pip - (pips - 1) / 2) * 15;
+            var pipX = cx + (pip - (pips - 1) / 2) * Math.min(15, inv.s / pips);
             var pipY = inv.y + inv.s - 7;
             g.beginPath(); g.arc(pipX, pipY, 4, 0, 6.29);
             g.fillStyle = "rgba(0,0,0,.65)"; g.fill();
@@ -13137,7 +13595,8 @@
           pendingDrops:pendingDrops.length, dropCounter:dropCounter,
           beamDropsLeft:beamDropsLeft,
           specials:(invaders || []).filter(function(v){ return v.alive && v.kind !== "normal" && v.kind !== "extra"; })
-            .map(function(v){ return v.kind + ":" + v.hp + (v.kind === "armored" ? ":shield" + v.shieldHits : ""); }),
+            .map(function(v){ return v.kind + ":" + v.hp + "/" + v.maxHp + ":r" + v.row + "c" + v.col + (v.kind === "armored" ? ":shield" + v.shieldHits : ""); }),
+          specialPct:specialSubstitutionPct(wave),
           stats:{enemiesKilled:runStats.enemiesKilled, bossesDefeated:runStats.bossesDefeated,
             powerupsTotal:runStats.powerupsTotal, powerups:Object.assign({}, runStats.powerups),
             synergiesActivated:runStats.synergiesActivated.slice(),
@@ -13203,7 +13662,14 @@
       megaCharge: function(){ return startMegaNukeCharge(); },
       command: function(raw){ return runIsoCommand(raw); },
       nuke: function(){ activateNuke(true); },
-      rules: function(open){ open ? openRules() : closeRules(); }
+      rules: function(open){ open ? openRules() : closeRules(); },
+      waveTo: function(w){ wave = w; setupWave(); hud(); draw(performance.now()); },
+      hurtKind: function(kind, dmg){
+        var v = invaders.filter(function(x){ return x.alive && x.kind === kind; })[0];
+        if(v) damageInvader(v, dmg || 1, true, false, "main");
+        draw(performance.now());
+        return v ? v.kind + ":" + v.hp + "/" + v.maxHp + ":alive=" + v.alive : null;
+      }
     };
 
     hud();
@@ -14039,6 +14505,12 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"2.8", name:"SISTEMA DE ENEMIGOS ESPECIALES", changes:[
+        "ISOFOBIA INVADERS: nuevo sistema de sustitución de enemigos. Desde la oleada 5, un % de los cubitos normales es reemplazado por enemigos especiales dentro de la misma formación (no se suman): 10% en oleadas 5-7, 15% en 8-9, 20% en 10-14, 25% en 15-19, 30% en 20-29 y 35-40% desde la 30. La fila MTTS de arriba y los extras de Gabriel/Yafte nunca se sustituyen.",
+        "Cinco enemigos nuevos: PHASER (oleada 6, rombo morado que se cambia de lugar en su fila), MEDIC (oleada 8, cura a los enemigos cercanos de a poco, con tope), BOMBER (oleada 10, explota al morir y daña a los de cerca, sin cadenas infinitas), BERSERKER (oleada 15, entre más daño recibe más rápido se mueve) y REGENERATOR (oleada 20, se regenera si lo dejas en paz unos segundos).",
+        "ARMORED, SPLITTER y SNIPER se quedan tal cual (escudo de 3 impactos, se parte en dos, línea roja de aviso) y ahora entran por el mismo sistema de sustitución, con topes por tipo y composición distinta cada oleada: unas salen de ARMORED, otras de PHASER + MEDIC...",
+        "Cada especial trae su color, silueta y animación propios, puntitos de vida cuando aguanta más de un disparo, y los nuevos aguantan un poco más entre más avanzada la oleada. Los jefes no cambian nada."
+      ]},
       { version:"2.7", name:"RELIQUIAS UPDATE", changes:[
         "ISOFOBIA INVADERS: expansión del sistema de mejoras. Volvieron las stats comunes (velocidad, daño y vida, nv.5) y entraron 8 reliquias pasivas nv.5: ERROR 404, ESTRELLA MUERTA, CORAZÓN DE ISOFOBIA, FLOR AUTISTA, ARCHIVO FANTASMA, PAPEL CARBÓN, CINTA DE EMERGENCIA y ÚLTIMO PIXEL, cada una con su icono.",
         "Las 8 locuras de siempre ahora evolucionan hasta nv.3: diagonal 50/65/80%, NUKE da más cargas y daño por nivel, OVERCHARGE eléctrico cada 15/14/12 disparos, AFTERIMAGE con menos retraso y más daño, y la mini nave, PHANTOM SHIELD y ORBITAL CHAOS también mejoran en nv.3.",
