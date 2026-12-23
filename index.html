@@ -3582,7 +3582,7 @@
           <p>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 mejoras</b>. Se acumulan toda la partida y vienen en tres sabores: <b>stats</b> comunes (velocidad, daño, vida), <b>reliquias</b> pasivas de hasta <b>nv.5</b> y <b>locuras</b> arcoíris de hasta <b>nv.3</b> que cambian cómo juega tu nave. La tarjeta dice su rareza: común, rara, épica (activa sinergia) o legendaria (desbloquea evolución).</p>
           <ul>
             <li><span class="gr-cat" style="--cc:#54e0ff"></span><b>Velocidad</b> (común): disparas más rápido, +2% por nivel.</li>
-            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>Daño</b> (común): +15% de daño por nivel; desde nv.2 tu disparo principal tumba de un golpe a los que aguantaban 2, con nv.3 a los de 3, y así.</li>
+            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>Daño</b> (común): tu disparo principal hace <b>10 de daño</b> y cada nivel suma +15%: <b>11.5, 13, 14.5, 16 y 17.5</b> en nv.5.</li>
             <li><span class="gr-cat" style="--cc:#54e0ff"></span><b>Vida</b> (común): +1 corazón máximo permanente por nivel, y te lo llena al elegirla.</li>
             <li><span class="gr-cat" style="--cc:#b8f7ff"></span><b>ERROR 404</b> (reliquia): probabilidad de que un impacto simplemente no exista (4% → 12%).</li>
             <li><span class="gr-cat" style="--cc:#ffd21e"></span><b>ESTRELLA MUERTA</b> (reliquia): con 2 corazones o menos, tu puntuación sube (+5% → +25%).</li>
@@ -3624,17 +3624,18 @@
           </ul>
         </section>
         <section class="gr-sec">
-          <h4>Enemigos especiales</h4>
+          <h4>Enemigos y su vida</h4>
+          <p>Todos traen <b>puntos de vida</b> y tu disparo básico quita <b>10</b>: <b>cubitos 20</b>, <b>picada 12</b> (el que se lanza contra ti), <b>disparadores 24</b> (desde la oleada 3, los del cañoncito que te apuntan), <b>cubos rojos MTTS 30</b> y <b>fotos de Gabriel/Yafte 40</b>. Al recibir daño les sale su <b>barra de vida</b> —verde, amarilla o roja según lo que les quede— y se les van haciendo grietas. Y ojo: la vida de todos escala con la oleada (<b>x1.10</b> desde la 5, <b>x1.20</b> desde la 10, <b>x1.30</b> desde la 20 y <b>x1.35</b> desde la 30). Los jefes no: ellos conservan su vida de siempre.</p>
           <p>Desde la oleada 5, algunos cubitos normales son <b>sustituidos</b> por enemigos especiales: ocupan su lugar en la formación, no se suman. Al principio son poquitos (10%) y entre más avanzas más hay, hasta 35–40% desde la oleada 30. La fila de arriba (MTTS, los rojos que disparan doble) nunca se sustituye, y la composición cambia cada oleada.</p>
           <ul>
-            <li><span class="gr-cat" style="--cc:#9fdcff"></span><b>ARMORED</b>: escudo de 3 impactos; al romperse queda vulnerable.</li>
-            <li><span class="gr-cat" style="--cc:#b26bff"></span><b>SPLITTER</b>: al morir se parte en dos cubitos pequeños.</li>
-            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>SNIPER</b>: se queda atrás, apunta con línea roja y dispara un tiro esquivable.</li>
-            <li><span class="gr-cat" style="--cc:#a855f7"></span><b>PHASER</b> (oleada 6): el rombo morado se cambia de lugar con otro de su fila cada pocos segundos.</li>
-            <li><span class="gr-cat" style="--cc:#37ff9a"></span><b>MEDIC</b> (oleada 8): cura a los enemigos cercanos de a poco, con tope. Mátalo primero.</li>
-            <li><span class="gr-cat" style="--cc:#ff8a1e"></span><b>BOMBER</b> (oleada 10): al morir explota y daña a los enemigos de cerca. Úsalo a tu favor.</li>
-            <li><span class="gr-cat" style="--cc:#c1121f"></span><b>BERSERKER</b> (oleada 15): entre más daño recibe, más rápido se mueve. No lo dejes a medias.</li>
-            <li><span class="gr-cat" style="--cc:#2f7bff"></span><b>REGENERATOR</b> (oleada 20): si pasa unos segundos sin que le pegues, recupera vida solo.</li>
+            <li><span class="gr-cat" style="--cc:#9fdcff"></span><b>ARMORED</b> (45 HP): escudo de 3 impactos, aparte de su vida; al romperse recién le bajas los 45.</li>
+            <li><span class="gr-cat" style="--cc:#b26bff"></span><b>SPLITTER</b> (30 HP): al morir se parte en dos cubitos pequeños de 10 HP.</li>
+            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>SNIPER</b> (22 HP): se queda atrás, apunta con línea roja y dispara un tiro esquivable.</li>
+            <li><span class="gr-cat" style="--cc:#a855f7"></span><b>PHASER</b> (oleada 6, 24 HP): el rombo morado se cambia de lugar con otro de su fila cada pocos segundos.</li>
+            <li><span class="gr-cat" style="--cc:#37ff9a"></span><b>MEDIC</b> (oleada 8, 28 HP): cura 5 de vida a los enemigos cercanos, con tope de 15 por enemigo. Mátalo primero.</li>
+            <li><span class="gr-cat" style="--cc:#ff8a1e"></span><b>BOMBER</b> (oleada 10, 18 HP): al morir explota y hace 15 de daño a los enemigos de cerca. Úsalo a tu favor.</li>
+            <li><span class="gr-cat" style="--cc:#c1121f"></span><b>BERSERKER</b> (oleada 15, 30 HP): entre más daño recibe, más rápido se mueve. No lo dejes a medias.</li>
+            <li><span class="gr-cat" style="--cc:#2f7bff"></span><b>REGENERATOR</b> (oleada 20, 35 HP): si pasa unos segundos sin que le pegues, recupera 3.5 de vida por segundo.</li>
           </ul>
         </section>
         <section class="gr-sec">
@@ -5734,7 +5735,7 @@
      NV10 los enemigos dejan de hacerse más pequeños (se quedan
      en el tamaño del NV10) y cada oleada suma un enemigo extra
      al frente de la formación, con la foto de Gabriel o de
-     Yafte y doble vida (aguanta dos disparos normales); además
+     Yafte y doble vida (40 HP, UPDATE VIDA); además
      los enemigos disparan 3% más rápido cada 2 niveles, y los
      cubitos sueltan dos bolitas nuevas: la rosa teledirigida
      (persigue a la nave con giro limitado y se compromete al
@@ -6386,13 +6387,44 @@
     function damageMult(){
       return (1 + .15 * rogue.dano) * (1 + pixelBonus());
     }
-    /* contra enemigos, el disparo principal manda por nivel de
-       daño: nv.2 tumba de un golpe a los de 2 de vida, nv.3 a
-       los de 3, y así (los disparos parciales no) */
-    function enemyDamage(dmg, kind){
-      if((!kind || kind === "main") && dmg >= 1 && rogue.dano >= 2)
-        return Math.max(dmg, rogue.dano);
-      return dmg;
+    /* ---- UPDATE VIDA: sistema de vida y daño ----
+       El disparo básico de la nave hace 10 de daño; la mejora
+       DAÑO lo sube +15% por nivel, con decimales exactos:
+       nv.0 10 · nv.1 11.5 · nv.2 13 · nv.3 14.5 · nv.4 16 ·
+       nv.5 17.5. Sin trucos de tumbar de un golpe por nivel:
+       el daño que entra es el daño que se resta. Los
+       proyectiles especiales (diagonal, mini, orbital, clon,
+       OVERCHARGE, OVERDRIVE) conservan su factor propio sobre
+       esa base de 10, y contra jefes todo se divide entre 10
+       al impactar: los jefes conservan su sistema de vida de
+       siempre y quedan fuera del escalado por oleada. */
+    function shipDamageAt(lvl){
+      return Math.round(10 * (1 + .15 * lvl) * 100) / 100;
+    }
+    function shipDamage(){ return shipDamageAt(rogue.dano); }
+    function fmtDmg(n){ return String(Math.round(n * 100) / 100); }
+    /* vida base de cada enemigo, en puntos de vida */
+    var ENEMY_HP = {
+      normal:20,       /* cubitos ISOFOBIA */
+      picada:12,       /* el que se lanza contra ti */
+      disparador:24,   /* cubito con cañoncito, te apunta */
+      rojo:30,         /* fila MTTS, dispara doble */
+      extra:40,        /* foto Gabriel / Yafte: doble vida */
+      armored:45, splitter:30, child:10, sniper:22,
+      phaser:24, medic:28, bomber:18, regenerator:35,
+      berserker:30
+    };
+    /* escalado de vida por oleada (normales y especiales) */
+    function waveHpMult(w){
+      w = w === undefined ? wave : w;
+      if(w <= 4) return 1;
+      if(w <= 9) return 1.10;
+      if(w <= 19) return 1.20;
+      if(w <= 29) return 1.30;
+      return 1.35;
+    }
+    function enemyHp(base){
+      return Math.round(base * waveHpMult() * 100) / 100;
     }
     function diagFactor(){
       return rogue.diag >= 3 ? .8 : rogue.diag === 2 ? .65 : .5;
@@ -6720,7 +6752,8 @@
         label:"VELOCIDAD nv." + rogue.velocidad + " · cadencia +" +
           (2 * rogue.velocidad) + "%"});
       if(rogue.dano) list.push({color:"#ff2e3f",
-        label:"DAÑO nv." + rogue.dano + " · +" + (15 * rogue.dano) + "%"});
+        label:"DAÑO nv." + rogue.dano + " · " + fmtDmg(shipDamage()) +
+          " de daño (+" + (15 * rogue.dano) + "%)"});
       if(rogue.vida) list.push({color:"#54e0ff",
         label:"VIDA nv." + rogue.vida + " · máximo ♥" + maxLives});
       if(rogue.error404) list.push({color:"#b8f7ff",
@@ -6796,7 +6829,7 @@
           (extra ? " · " + extra : "") + "</span>");
       }
       if(rogue.velocidad) chip("velocidad", "+" + (2 * rogue.velocidad) + "% cadencia");
-      if(rogue.dano) chip("dano", "+" + (15 * rogue.dano) + "%");
+      if(rogue.dano) chip("dano", fmtDmg(shipDamage()) + " daño");
       if(rogue.vida) chip("vida", "máx ♥" + maxLives);
       if(rogue.error404) chip("error404", relicVal("error404", rogue.error404) + "% evitar");
       if(rogue.estrella) chip("estrella",
@@ -7034,22 +7067,20 @@
        total sigue siendo la de waveParams. La fila 0 (MTTS, los
        rojos de doble bolita) nunca se sustituye, los extras de
        Gabriel/Yafte tampoco, y los jefes no cuentan en el %.
-       Vida: la escala del juego es chica (normal 1, especiales
-       viejos 2-3, tu disparo principal 1), así que el HP base
-       propuesto (18-35) va dividido entre 10 conservando el
-       orden: BOMBER 1.8 < PHASER 2.4 < MEDIC 2.8 < BERSERKER 3
-       < REGENERATOR 3.5. Los nuevos escalan +2% de vida por
-       oleada desde su desbloqueo, con tope +60%; ARMORED,
-       SPLITTER y SNIPER conservan su vida de siempre. */
+       Vida (UPDATE VIDA): HP base literal de cada especial
+       —ARMORED 45, SPLITTER 30, SNIPER 22, PHASER 24, MEDIC
+       28, BOMBER 18, BERSERKER 30, REGENERATOR 35— por el
+       escalado de oleada de waveHpMult. El escudo del ARMORED
+       (3 impactos) es independiente de sus 45 HP. */
     var SPECIAL_DEFS = {
-      armored:    {unlock:5,  cap:4, weight:3,   zone:"front", hp:2,   scale:false, color:"#9fdcff", points:90},
-      splitter:   {unlock:5,  cap:4, weight:3,   zone:"mid",   hp:3,   scale:false, color:"#b26bff", points:70},
-      sniper:     {unlock:5,  cap:3, weight:2,   zone:"back",  hp:2,   scale:false, color:"#ff2e3f", points:80},
-      phaser:     {unlock:6,  cap:3, weight:2.5, zone:"mid",   hp:2.4, scale:true,  color:"#a855f7", points:85},
-      medic:      {unlock:8,  cap:2, weight:2,   zone:"back",  hp:2.8, scale:true,  color:"#37ff9a", points:95},
-      bomber:     {unlock:10, cap:3, weight:2.5, zone:"front", hp:1.8, scale:true,  color:"#ff8a1e", points:75},
-      berserker:  {unlock:15, cap:3, weight:2.5, zone:"front", hp:3,   scale:true,  color:"#c1121f", points:100},
-      regenerator:{unlock:20, cap:2, weight:2,   zone:"mid",   hp:3.5, scale:true,  color:"#2f7bff", points:110}
+      armored:    {unlock:5,  cap:4, weight:3,   zone:"front", hp:45, color:"#9fdcff", points:90},
+      splitter:   {unlock:5,  cap:4, weight:3,   zone:"mid",   hp:30, color:"#b26bff", points:70},
+      sniper:     {unlock:5,  cap:3, weight:2,   zone:"back",  hp:22, color:"#ff2e3f", points:80},
+      phaser:     {unlock:6,  cap:3, weight:2.5, zone:"mid",   hp:24, color:"#a855f7", points:85},
+      medic:      {unlock:8,  cap:2, weight:2,   zone:"back",  hp:28, color:"#37ff9a", points:95},
+      bomber:     {unlock:10, cap:3, weight:2.5, zone:"front", hp:18, color:"#ff8a1e", points:75},
+      berserker:  {unlock:15, cap:3, weight:2.5, zone:"front", hp:30, color:"#c1121f", points:100},
+      regenerator:{unlock:20, cap:2, weight:2,   zone:"mid",   hp:35, color:"#2f7bff", points:110}
     };
     /* % de posiciones de la formación base ocupadas por
        especiales según la oleada (con variación +-10% al
@@ -7097,8 +7128,8 @@
       /* EXTRAS después del NV10: filas al frente de la formación
          (debajo de los cubitos, más cerca de la nave), hasta 12
          por fila y centradas. Traen la foto de Gabriel o de
-         Yafte alternadas y doble vida: hp 2, o sea dos disparos
-         normales para tumbarlos. */
+         Yafte alternadas y doble vida: 40 HP, el doble que un
+         cubito normal (UPDATE VIDA). */
       var extraRows = P.extras ? Math.ceil(P.extras / 12) : 0;
       var extraStep = P.size + 8;
       var widestExtra = Math.min(12, P.extras);
@@ -7117,16 +7148,25 @@
       for(var r = 0; r < P.rows; r++){
         rowAlive[r] = 0;
         for(var c = 0; c < P.cols; c++){
+          /* UPDATE VIDA: cubito 20 HP, rojo MTTS 30 HP y, desde
+             la oleada 3, ~1 de cada 4 cubitos es DISPARADOR
+             (24 HP, cañoncito visible): es el que te apunta.
+             Todo por el escalado de oleada. */
+          var role = (r > 0 && wave >= 3 && Math.random() < .25)
+            ? "disparador" : null;
+          var baseHp = enemyHp(r === 0 ? ENEMY_HP.rojo
+            : role ? ENEMY_HP.disparador : ENEMY_HP.normal);
           invaders.push({
             id:nextId++, x:0, y:0, s:P.size, row:r, col:c,
             gx:baseOffset + c * stepX, gy:r * stepY,
             alive:true, mtts:(r === 0), extra:false, who:null,
-            kind:"normal", shieldHits:0, shieldBeamAcc:0,
+            kind:"normal", role:role, shieldHits:0, shieldBeamAcc:0,
             sniperCd:2 + Math.random() * 2, sniperWarnT:0, aimX:0, aimY:0,
             lastHurtAt:-99, medicHealed:0, healCd:0, healFx:[],
             phaseCd:0, phaseFxT:0, ghostX:0, ghostY:0,
-            rageT:0, rageMult:1, regenFxT:0,
-            hp:1, maxHp:1, flash:0, color:ROW_COLORS[r],
+            rageT:0, rageMult:1, regenFxT:0, barT:0,
+            hp:baseHp, maxHp:baseHp, baseMaxHp:baseHp,
+            flash:0, color:ROW_COLORS[r],
             points: Math.max(10, 50 - r * 10) + (wave - 1) * 2,
             phase: Math.random() * 6.28,
             spin: (Math.random() < .5 ? -1 : 1),
@@ -7144,16 +7184,17 @@
         var who = ei % 2 === 0 ? firstWho
           : (firstWho === "gabriel" ? "yafte" : "gabriel");
         if(rowAlive[eRow] === undefined) rowAlive[eRow] = 0;
+        var extraHp = enemyHp(ENEMY_HP.extra);
         invaders.push({
           id:nextId++, x:0, y:0, s:P.size, row:eRow, col:eInRow,
           gx:(gridW - eRowW) / 2 + eInRow * extraStep, gy:eRow * stepY,
           alive:true, mtts:false, extra:true, who:who,
-          kind:"extra", shieldHits:0, shieldBeamAcc:0,
+          kind:"extra", role:null, shieldHits:0, shieldBeamAcc:0,
           sniperCd:0, sniperWarnT:0, aimX:0, aimY:0,
           lastHurtAt:-99, medicHealed:0, healCd:0, healFx:[],
           phaseCd:0, phaseFxT:0, ghostX:0, ghostY:0,
-          rageT:0, rageMult:1, regenFxT:0,
-          hp:2, maxHp:2, flash:0,
+          rageT:0, rageMult:1, regenFxT:0, barT:0,
+          hp:extraHp, maxHp:extraHp, baseMaxHp:extraHp, flash:0,
           color:who === "gabriel" ? "#ff6ec7" : "#b26bff",
           points: 60 + (wave - 1) * 2,
           phase: Math.random() * 6.28,
@@ -7229,12 +7270,9 @@
           var def = SPECIAL_DEFS[kind];
           var pool = poolFor(kind);
           var v = pool[Math.floor(Math.random() * pool.length)];
-          v.kind = kind; v.mtts = false;
-          var hp = def.hp;
-          if(def.scale)
-            hp = Math.round(hp * (1 + Math.min(.6,
-              Math.max(0, wave - def.unlock) * .02)) * 10) / 10;
-          v.hp = v.maxHp = hp;
+          v.kind = kind; v.mtts = false; v.role = null;
+          var hp = enemyHp(def.hp); /* HP base x escalado de oleada */
+          v.hp = v.maxHp = v.baseMaxHp = hp;
           v.color = def.color;
           v.points = def.points + (wave - 1) * 2;
           if(kind === "armored"){ v.shieldHits = 3; v.shieldBeamAcc = 0; }
@@ -7387,7 +7425,9 @@
       /* AFTERLIFE: los proyectiles del clon atraviesan enemigos */
       if(kind === "after" && evoAfterlife()) ghostLeft = 99;
       bullets.push({x:x, y:y, vx:vx, vy:vy,
-        dmg:dmg * damageMult(), /* stat de daño + ÚLTIMO PIXEL */
+        /* factor del proyectil x 10 de daño base x stat de
+           daño y ÚLTIMO PIXEL (11.5 exactos en DAÑO nv.1) */
+        dmg:Math.round(dmg * 10 * damageMult() * 1000) / 1000,
         pierce:pierceOn(),
         ghostLeft: ghostLeft, kind:kind || "main",
         electric:!!opts.electric, small:!!opts.small, big:!!opts.big,
@@ -8158,10 +8198,9 @@
       if(id === "velocidad") return "Disparas <b>más rápido</b>: cadencia <b>+" +
         (2 * cur) + "% → +" + (2 * next) + "%</b> permanente (+2% por nivel)." +
         (next === 3 ? " En nv.3, con OVERCHARGE nv.3, desbloquea la evolución <b>OVERDRIVE</b>." : "");
-      if(id === "dano") return "<b>+15% de daño</b> por nivel contra jefes y enemigos (<b>+" +
-        (15 * cur) + "% → +" + (15 * next) + "%</b>). " +
-        (next >= 2 ? "Tu disparo principal tumba de un golpe a los enemigos de <b>" +
-          next + " de vida</b> o menos." : "Desde nv.2 tu disparo principal tumba de un golpe a los que aguantan 2.");
+      if(id === "dano") return "Tu disparo principal pasa de <b>" +
+        fmtDmg(shipDamageAt(cur)) + " a " + fmtDmg(shipDamageAt(next)) +
+        " de daño</b> (+15% por nivel: 10, 11.5, 13, 14.5, 16, 17.5 en nv.5), contra enemigos y jefes.";
       if(id === "vida") return "<b>+1 corazón máximo</b> permanente (máximo " +
         maxLives + " → " + (maxLives + (next - cur)) + ") y te lo llena al elegirla.";
       if(id === "curacion") return lives < maxLives
@@ -8633,7 +8672,7 @@
             ": los cuadrados miden <b>" + Math.round(P.size) + "px</b>, son " + invaders.length +
             " en total" +
             (P.extras ? ", con <b>" + P.extras + (P.extras === 1 ? " extra" : " extras") +
-              " de Gabriel/Yafte</b> al frente que aguantan <b>dos disparos</b> y ya no se hacen más pequeños" : "") +
+              " de Gabriel/Yafte</b> al frente con <b>40 de vida</b> y ya no se hacen más pequeños" : "") +
             ", y se mueven por todos lados." +
             (extraLife ? " <b>VIDA EXTRA</b> por aguantar 5 oleadas." : "") +
             (wave === 2 ? " Ah, y algunos se van a lanzar contra ti. JAJA." : "") +
@@ -8755,25 +8794,32 @@
       else if(origDmg > 1) say("<b>¡EL RAYO DE TAVIO!</b> " + (dmg < origDmg ? "El escudo absorbió 1 corazón, pero el rayo igual te quitó <b>1</b>." : "Te quitó <b>2 corazones</b>.") + " Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". No te quedes bajo de él.");
       else say("<b>¡TE DIERON!</b> Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". La señal parpadea pero sigue.");
     }
-    /* Daño a un cubito: los normales traen 1 de vida y caen de
-       un disparo, como siempre; los extra de Gabriel/Yafte
-       traen 2 y aguantan dos disparos normales; los disparos
-       parciales de las locuras (diagonal, mini nave, satélites,
-       clon) les hacen menos. ARMORED trae un escudo que
-       soporta exactamente 3 impactos (cuenta impactos, no daño:
-       ni el eléctrico lo salta) y luego queda vulnerable con 2
-       de vida. SPLITTER trae 3 y al morir se parte en dos.
-       SNIPER trae 2. La NUKE los tumba directo, sin pasar por
-       aquí (y sin que el splitter se parta: se vaporiza). */
+    /* Daño a un enemigo (UPDATE VIDA): el daño entra tal cual,
+       en puntos de vida —disparo básico 10, DAÑO nv.1 11.5,
+       diagonal/mini/orbital/clon su factor sobre 10, OVERCHARGE
+       250%—. Cubito 20, picada 12, disparador 24, rojo 30,
+       foto 40, especiales 18-45, todo por el escalado de
+       oleada. ARMORED: su escudo soporta exactamente 3
+       impactos (cuenta impactos, no daño: ni el eléctrico lo
+       salta) y es independiente de sus 45 HP; recién roto el
+       escudo, los disparos le bajan la vida. La NUKE los tumba
+       directo, sin pasar por aquí (y sin que el splitter se
+       parta: se vaporiza). */
+    /* la picada vuelve a la formación: recupera su vida máxima
+       de cubito/disparador, pero no la vida que ya perdió */
+    function endDive(v){
+      v.state = "formation"; v.vx = 0; v.vy = 0;
+      if(v.baseMaxHp && v.maxHp < v.baseMaxHp) v.maxHp = v.baseMaxHp;
+    }
     function damageInvader(inv, dmg, byBullet, quiet, source){
       if(!inv.alive) return false;
       if(inv.kind === "armored" && inv.shieldHits > 0){
-        inv.flash = .14;
+        inv.flash = .14; inv.barT = 2.4; inv.lastHurtAt = gameTime;
         if(source === "beam"){
-          /* el rayo es continuo: cada ~0.3s de contacto cuenta
-             como 1 impacto contra el escudo */
+          /* el rayo es continuo (120 de daño/s): cada ~0.3s de
+             contacto cuenta como 1 impacto contra el escudo */
           inv.shieldBeamAcc += dmg;
-          if(inv.shieldBeamAcc < 3.6) return false;
+          if(inv.shieldBeamAcc < 36) return false;
           inv.shieldBeamAcc = 0;
         }
         inv.shieldHits--;
@@ -8790,7 +8836,7 @@
         hud();
         return false;
       }
-      inv.hp -= enemyDamage(dmg, source); inv.flash = .14;
+      inv.hp -= dmg; inv.flash = .14; inv.barT = 2.4;
       inv.lastHurtAt = gameTime; /* REGENERATOR: reinicia su espera */
       if(inv.kind === "berserker") inv.rageT = 3; /* se enoja */
       if(inv.hp > 0){
@@ -8801,7 +8847,7 @@
             announcedExtra = true;
             say("<b>¡AGUANTÓ EL DISPARO!</b> Ese extra es <b>" +
               (inv.who === "gabriel" ? "Gabriel" : "Yafte") +
-              "</b> y trae <b>doble vida</b>: pégale otra vez. Después del NV10 cada oleada suma uno más de estos… JAJA.");
+              "</b> y trae <b>40 de vida</b>, el doble que un cubito: pégale otra vez. Después del NV10 cada oleada suma uno más de estos… JAJA.");
           }
         }
         return false;
@@ -8817,10 +8863,15 @@
           id:invaderIdSeq++, x:cx + side * 20 - childS/2, y:cy - childS/2,
           s:childS, row:-1, col:0, gx:0, gy:0,
           alive:true, mtts:false, extra:false, who:null,
-          kind:"child", shieldHits:0, shieldBeamAcc:0,
+          kind:"child", role:null, shieldHits:0, shieldBeamAcc:0,
           sniperCd:0, sniperWarnT:0, aimX:0, aimY:0,
-          /* cada cubito pequeño: 35% de la vida original */
-          hp:inv.maxHp * .35, maxHp:inv.maxHp * .35, flash:0,
+          lastHurtAt:-99, medicHealed:0, healCd:0, healFx:[],
+          phaseCd:0, phaseFxT:0, ghostX:0, ghostY:0,
+          rageT:0, rageMult:1, regenFxT:0, barT:0,
+          /* cada cubito pequeño: 10 HP (x escalado de oleada);
+             los pequeños no se dividen otra vez */
+          hp:enemyHp(ENEMY_HP.child), maxHp:enemyHp(ENEMY_HP.child),
+          baseMaxHp:enemyHp(ENEMY_HP.child), flash:0,
           color:"#b26bff", points:25 + (wave - 1) * 2,
           phase:Math.random() * 6.28, spin:side,
           state:"child", vx:side * (85 + Math.random() * 40), vy:60,
@@ -8836,6 +8887,11 @@
       inv.alive = false;
       if(inv.row >= 0 && rowAlive[inv.row] !== undefined) rowAlive[inv.row]--;
       burst(inv.x + inv.s/2, inv.y + inv.s/2, inv.color, 18);
+      /* animación de destrucción: anillo que se expande
+         (la NUKE mata tantos que sin anillo, pa no saturar) */
+      if(byBullet && source !== "nuke")
+        fxRings.push({x:inv.x + inv.s/2, y:inv.y + inv.s/2, r:6,
+          maxR:inv.s * .95, t:0, life:.3, color:inv.color});
       if(byBullet){
         runStats.enemiesKilled++;
         trophyStats.kills++;
@@ -8914,7 +8970,7 @@
         if(!v.alive || v === inv) return;
         var dx = v.x + v.s/2 - cx, dy = v.y + v.s/2 - cy;
         if(dx*dx + dy*dy <= radius*radius)
-          damageInvader(v, 1.5, true, false, "bomber");
+          damageInvader(v, 15, true, false, "bomber"); /* 15 de daño */
       });
       hud();
     }
@@ -8923,7 +8979,7 @@
       florBusy = true;
       var syn = synFlorNuke();
       var radius = syn ? 165 : 110;
-      var dmg = syn ? 3 : 2;
+      var dmg = syn ? 30 : 20; /* daño de la explosión, en HP */
       fxRings.push({x:cx, y:cy, r:8, maxR:radius, t:0, life:.45,
                     color:"#ff6ec7"});
       burst(cx, cy, "#ff6ec7", 34);
@@ -8994,10 +9050,10 @@
             }
           }
         }else if(v.kind === "medic"){
-          /* cura de a poco a hasta 2 aliados cercanos cada ~3s,
-             con tope total por enemigo (medicHealed) pa que no
-             sea infinito; no repara el escudo del ARMORED, solo
-             vida, y nunca pasa de la vida máxima */
+          /* cura 5 HP a hasta 2 aliados cercanos cada ~3s, con
+             tope total de 15 HP por enemigo (medicHealed) pa
+             que no sea infinito; no repara el escudo del
+             ARMORED, solo vida, y nunca pasa de la vida máxima */
           v.healCd -= sdt;
           if(v.healCd <= 0 && v.y > -6){
             v.healCd = 3.2;
@@ -9005,28 +9061,32 @@
             invaders.forEach(function(o){
               if(healed >= 2 || o === v || !o.alive ||
                  o.state !== "formation" || o.kind === "child") return;
-              if(o.hp >= o.maxHp || (o.medicHealed || 0) >= 1.5) return;
+              if(o.hp >= o.maxHp || (o.medicHealed || 0) >= 15) return;
               var dx = o.x + o.s/2 - cx, dy = o.y + o.s/2 - cy;
               if(dx*dx + dy*dy > 150*150) return;
-              var amount = Math.min(.5, o.maxHp - o.hp,
-                                    1.5 - (o.medicHealed || 0));
+              var amount = Math.min(5, o.maxHp - o.hp,
+                                    15 - (o.medicHealed || 0));
               if(amount <= 0) return;
               o.hp += amount;
               o.medicHealed = (o.medicHealed || 0) + amount;
               o.flash = Math.max(o.flash, .08);
+              o.barT = Math.max(o.barT || 0, 1.2);
               v.healFx.push({x:o.x + o.s/2, y:o.y + o.s/2, t:.55});
               burst(o.x + o.s/2, o.y + o.s/2, "#37ff9a", 8);
-              popText(o.x + o.s/2, o.y - 8, "+vida", "#37ff9a", 12);
+              popText(o.x + o.s/2, o.y - 8,
+                "+" + fmtDmg(amount), "#37ff9a", 12);
               healed++;
             });
             if(healed)
               tone({f:880, to:1320, type:"sine", d:.18, v:.035, cut:3000});
           }
         }else if(v.kind === "regenerator"){
-          /* se regenera despacio tras 3.5s sin recibir daño;
-             cualquier impacto reinicia la espera (lastHurtAt) */
+          /* se regenera 3.5 HP/s tras 3.5s sin recibir daño,
+             sin pasar su máximo; cualquier impacto reinicia la
+             espera (lastHurtAt) */
           if(v.hp < v.maxHp && gameTime - (v.lastHurtAt || -99) > 3.5){
-            v.hp = Math.min(v.maxHp, v.hp + .35 * sdt);
+            v.hp = Math.min(v.maxHp, v.hp + 3.5 * sdt);
+            v.barT = Math.max(v.barT || 0, .6);
             v.regenFxT = .2;
             if(Math.random() < .25)
               particles.push({x:v.x + Math.random() * v.s, y:v.y + v.s,
@@ -9278,7 +9338,7 @@
       var extraNote = (!boss && P.extras)
         ? " Y ojo, después del NV10 ya no se hacen más pequeños: al frente " +
           (P.extras === 1 ? "va <b>1 enemigo extra" : "van <b>" + P.extras + " enemigos extra") +
-          " de Gabriel/Yafte</b> con <b>doble vida</b> (aguantan dos disparos), y cada oleada suma uno más."
+          " de Gabriel/Yafte</b> con <b>40 de vida</b> (el doble que un cubito), y cada oleada suma uno más."
         : "";
       if(solo){
         /* pelea directa por código: cayó el jefe y el juego sigue
@@ -10393,7 +10453,10 @@
       updateOrbital(dt, now);
       updateAfterimage(dt);
 
-      invaders.forEach(function(v){ if(v.flash > 0) v.flash -= dt; });
+      invaders.forEach(function(v){
+        if(v.flash > 0) v.flash -= dt;
+        if(v.barT > 0) v.barT -= dt; /* barra de vida: se va sin impactos */
+      });
       fireCd -= dt;
       beamOn = beamTimer > 0 && keys.fire;
       if(beamOn){
@@ -10413,9 +10476,9 @@
           for(var bi = invaders.length - 1; bi >= 0; bi--){
             var binv = invaders[bi];
             if(binv.alive && Math.abs(binv.x + binv.s/2 - col.x) < binv.s/2 + beamHalf){
-              /* el rayo funde la columna rapidísimo, pero los
-                 extra de doble vida aguantan un instante más */
-              damageInvader(binv, 12 * dt * damageMult(), true, true, "beam");
+              /* el rayo funde la columna a 120 de daño/s; los
+                 de más vida (fotos, ARMORED) aguantan un poco */
+              damageInvader(binv, 120 * dt * damageMult(), true, true, "beam");
             }
           }
           if(boss && Math.abs(boss.x - col.x) < boss.w/2 + 10)
@@ -10466,6 +10529,18 @@
         if(candidates.length > 4){
           var d = candidates[Math.floor(Math.random() * candidates.length)];
           d.state = "dive";
+          /* PICADA (UPDATE VIDA): al lanzarse, el cubito pasa a
+             12 HP (x escalado); si ya traía menos, se queda con
+             lo que traía. Los rojos MTTS y las fotos conservan
+             su vida. Al volver a la formación recupera su
+             máximo, pero no la vida perdida (endDive). */
+          if(d.kind === "normal" && d.row > 0){
+            var picadaHp = enemyHp(ENEMY_HP.picada);
+            if(d.maxHp > picadaHp){
+              d.maxHp = picadaHp;
+              if(d.hp > picadaHp) d.hp = picadaHp;
+            }
+          }
           d.vx = Math.max(-140, Math.min(140, (player.x - (d.x + d.s/2)) * 0.5));
           d.vy = 210 - 110 * Math.exp(-(wave - 1) / 8);
           tone({f:1500, to:300, type:"sawtooth", d:.28, v:.04, cut:2000});
@@ -10498,7 +10573,7 @@
           continue;
         }
         if(dv.y > H + 30){ /* se pasó: reaparece en la formación, glitch mediante */
-          dv.state = "formation"; dv.vx = 0; dv.vy = 0;
+          endDive(dv);
           placeInvaders(now);
           burst(dv.x + dv.s/2, dv.y + dv.s/2, "#54e0ff", 10);
           noise({d:.1, f:1500, v:.05, q:.6});
@@ -10578,7 +10653,7 @@
             burst(b.x, b.y, "#9db8a9", 5);
             tone({f:520, to:260, type:"square", d:.06, v:.03, cut:1800});
           }else{
-            damageBoss(b.dmg || 1);
+            damageBoss((b.dmg || 10) / 10); /* jefe: su escala de siempre */
             tone({f:300 + Math.random()*160, type:"triangle", d:.05, v:.035, cut:1600});
           }
           continue;
@@ -10592,11 +10667,11 @@
           inv = invaders[j];
           if(inv.alive && b.x > inv.x && b.x < inv.x + inv.s && b.y > inv.y && b.y < inv.y + inv.s){
             /* una bala perforante le pega una sola vez a cada
-               cubito que atraviesa, aunque siga dentro de él
-               varios frames (si no, fundiría a los de doble vida) */
+               enemigo que atraviesa, aunque siga dentro de él
+               varios frames: ningún impacto se registra dos veces */
             if((b.pierce || b.ghostLeft > 0) && b.hits && b.hits[inv.id]) continue;
             if(b.hits) b.hits[inv.id] = true;
-            damageInvader(inv, b.dmg || 1, true, false, b.kind || "main");
+            damageInvader(inv, b.dmg || 10, true, false, b.kind || "main");
             if(b.pierce){
               burst(b.x, b.y, "#ff2e3f", 6); /* astillas al atravesarlo */
               continue;
@@ -10695,7 +10770,7 @@
           oy = startOy; ebullets = []; enemyCd = 1.6;
           player.invuln = Math.max(player.invuln, 2);
           invaders.forEach(function(v){
-            if(v.state === "dive"){ v.state = "formation"; v.vx = 0; v.vy = 0; }
+            if(v.state === "dive") endDive(v);
           });
           placeInvaders(now); hud();
           return;
@@ -10713,7 +10788,7 @@
           oy = startOy; ebullets = []; enemyCd = 1.6;
           player.invuln = Math.max(player.invuln, 2);
           invaders.forEach(function(v){
-            if(v.state === "dive"){ v.state = "formation"; v.vx = 0; v.vy = 0; }
+            if(v.state === "dive") endDive(v);
           });
           placeInvaders(now); hud();
           return;
@@ -10724,7 +10799,7 @@
           tone({f:980, to:420, type:"triangle", d:.22, v:.11, cut:2600});
           oy = startOy; ebullets = []; enemyCd = 1.6; player.invuln = 2.5;
           invaders.forEach(function(v){
-            if(v.state === "dive"){ v.state = "formation"; v.vx = 0; v.vy = 0; }
+            if(v.state === "dive") endDive(v);
           });
           placeInvaders(now); hud();
           say("<b>¡EL ESCUDO TE SALVÓ!</b> Las portadas te alcanzaron, pero el escudo absorbió el golpe y la señal las rebobina arriba." +
@@ -10737,7 +10812,7 @@
         if(lives <= 0 && tryReserve()){
           oy = startOy; ebullets = []; enemyCd = 1.4;
           invaders.forEach(function(v){
-            if(v.state === "dive"){ v.state = "formation"; v.vx = 0; v.vy = 0; }
+            if(v.state === "dive") endDive(v);
           });
           placeInvaders(now);
           return;
@@ -10745,7 +10820,7 @@
         if(lives <= 0){ gameOver("Las portadas te alcanzaron y no quedaron vidas."); return; }
         oy = startOy; ebullets = []; enemyCd = 1.4; player.invuln = 2.5;
         invaders.forEach(function(v){
-          if(v.state === "dive"){ v.state = "formation"; v.vx = 0; v.vy = 0; }
+          if(v.state === "dive") endDive(v);
         });
         placeInvaders(now);
         say("<b>¡TE ALCANZARON!</b> Pierdes una vida, pero la señal rebobina las portadas arriba. Quedan " +
@@ -10801,7 +10876,18 @@
             tone({f:980, to:420, type:"square", d:.1, v:.025, cut:2200});
           }else{
             var aimed = wave >= 4 && Math.random() < Math.min(.45, .15 + wave * .02);
-            ebullets.push({x:bx, y:s.y + s.s + 4,
+            /* el tiro apuntado sale de un DISPARADOR si hay uno
+               vivo en la formación (misma cadencia, otro origen) */
+            if(aimed && s.role !== "disparador"){
+              var disps = shooters.filter(function(v){
+                return v.role === "disparador";
+              });
+              if(disps.length){
+                s = disps[Math.floor(Math.random() * disps.length)];
+                bx = s.x + s.s/2; by = s.y + s.s + 4;
+              }
+            }
+            ebullets.push({x:bx, y:by,
               vx: aimed ? Math.max(-80, Math.min(80, (player.x - bx) * 0.35)) : 0});
             tone({f:1180, to:520, type:"square", d:.08, v:.02, cut:2200});
           }
@@ -11514,15 +11600,6 @@
             var hs = inv.s * .3;
             g.strokeRect(cx - hs - 3, cy - hs/2, hs, hs);
             g.strokeRect(cx + 3, cy - hs/2, hs, hs);
-            /* grieta según la vida que le queda */
-            if(inv.hp < inv.maxHp){
-              g.strokeStyle = "rgba(20,5,35,.9)"; g.lineWidth = 2;
-              g.beginPath();
-              g.moveTo(cx, inv.y + 3);
-              g.lineTo(cx - 6, cy - 4); g.lineTo(cx + 5, cy + 5);
-              if(inv.hp <= 1) g.lineTo(cx - 3, inv.y + inv.s - 3);
-              g.stroke();
-            }
           }else{
             g.fillStyle = "#f4fff8";
             g.beginPath(); g.arc(cx, cy, inv.s * .16, 0, 6.29); g.fill();
@@ -11780,6 +11857,45 @@
               : inv.mtts ? "MTTS" : "ISO", cx, cy + 4);
           }
         }
+        if(inv.role === "disparador"){
+          /* DISPARADOR: cañoncito bajo la portada, pa reconocer
+             al que te apunta (24 HP) entre los cubitos */
+          g.fillStyle = "#0a100d";
+          g.fillRect(cx - 3, inv.y + inv.s - 2, 6, 9);
+          g.fillStyle = "#ffd21e";
+          g.fillRect(cx - 3, inv.y + inv.s + 5, 6, 3);
+          g.strokeStyle = "rgba(255,210,30,.85)"; g.lineWidth = 1.5;
+          g.beginPath(); g.arc(cx, cy, inv.s * .2, 0, 6.29); g.stroke();
+        }
+        /* daño acumulado (UPDATE VIDA): grietas progresivas según
+           la vida que queda y tinte rojo pulsante en vida
+           crítica (<=25%). Solo visual: no toca colisiones. */
+        if(inv.hp < inv.maxHp){
+          var fracHp = Math.max(0, inv.hp / inv.maxHp);
+          if(fracHp <= .25){
+            g.fillStyle = "rgba(255,46,63," + (reduced ? .22
+              : .16 + .14 * Math.abs(Math.sin(now/130 + inv.phase))) + ")";
+            g.fillRect(inv.x, inv.y, inv.s, inv.s);
+          }
+          var cracks = fracHp <= .25 ? 3 : fracHp <= .5 ? 2
+            : fracHp <= .75 ? 1 : 0;
+          if(cracks){
+            g.save();
+            g.strokeStyle = "rgba(8,10,12,.85)"; g.lineWidth = 1.8;
+            for(var cr = 0; cr < cracks; cr++){
+              var seed = ((inv.id * 37 + cr * 53) % 100) / 100;
+              var sx0 = inv.x + inv.s * (.2 + seed * .6);
+              g.beginPath();
+              g.moveTo(sx0, inv.y + 2);
+              g.lineTo(sx0 + (seed - .5) * inv.s * .5, cy - inv.s * .12);
+              g.lineTo(sx0 + (.5 - seed) * inv.s * .4, cy + inv.s * .18);
+              if(fracHp <= .5)
+                g.lineTo(sx0 + (seed - .5) * inv.s * .3, inv.y + inv.s - 2);
+              g.stroke();
+            }
+            g.restore();
+          }
+        }
         if(inv.flash > 0){ /* destello al aguantar un disparo */
           g.fillStyle = "rgba(255,255,255," + Math.min(.75, inv.flash * 5) + ")";
           g.fillRect(inv.x, inv.y, inv.s, inv.s);
@@ -11820,19 +11936,26 @@
             g.restore();
           }
         }
-        /* puntitos de vida de los que aguantan más de un disparo */
-        if(inv.maxHp > 1 && inv.kind !== "child"){
-          var pips = Math.ceil(inv.maxHp);
-          for(var pip = 0; pip < pips; pip++){
-            var pipX = cx + (pip - (pips - 1) / 2) * Math.min(15, inv.s / pips);
-            var pipY = inv.y + inv.s - 7;
-            g.beginPath(); g.arc(pipX, pipY, 4, 0, 6.29);
-            g.fillStyle = "rgba(0,0,0,.65)"; g.fill();
-            if(inv.hp > pip){
-              g.beginPath(); g.arc(pipX, pipY, 2.6, 0, 6.29);
-              g.fillStyle = inv.color; g.fill();
-            }
-          }
+        /* barra de vida (UPDATE VIDA): aparece al recibir daño,
+           se actualiza al instante, cambia de color según lo que
+           queda y se desvanece tras ~2.4s sin impactos. El
+           ARMORED además conserva sus puntitos de escudo. */
+        if((inv.barT || 0) > 0 && inv.hp > 0){
+          var barFrac = Math.max(0, Math.min(1, inv.hp / inv.maxHp));
+          var barW = Math.max(26, inv.s);
+          var barX = cx - barW/2, barY = inv.y + inv.s + 3;
+          var barA = Math.min(1, inv.barT / .5);
+          if(barFrac <= .25 && !reduced)
+            barA *= .65 + .35 * Math.abs(Math.sin(now/120 + inv.phase));
+          g.save(); g.globalAlpha = barA;
+          g.fillStyle = "rgba(0,0,0,.7)";
+          g.fillRect(barX - 1, barY - 1, barW + 2, 7);
+          g.fillStyle = "rgba(255,255,255,.18)";
+          g.fillRect(barX, barY, barW, 5);
+          g.fillStyle = barFrac > .5 ? "#37ff9a"
+            : barFrac > .25 ? "#ffd21e" : "#ff2e3f";
+          g.fillRect(barX, barY, barW * barFrac, 5);
+          g.restore();
         }
         g.restore();
       });
@@ -13597,6 +13720,18 @@
           specials:(invaders || []).filter(function(v){ return v.alive && v.kind !== "normal" && v.kind !== "extra"; })
             .map(function(v){ return v.kind + ":" + v.hp + "/" + v.maxHp + ":r" + v.row + "c" + v.col + (v.kind === "armored" ? ":shield" + v.shieldHits : ""); }),
           specialPct:specialSubstitutionPct(wave),
+          vida:{baseDamage:10, shipDamage:shipDamage(),
+            danoLevel:rogue.dano, waveHpMult:waveHpMult(),
+            enemyHp:Object.assign({}, ENEMY_HP),
+            normals:(invaders || []).filter(function(v){
+              return v.alive && v.kind === "normal";
+            }).slice(0, 8).map(function(v){
+              return (v.role || (v.row === 0 ? "rojo" : "normal")) +
+                ":" + v.hp + "/" + v.maxHp;
+            }),
+            extrasHp:(invaders || []).filter(function(v){
+              return v.alive && v.extra;
+            }).map(function(v){ return v.who + ":" + v.hp + "/" + v.maxHp; })},
           stats:{enemiesKilled:runStats.enemiesKilled, bossesDefeated:runStats.bossesDefeated,
             powerupsTotal:runStats.powerupsTotal, powerups:Object.assign({}, runStats.powerups),
             synergiesActivated:runStats.synergiesActivated.slice(),
@@ -13666,7 +13801,7 @@
       waveTo: function(w){ wave = w; setupWave(); hud(); draw(performance.now()); },
       hurtKind: function(kind, dmg){
         var v = invaders.filter(function(x){ return x.alive && x.kind === kind; })[0];
-        if(v) damageInvader(v, dmg || 1, true, false, "main");
+        if(v) damageInvader(v, dmg === undefined ? 10 : dmg, true, false, "main");
         draw(performance.now());
         return v ? v.kind + ":" + v.hp + "/" + v.maxHp + ":alive=" + v.alive : null;
       }
@@ -14505,6 +14640,12 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"UPDATE VIDA", name:"SISTEMA DE VIDA Y DAÑO", changes:[
+        "ISOFOBIA INVADERS: sistema de vida y daño de verdad. Tu disparo principal hace 10 de daño y la mejora DAÑO lo sube +15% por nivel con decimales exactos: 11.5, 13, 14.5, 16 y 17.5 en nv.5. Se acabó el truco de tumbar de un golpe según tu nivel: el daño que entra es el daño que se resta.",
+        "Vida de cada enemigo: cubitos 20, picada 12, disparadores 24 (desde la oleada 3, los del cañoncito son los que te apuntan), cubos rojos MTTS 30 y fotos de Gabriel/Yafte 40. Especiales: ARMORED 45 más su escudo de 3 impactos aparte, SPLITTER 30 y sus pequeños 10, SNIPER 22, PHASER 24, MEDIC 28, BOMBER 18, REGENERATOR 35 y BERSERKER 30.",
+        "La vida escala con la oleada: x1.10 desde la 5, x1.20 desde la 10, x1.30 desde la 20 y x1.35 desde la 30 (un cubito pasa de 20 a 22, 24, 26 y 27). Los jefes quedan fuera del escalado y conservan su sistema de vida de siempre.",
+        "Barra de vida sobre cada enemigo al recibir daño: verde, amarilla o roja según lo que le quede, y se desvanece si lo dejas en paz unos segundos. Grietas progresivas, tinte rojo pulsante en vida crítica y anillo al destruirse. MEDIC cura 5 por vez con tope de 15 por enemigo y REGENERATOR recupera 3.5 por segundo, nunca arriba de su máximo."
+      ]},
       { version:"2.8", name:"SISTEMA DE ENEMIGOS ESPECIALES", changes:[
         "ISOFOBIA INVADERS: nuevo sistema de sustitución de enemigos. Desde la oleada 5, un % de los cubitos normales es reemplazado por enemigos especiales dentro de la misma formación (no se suman): 10% en oleadas 5-7, 15% en 8-9, 20% en 10-14, 25% en 15-19, 30% en 20-29 y 35-40% desde la 30. La fila MTTS de arriba y los extras de Gabriel/Yafte nunca se sustituyen.",
         "Cinco enemigos nuevos: PHASER (oleada 6, rombo morado que se cambia de lugar en su fila), MEDIC (oleada 8, cura a los enemigos cercanos de a poco, con tope), BOMBER (oleada 10, explota al morir y daña a los de cerca, sin cadenas infinitas), BERSERKER (oleada 15, entre más daño recibe más rápido se mueve) y REGENERATOR (oleada 20, se regenera si lo dejas en paz unos segundos).",
@@ -14694,11 +14835,16 @@
       dtone({f:146.83, to:98, type:"square", d:.22, v:.07, cut:900});
       say(html, true);
     }
+    /* las versiones con nombre se dicen tal cual:
+       "veriso: UPDATE VIDA", sin la v de número */
+    function verisoLabel(v){
+      return /^\d/.test(v) ? "v" + v : "veriso: " + v;
+    }
     function sayCurrentVersion(){
       var current = CRIDD_VERSION_HISTORY[0];
       dNav();
       say("<b>CRIDD WEB</b>");
-      say("Versión actual: <b>v" + current.version + "</b>");
+      say("Versión actual: <b>" + verisoLabel(current.version) + "</b>");
       say(current.name.charAt(0) + current.name.slice(1).toLowerCase() + ".");
       say("Historial completo: <b>/veriso history</b>");
     }
@@ -14707,7 +14853,7 @@
       say("<b>CRIDD WEB — HISTORIAL DE VERSIONES</b>");
       CRIDD_VERSION_HISTORY.forEach(function(entry){
         say("&nbsp;");
-        say("<b>v" + entry.version + " — " + entry.name + "</b>");
+        say("<b>" + verisoLabel(entry.version) + " — " + entry.name + "</b>");
         entry.changes.forEach(function(change){
           say("- " + change);
         });
@@ -14891,7 +15037,7 @@
       say("<b>/helpadmin</b> — esta chuleta. contraseña: la de siempre (o de una: <b>/helpadmin &lt;contraseña&gt;</b>).");
       say("<b>/gamemode1</b> — MODO ADMIN local: misma contraseña (o de una: <b>/gamemode1 &lt;contraseña&gt;</b>). bordes verdes y letrero MODO ADMIN, textos editables picándolos, fotos cambiables pa previsualizar, barrita con Copiar cambios / Salir / Deshacer todo. Copiar cambios genera el texto con los cambios pa pegárselo a klamidio y que los publique fijos. ojo: los cambios NO se guardan solos, son solo en tu navegador hasta que los copies.");
       say("<b>/DESTROY</b> — navecita sobre la página principal: WASD/flechitas + click para destruirla entera (todo 100 de vida, la nave quita 10). ESC restaura. otra vez el código y se apaga.");
-      say("<b>/veriso</b> — la versión actual de la web: subió de 1 en 1 hasta el 9, de ahí 1.1, 1.2… hasta 1.10, y luego saltó a 2.1 JAJAJ. va en la <b>" + CRIDD_VERISO + "</b>.");
+      say("<b>/veriso</b> — la versión actual de la web: subió de 1 en 1 hasta el 9, de ahí 1.1, 1.2… hasta 1.10, y luego saltó a 2.1 JAJAJ. va en <b>" + verisoLabel(CRIDD_VERISO) + "</b>.");
       say("<b>/veriso history</b> — el historial completo de versiones, de la más nueva a la primera.");
       say("<b>/RUSH</b> — directo a la oleada 20 de ISOFOBIA INVADERS con 10,000 criddpoints (mini rush de jefes).");
       say("<b>/sk8</b> — directo contra TAVIO en ISOFOBIA INVADERS.");
