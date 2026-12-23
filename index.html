@@ -3599,9 +3599,9 @@
             <li><b>TAVIO</b> (oleada 5): mucha vida, 5 bolitas verdes y un rayo azul que quita 2 corazones. Al caer te baja <b>1 reliquia</b> al azar.</li>
             <li><b>ESE PA NUEVE</b> (oleada 10): 2 fases, no suelta power-ups, dispara rapidísimo y en fase 2 se te avalanza. Al caer te baja <b>2 reliquias</b> al azar.</li>
             <li><b>BREAD DURST</b> (oleada 20): el último del mini rush, rapidísimo, te persigue y lanza chocolate starfish. Al caer te baja <b>3 reliquias</b> al azar.</li>
-            <li><b>???</b> (desde la oleada 2): algo enorme puede interrumpir una oleada al azar. Trae <b>2 barras de vida</b>, el <b>rayo azul de TAVIO</b> y los ataques de <b>ESE PA NUEVE</b> —ya <b>no</b> trae el abanico de 5 bolitas verdes de TAVIO, y de BREAD DURST tampoco trae nada: ni tracking, ni bolitas moradas, ni chocolate starfish—. En su segunda fase se vuelve rojo e inmune, pero cuando cargue su <b>NUKE</b> de 3 corazones aparecerá un <b>escudo triple</b>: tienes 5 segundos para agarrarlo y dispararle mientras carga. Este no roba reliquias: si cae, te deja elegir <b>5</b>.</li>
+            <li><b>???</b> (desde la oleada 2): algo enorme puede interrumpir una oleada al azar. Trae <b>2 barras de vida</b>, el <b>rayo azul de TAVIO</b> y los ataques de <b>ESE PA NUEVE</b> —ya <b>no</b> trae el abanico de 5 bolitas verdes de TAVIO, y de BREAD DURST tampoco trae nada: ni tracking, ni bolitas moradas, ni chocolate starfish—. Todo eso va <b>x2.5 de rápido y más grande</b>, y él se mueve frenético. Encima, durante <b>todo el combate</b> genera <b>bolas amarillas</b> a lo largo del mapa que se lanzan directo hacia ti, y caen <b>meteoritos</b> sin aviso: solo se ve un <b>punto</b> en la zona de impacto. Y trae un <b>muro de rayos</b> que cubre todo el mapa y solo deja un <b>hueco del ancho de tu avión</b> para esquivarlo. En su segunda fase se vuelve rojo e <b>inmortal</b>, pero cuando cargue su <b>NUKE</b> de 3 corazones aparecerá un <b>escudo triple</b>: tienes solo <b>2 segundos</b> para agarrarlo y dispararle mientras carga. Este no roba reliquias: si cae, te deja elegir <b>5</b>.</li>
             <li><b>Vida por oleada:</b> todos los jefes aguantan más entre más avanzada la oleada en la que aparecen. TAVIO trae <b>150</b> en la oleada 5 y suma <b>+12 por oleada</b>; ESE PA NUEVE trae <b>102 por fase</b> en la 10 y suma <b>+6.6 por oleada</b>; BREAD DURST trae <b>585</b> en la 20 y suma <b>+18 por oleada</b>; y el <b>???</b> trae <b>500 + 100</b> en la oleada 2 y suma <b>+20 / +5 por oleada</b> en cada barra. La vida exacta sale en su entrada.</li>
-            <li>Y ojo: <b>cada vez que te toque el ???</b> —al azar o por código— antes de que empiece la pelea eliges <b>3 reliquias a nv.3</b> (1 de 2, tres veces; si ya traes una más arriba de nv.3, sube +1). Prepárate, que viene con todo.</li>
+            <li>Y ojo: <b>cada vez que te toque el ???</b> —al azar o por código— antes de que empiece la pelea eliges <b>3 reliquias a nv.3</b> (1 de 2, tres veces; si ya traes una más arriba de nv.3, sube +1)… pero <b>solo antes de la oleada 10</b>: si te sale <b>desde la oleada 10</b>, adiós a las 3 reliquias, peleas con tu build tal cual. Prepárate, que viene con todo.</li>
           </ul>
         </section>
         <section class="gr-sec">
@@ -5656,11 +5656,18 @@
      al azar MEGA ISOFOBIA, el jefe secreto de la portada
      (500 + 100 de vida en la oleada 2, el rayo azul de TAVIO
      —ya sin su abanico de 5 bolitas verdes— y los ataques de
-     ESE PA NUEVE, sin nada de BREAD DURST; fase 2 roja e
-     inmune con NUKE de 3 corazones, escudo triple y ventana
-     vulnerable de 5 segundos; al caer no roba reliquias, da a
-     elegir 5). Cada vez que toca MEGA ISOFOBIA, antes de la
-     pelea eliges 3 reliquias a nv.3. Y la vida de TODOS los
+     ESE PA NUEVE, sin nada de BREAD DURST; todo x2.5 de
+     rápido y más grande, movimiento frenético, bolas
+     amarillas a lo largo del mapa lanzadas directo a ti y
+     meteoritos sin aviso (solo un punto en la zona de
+     impacto) durante todo el combate, más un muro de rayos
+     que cubre todo el mapa con un solo hueco del ancho del
+     avión; fase 2 roja e INMORTAL con NUKE de 3 corazones,
+     escudo triple y ventana vulnerable de solo 2 segundos;
+     al caer no roba reliquias, da a elegir 5). Cada vez que
+     toca MEGA ISOFOBIA antes de la oleada 10, antes de la
+     pelea eliges 3 reliquias a nv.3; desde la oleada 10 ya
+     no da nada. Y la vida de TODOS los
      jefes depende de la oleada (bossHpFor): cada oleada suma
      vida, pa que el infinito siga apretando. De pilón hay 10
      trofeos fáciles de la sesión, en el gabinete bajo el juego. Power-ups por cubitos muertos: disparo
@@ -6354,8 +6361,19 @@
        salió, no vuelve a interrumpir hasta varias oleadas
        después. El código /MEGAiso lo llama directo: oleada 2.
        Toque al azar o por código, antes de la pelea siempre
-       eliges 3 reliquias a nv.3 (offerMegaRelics). */
+       eliges 3 reliquias a nv.3 (offerMegaRelics), pero solo
+       antes de la oleada 10: desde la 10, adiós reliquias. */
     var MEGA_CHANCE = .05, megaCooldownUntilWave = 0;
+    /* MEGA ISOFOBIA FRENÉTICO: sus ataques van x2.5 (cadencia,
+       velocidad de proyectiles y movimiento) y más grandes.
+       Los avisos tienen un piso mínimo pa que siempre haya
+       reacción posible, pero todo lo demás sí va x2.5. La
+       NUKE de fase 2 solo da 2 segundos de reacción, el modo
+       de fase 2 ya no se llama inmune: se llama INMORTAL, y
+       desde la oleada 10 ya no regala las 3 reliquias nv.3
+       de antes de la pelea. */
+    var MEGA_ATK = 2.5, MEGA_NUKE_T = 2, MEGA_PLANE_W = 72;
+    function megaRelicsAllowed(){ return wave < 10; }
     /* color del avión: el contorno (y ojo, flama y balas) a tu gusto */
     var shipColor = "#37ff9a", shipColorName = "verde";
     var best = 0, prevBest = 0, newRecord = false, exhaustCd = 0;
@@ -6577,9 +6595,12 @@
        más bolitas moradas. Y desde la oleada 2 puede interrumpir
        al azar MEGA ISOFOBIA, el jefe secreto: la portada, con
        el rayo azul de TAVIO (sin su abanico verde) y los ataques
-       de ESE PA NUEVE, nada de BREAD DURST. La vida de todos
-       sale de la oleada (bossHpFor). En fase 2 se vuelve rojo e inmune y carga una
-       NUKE de 3 corazones; solo durante esos 5 segundos de carga
+       de ESE PA NUEVE, nada de BREAD DURST, todo x2.5 y más
+       grande, con bolas amarillas y meteoritos durante todo
+       el combate y un muro de rayos con un hueco del ancho
+       del avión. La vida de todos
+       sale de la oleada (bossHpFor). En fase 2 se vuelve rojo e INMORTAL y carga una
+       NUKE de 3 corazones; solo durante esos 2 segundos de carga
        (quieto enmedio, aura dorada) se le puede pegar, y aparece
        un escudo triple en un lugar aleatorio para agarrarlo. No
        roba reliquias: al caer deja elegir 5. */
@@ -6622,13 +6643,19 @@
            +20/+5 por oleada extra). Un poco más chiquito que
            antes (284px), sin nada de BREAD DURST y ya sin el
            abanico de 5 bolitas verdes de TAVIO: de él solo
-           queda el rayo azul, más todo ESE PA NUEVE. Su entrada
+           queda el rayo azul, más todo ESE PA NUEVE, x2.5 y
+           más grande, frenético, con bolas amarillas y
+           meteoritos sin parar y el muro de rayos. Su entrada
            es la más larga y dramática de todas: pantalla
            parpadeando en rojo. Antes de la pelea, 3 reliquias
-           a nv.3 (offerMegaRelics, lo llaman los flujos). */
+           a nv.3 solo si es antes de la oleada 10
+           (offerMegaRelics, lo llaman los flujos). */
         var megaHp = bossHpFor("mega", wave);
         trophyStats.megaSeen = true;
-        var megaSpecials = ["beam", "barrage", "meteor", "lunge"];
+        /* la megabola con aviso ya no es especial: ahora los
+           meteoritos caen durante todo el combate, sin aviso,
+           solo con un punto en la zona de impacto */
+        var megaSpecials = ["beam", "barrage", "lunge", "wall"];
         for(var msi = megaSpecials.length - 1; msi > 0; msi--){
           var msj = Math.floor(Math.random() * (msi + 1));
           var mst = megaSpecials[msi];
@@ -6644,14 +6671,21 @@
           phase:Math.random() * 6.28, intro:5.8, introDur:5.8, flash:0,
           vx:0, dropped66:false, dropped33:false,
           beamCd:0, beamState:"idle", beamT:0, beamX:W/2,
-          shotCd:1.65, barrageCd:0, barrageState:"idle", barrageT:0,
+          shotCd:1.65 / MEGA_ATK, barrageCd:0, barrageState:"idle", barrageT:0,
           barrageSpawnCd:0, barrageSpawnT:0, barrageSweepX:30,
           barrageFlip:false, barrageShields:[],
           megaCd:0, megaWarn:null, megaAnnounced:false,
           lungeState:"idle", lungeCd:0, lungeT:0,
           lungeFromX:0, lungeFromY:0, lungeTargetX:0, lungeTargetY:0,
-          specialCd:3.1, specialQueue:megaSpecials,
-          nukeState:"idle", nukeCd:2.6, nukeT:0, nukeBeep:0,
+          /* muro de rayos: cubre todo el mapa, un solo hueco
+             del ancho del avión (MEGA_PLANE_W) */
+          wallState:"idle", wallT:0, wallGapX:W/2,
+          wallGapW:MEGA_PLANE_W,
+          /* ambiente de todo el combate: bolas amarillas que
+             se lanzan directo a ti y meteoritos sin aviso */
+          yellowCd:1.1, meteorCd:2.2, meteorDots:[],
+          specialCd:3.1 / MEGA_ATK, specialQueue:megaSpecials,
+          nukeState:"idle", nukeCd:1.8, nukeT:0, nukeBeep:0,
           nukeShieldGrabbed:false,
           immuneFlash:0, immuneMsgCd:0
         };
@@ -7177,7 +7211,7 @@
     }
     /* ESCUDO TRIPLE de MEGA ISOFOBIA: aparece en un lugar
        aleatorio de tu carril (no pegado a ti, pa que tengas que
-       moverte) y se queda ahí los 5 segundos de carga. No pasa
+       moverte) y se queda ahí los 2 segundos de carga. No pasa
        por la cola normal de drops: es parte del ataque. */
     function removeTripleShieldPowerup(){
       powerups = powerups.filter(function(pu){ return pu.type !== "triple"; });
@@ -7189,7 +7223,7 @@
         x = Math.max(64, Math.min(W - 64,
           player.x + (x < player.x ? -205 : 205)));
       var pu = {x:x, baseX:x, y:player.y, type:"triple",
-                phase:Math.random() * 6.28, fixed:true, ttl:5};
+                phase:Math.random() * 6.28, fixed:true, ttl:MEGA_NUKE_T};
       powerups.push(pu);
       announceFx("¡AGARRA EL ESCUDO TRIPLE!", "#ffd21e");
       tone({f:659.25, type:"square", d:.16, v:.06, cut:3000});
@@ -7553,8 +7587,8 @@
         return;
       }
       if(boss && boss.kind === "mega" && !megaVulnerable()){
-        announceFx("MEGA ISOFOBIA ES INMUNE", "#ff2e3f");
-        say("<b>INMUNE.</b> MEGA ISOFOBIA en fase 2 no recibe nada… hasta que se quede quieto cargando su NUKE con el aura dorada. Ahí sí, suéltale todo.");
+        announceFx("MEGA ISOFOBIA ES INMORTAL", "#ff2e3f");
+        say("<b>INMORTAL.</b> MEGA ISOFOBIA en fase 2 no recibe nada… hasta que se quede quieto cargando su NUKE con el aura dorada. Ahí sí, suéltale todo, que solo tienes <b>2 segundos</b>.");
         return;
       }
       var targets = 0;
@@ -7779,9 +7813,12 @@
     /* CADA VEZ QUE TOCA MEGA ISOFOBIA —al azar, por /MEGAiso o
        por /cambio— antes de que empiece la pelea eliges 3
        reliquias a nv.3 (1 de 2, tres veces; si ya traes una más
-       arriba de nv.3, esa sube +1 pa que nunca se desperdicie).
-       El jefe ya está creado pero su intro no corre mientras
-       eliges: openReward pausa todo. */
+       arriba de nv.3, esa sube +1 pa que nunca se desperdicie),
+       pero SOLO antes de la oleada 10: si te sale desde la
+       oleada 10, adiós a las 3 reliquias y peleas con tu build
+       tal cual (el done de cada flujo lo anuncia). El jefe ya
+       está creado pero su intro no corre mientras eliges:
+       openReward pausa todo. */
     function offerMegaRelics(opts){
       opts = opts || {};
       if(!boss || boss.kind !== "mega" || boss.megaPicksOffered){
@@ -7789,6 +7826,11 @@
         return false;
       }
       boss.megaPicksOffered = true;
+      if(!megaRelicsAllowed()){
+        trophyStats.megaSeen = true;
+        if(opts.done) opts.done();
+        return false;
+      }
       trophyStats.megaSeen = true;
       var left = 3;
       var step = function(){
@@ -8031,8 +8073,12 @@
             " criddpoints. Pero la oleada " + megaWave +
             " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>, el jefe secreto.",
           done:function(){
-            say("<b>¡MEGA ISOFOBIA!</b> Oleada " + megaWave + ": la portada con <b>" +
-              megaP1 + " + " + megaP2 + " de vida</b> (sube con la oleada), el rayo azul de TAVIO sin su abanico verde y los ataques de ESE PA NUEVE, sin nada de BREAD DURST. Build lista con tus 3 reliquias nv.3. Suerte, la vas a necesitar jajaa.");
+            say(megaWave >= 10
+              ? "<b>¡ZONA LIMPIA!</b> Bono de +" + bonus + " criddpoints. Pero la oleada " + megaWave +
+                " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>, el jefe secreto, con <b>" +
+                megaP1 + " + " + megaP2 + " de vida</b>. Y como ya es desde la oleada 10, <b>adiós a las 3 reliquias nv.3</b>: peleas con tu build tal cual, contra todo x2.5, bolas amarillas, meteoritos y el muro de rayos. Suerte, la vas a necesitar jajaa."
+              : "<b>¡MEGA ISOFOBIA!</b> Oleada " + megaWave + ": la portada con <b>" +
+                megaP1 + " + " + megaP2 + " de vida</b> (sube con la oleada), el rayo azul de TAVIO sin su abanico verde y los ataques de ESE PA NUEVE, sin nada de BREAD DURST, todo x2.5 y más grande. Build lista con tus 3 reliquias nv.3. Suerte, la vas a necesitar jajaa.");
             hud();
           }
         });
@@ -8117,6 +8163,9 @@
       if(lives <= 0 && tryReserve()) return;
       if(lives <= 0){ gameOver(source === "megaNuke" ? "La NUKE de MEGA ISOFOBIA te apagó la señal. Era agarrar el escudo triple, jajaa."
         : source === "megaBeam" ? "El rayo de MEGA ISOFOBIA te apagó la señal."
+        : source === "megaWall" ? "El muro de rayos de MEGA ISOFOBIA te apagó la señal. El hueco era del ancho de tu avión, ni más ni menos."
+        : source === "megaYellow" ? "Una bola amarilla de MEGA ISOFOBIA te apagó la señal. Venía directo hacia ti."
+        : source === "meteorito" ? "Un meteorito de MEGA ISOFOBIA te apagó la señal. Sin aviso: solo el punto en la zona de impacto."
         : source === "megaLunge" ? "MEGA ISOFOBIA se te avalanzó encima y te apagó la señal."
         : source === "mega" ? "La megabola que cayó del cielo te apagó la señal."
         : source === "lunge" ? "ESE PA NUEVE se te avalanzó encima y te apagó la señal."
@@ -8127,6 +8176,9 @@
         : origDmg > 1 ? "El rayo azul de TAVIO te apagó la señal." : "La nave negra cayó."); }
       else if(source === "megaNuke") say("<b>¡LA NUKE DE MEGA ISOFOBIA!</b> " + (dmg < origDmg ? "El escudo absorbió parte de la explosión, pero igual te quitó <b>" + dmg + (dmg === 1 ? " corazón" : " corazones") + "</b>." : "Te quitó <b>3 corazones</b> de golpe.") + " Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". La próxima carga agarra el escudo triple, no seas ese pa ocho.");
       else if(source === "megaBeam") say("<b>¡EL RAYO DE MEGA ISOFOBIA!</b> " + (dmg < origDmg ? "El escudo absorbió 1 corazón, pero el rayo igual te quitó <b>1</b>." : "Te quitó <b>2 corazones</b>.") + " Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". No te quedes en la línea azul.");
+      else if(source === "megaWall") say("<b>¡EL MURO DE RAYOS!</b> Te quitó <b>1 corazón</b>. Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". El único hueco es del ancho de tu avión: métete justo ahí.");
+      else if(source === "megaYellow") say("<b>¡BOLA AMARILLA!</b> Te quitó <b>1 corazón</b>. Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". Salen a lo largo del mapa y van directo hacia ti: muévete después de que salgan.");
+      else if(source === "meteorito") say("<b>¡METEORITO!</b> " + (dmg < origDmg ? "El escudo absorbió 1 corazón, pero igual te quitó <b>1</b>." : "Te quitó <b>2 corazones</b>.") + " Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". Sin aviso ni flecha: solo el punto en la zona de impacto, ojo con el suelo.");
       else if(source === "megaLunge") say("<b>¡SE TE AVALANZÓ MEGA ISOFOBIA!</b> La portada completa te cayó encima. Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". Cuando el aura se ponga morada, muévete.");
       else if(source === "arcoiris") say("<b>¡BOLITA ARCOÍRIS!</b> Es más grande y " + (dmg < origDmg ? "el escudo absorbió 1 corazón, pero igual te quitó <b>1</b>." : "te quitó <b>2 corazones</b>.") + " Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ". Esa no se tanquea, se esquiva.");
       else if(source === "sniper") say("<b>¡EL SNIPER TE DIO!</b> Apunta con la línea roja y luego dispara: cuando la línea se ponga sólida, ya fijó el tiro y toca moverte. Quedan " + lives + (lives === 1 ? " vida" : " vidas") + ".");
@@ -8270,12 +8322,13 @@
     function damageBoss(dmg){
       if(!boss || boss.intro > 0 || boss.hp <= 0 || boss.transition > 0) return;
       if(boss.kind === "mega" && !megaVulnerable()){
-        /* fase 2: inmune a todo. Solo se le puede pegar durante
-           los 5 segundos en que carga la NUKE con aura dorada. */
+        /* fase 2: INMORTAL a todo. Solo se le puede pegar
+           durante los 2 segundos en que carga la NUKE con
+           aura dorada. */
         boss.immuneFlash = .14;
         if(boss.immuneMsgCd <= 0){
           boss.immuneMsgCd = .8;
-          popText(boss.x, boss.y + boss.h/2, "INMUNE", "#ff2e3f", 24);
+          popText(boss.x, boss.y + boss.h/2, "INMORTAL", "#ff2e3f", 24);
           tone({f:196, to:98, type:"square", d:.12, v:.05, cut:1400});
         }
         burst(boss.x + (Math.random()*120 - 60),
@@ -8298,7 +8351,7 @@
                 : (Math.random() < .5 ? "#37ff9a" : "#ff2e3f"), 4);
       if(boss.kind === "mega"){
         if(boss.hp <= 0 && boss.phaseNum === 1){
-          /* FASE 2: se vuelve rojo, inmune a todo, y su segunda
+          /* FASE 2: se vuelve rojo, INMORTAL a todo, y su segunda
              barra es de solo 100… pero casi nunca se le puede
              pegar. El daño que sobró de la primera barra no se
              pasa a la segunda. */
@@ -8307,9 +8360,11 @@
           boss.transition = 1.6;
           boss.beamState = "idle"; boss.barrageState = "idle";
           boss.barrageShields = []; boss.megaWarn = null;
+          boss.wallState = "idle"; boss.meteorDots = [];
+          boss.yellowCd = .9; boss.meteorCd = 1.4;
           boss.lungeState = "idle"; boss.vx = 0;
-          boss.nukeState = "idle"; boss.nukeCd = 2.6; boss.nukeT = 0;
-          boss.specialCd = 3.4;
+          boss.nukeState = "idle"; boss.nukeCd = 1.8; boss.nukeT = 0;
+          boss.specialCd = 3.4 / MEGA_ATK;
           ebullets = [];
           removeTripleShieldPowerup();
           burst(boss.x, boss.y + boss.h/2, "#ff2e3f", 70);
@@ -8318,8 +8373,8 @@
           sfxGlitch(); sfxStatic();
           tone({f:73, to:36, type:"sawtooth", d:.9, v:.13, cut:560});
           tone({f:440, to:880, type:"square", d:.5, v:.06, cut:2400, at:.18});
-          announceFx("FASE 2 · MEGA ISOFOBIA INMUNE", "#ff2e3f");
-          say("<b>¡FASE 2!</b> Le vaciaste los " + boss.phase1MaxHp + " a <b>MEGA ISOFOBIA</b> y se puso <b>rojo e inmune a todo</b>, con solo <b>" + boss.phase2MaxHp + " de vida</b> en la segunda barra. Va a cargar una <b>NUKE de 3 corazones</b>: cuando se quede quieto enmedio con el <b>aura dorada</b>, aparece un <b>escudo triple</b> en un lugar aleatorio y tienes <b>5 segundos</b> para agarrarlo… y solo durante esa carga se le puede pegar. Aprovecha cada ventana.");
+          announceFx("FASE 2 · MEGA ISOFOBIA INMORTAL", "#ff2e3f");
+          say("<b>¡FASE 2!</b> Le vaciaste los " + boss.phase1MaxHp + " a <b>MEGA ISOFOBIA</b> y se puso <b>rojo e INMORTAL</b>, con solo <b>" + boss.phase2MaxHp + " de vida</b> en la segunda barra. Va a cargar una <b>NUKE de 3 corazones</b>: cuando se quede quieto enmedio con el <b>aura dorada</b>, aparece un <b>escudo triple</b> en un lugar aleatorio y tienes solo <b>2 segundos</b> para agarrarlo… y solo durante esa carga se le puede pegar. Las bolas amarillas y los meteoritos no paran. Aprovecha cada ventana.");
         }else if(boss.phaseNum === 1 && !boss.dropped66 &&
                  boss.hp <= boss.phase1MaxHp * .66){
           boss.dropped66 = true;
@@ -8458,8 +8513,13 @@
             " no trae cubitos… interrumpió <b>MEGA ISOFOBIA</b>" +
             (kind === "mega" ? " otra vez jajaa" : "") + ".",
           done:function(){
-            say("<b>¡MEGA ISOFOBIA!</b> Oleada " + nextMegaWave +
-              ": <b>" + nextP1 + " + " + nextP2 + " de vida</b>. Build lista con tus 3 reliquias nv.3. Suerte, la vas a necesitar.");
+            say(nextMegaWave >= 10
+              ? "<b>¡" + bossName + " CAYÓ!</b> Bono de +" + bonus + " criddpoints" +
+                (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
+                " Pero la oleada " + nextMegaWave + " trae a <b>MEGA ISOFOBIA</b> con <b>" +
+                nextP1 + " + " + nextP2 + " de vida</b>… y desde la oleada 10 <b>ya no da las 3 reliquias nv.3</b>. Build tal cual. Suerte, la vas a necesitar."
+              : "<b>¡MEGA ISOFOBIA!</b> Oleada " + nextMegaWave +
+                ": <b>" + nextP1 + " + " + nextP2 + " de vida</b>. Build lista con tus 3 reliquias nv.3. Suerte, la vas a necesitar.");
             hud();
           }
         });
@@ -8564,40 +8624,54 @@
     /* ---- MEGA ISOFOBIA, el jefe secreto ----
        La portada con el rayo azul de TAVIO (su abanico de 5
        bolitas verdes ya no lo trae) y los ataques de ESE PA
-       NUEVE: doble azul, ráfaga con escudos laterales,
-       megabola del cielo y avalanzada. De BREAD DURST ya no
-       trae nada: ni tracking que te persiga, ni bolitas
-       moradas, ni chocolate starfish. El básico se turna con
-       los especiales (uno a la vez, en orden aleatorio) pa que
-       sea el más difícil pero con salida.
+       NUEVE: doble azul, ráfaga con escudos laterales y
+       avalanzada. De BREAD DURST ya no trae nada: ni tracking
+       que te persiga, ni bolitas moradas, ni chocolate
+       starfish. Todo va x2.5 de rápido y más grande, y se
+       mueve frenético. Encima, durante TODO el combate (las
+       dos fases, también mientras hace un especial; solo se
+       pausa en la transición y en la ventana de la NUKE):
+       bolas amarillas que se generan a lo largo del mapa y
+       se lanzan directo hacia ti, y meteoritos como el de
+       ESE PA NUEVE cayendo sin aviso ni flecha ni columna:
+       solo un punto en la zona de impacto. Y un especial
+       nuevo: el muro de rayos, que cubre todo el mapa y solo
+       deja un hueco del ancho del avión pa esquivarlo. El
+       básico se turna con los especiales (uno a la vez, en
+       orden aleatorio); el ambiente no se turna con nada.
        Vida por oleada: 500 + 100 en la oleada 2 y sube con
-       cada oleada (bossHpFor). Fase 2: rojo, inmune a todo,
-       pero solo se le puede pegar durante los 5
-       segundos en que se queda quieto enmedio cargando su NUKE
-       con aura dorada; en ese momento aparece el escudo triple
-       en un lugar aleatorio y hay que agarrarlo antes de que la
-       NUKE de 3 corazones explote. */
+       cada oleada (bossHpFor). Fase 2: rojo e INMORTAL, pero
+       solo se le puede pegar durante los 2 segundos en que se
+       queda quieto enmedio cargando su NUKE con aura dorada;
+       en ese momento aparece el escudo triple en un lugar
+       aleatorio y hay que agarrarlo antes de que la NUKE de
+       3 corazones explote. */
     function startMegaNukeCharge(){
       if(!boss || boss.kind !== "mega" || boss.phaseNum !== 2 ||
          boss.transition > 0 || boss.nukeState === "charge") return false;
-      boss.nukeState = "charge"; boss.nukeT = 5; boss.nukeBeep = 5;
+      boss.nukeState = "charge";
+      boss.nukeT = MEGA_NUKE_T; boss.nukeBeep = MEGA_NUKE_T;
       boss.nukeShieldGrabbed = false;
       boss.beamState = "idle"; boss.barrageState = "idle";
       boss.barrageShields = []; boss.megaWarn = null;
+      boss.wallState = "idle"; boss.meteorDots = [];
       boss.lungeState = "idle"; boss.vx = 0;
       ebullets = []; /* la ventana es limpia: agarrar y disparar */
       spawnTripleShield();
-      announceFx("¡NUKE EN 5 SEGUNDOS!", "#ffd21e");
+      announceFx("¡NUKE EN 2 SEGUNDOS!", "#ffd21e");
       tone({f:220, to:880, type:"sawtooth", d:.8, v:.07, cut:2600});
       tone({f:110, to:55, type:"square", d:.9, v:.08, cut:900, at:.12});
       noise({d:.7, f:900, v:.045, q:.7});
-      say("<b>¡MEGA ISOFOBIA CARGA LA NUKE!</b> Se quedó quieto enmedio con el <b>aura dorada</b> y se le quitó la invencibilidad por <b>5 segundos</b>: agarra el <b>escudo triple</b> que apareció en un lugar aleatorio y dispárale con todo, que la explosión quita <b>3 corazones</b>.");
+      say("<b>¡MEGA ISOFOBIA CARGA LA NUKE!</b> Se quedó quieto enmedio con el <b>aura dorada</b> y se le quitó lo inmortal por solo <b>2 segundos</b>: agarra el <b>escudo triple</b> que apareció en un lugar aleatorio y dispárale con todo, que la explosión quita <b>3 corazones</b>.");
       return true;
     }
     function megaNukeBlast(){
       if(!boss || boss.kind !== "mega") return;
-      boss.nukeState = "idle"; boss.nukeCd = 5.2;
-      boss.specialCd = Math.max(boss.specialCd, 2.6);
+      boss.nukeState = "idle"; boss.nukeCd = 2.6;
+      boss.specialCd = Math.max(boss.specialCd, 1.1);
+      boss.yellowCd = Math.max(boss.yellowCd, .8);
+      boss.meteorCd = Math.max(boss.meteorCd, 1.2);
+      boss.meteorDots = [];
       removeTripleShieldPowerup();
       ebullets = [];
       nukeFxAt = performance.now();
@@ -8619,19 +8693,75 @@
       if(boss.immuneMsgCd > 0) boss.immuneMsgCd -= dt;
       if(boss.immuneFlash > 0) boss.immuneFlash -= dt;
 
-      function megaInFlight(){
-        for(var mi = 0; mi < ebullets.length; mi++)
-          if(ebullets[mi].mega) return true;
-        return false;
-      }
       function specialActive(){
         return boss.beamState !== "idle" ||
           boss.barrageState !== "idle" ||
           boss.lungeState !== "idle" ||
-          !!boss.megaWarn || !!boss.meteorActive;
+          boss.wallState !== "idle";
       }
       function finishSpecial(){
-        boss.specialCd = (phase2 ? 3.7 : 4.5) + Math.random() * 1.3;
+        boss.specialCd = ((phase2 ? 3.7 : 4.5) +
+          Math.random() * 1.3) / MEGA_ATK;
+      }
+      /* AMBIENTE DE TODO EL COMBATE: bolas amarillas a lo
+         largo del mapa lanzadas directo hacia ti (rectas, sin
+         perseguir: se esquivan moviéndote después de que
+         salen) y meteoritos sin aviso: solo aparece un punto
+         en la zona de impacto y cae el meteorito de ESE PA
+         NUEVE, más grande y x2.5. Corre también durante los
+         especiales; updateMegaBoss lo pausa solo en la
+         transición de fase y en la ventana de la NUKE. */
+      function updateAmbient(dt){
+        boss.yellowCd -= dt;
+        if(boss.yellowCd <= 0){
+          boss.yellowCd = (phase2 ? .92 : 1.18) +
+            Math.random() * .35;
+          var yellowAlive = 0;
+          ebullets.forEach(function(eb){
+            if(eb.yellow) yellowAlive++;
+          });
+          if(yellowAlive < 6){
+            /* a lo largo del mapa: arriba o por los lados */
+            var edge = Math.random(), sx, sy;
+            if(edge < .6){ sx = 30 + Math.random() * (W - 60); sy = -16; }
+            else if(edge < .8){ sx = -16; sy = 50 + Math.random() * 240; }
+            else { sx = W + 16; sy = 50 + Math.random() * 240; }
+            var ydx = player.x - sx, ydy = player.y - sy;
+            var ylen = Math.sqrt(ydx*ydx + ydy*ydy) || 1;
+            var ysp = phase2 ? 545 : 475;
+            ebullets.push({x:sx, y:sy,
+              vx:ydx / ylen * ysp, vy:ydy / ylen * ysp,
+              color:"#ffd21e", r:11, dmg:1, yellow:true});
+            burst(Math.max(8, Math.min(W - 8, sx)),
+                  Math.max(8, sy), "#ffd21e", 8);
+            tone({f:1560, to:880, type:"square", d:.09,
+                  v:.026, cut:3200});
+          }
+        }
+        boss.meteorCd -= dt;
+        if(boss.meteorCd <= 0){
+          boss.meteorCd = (phase2 ? 1.95 : 2.45) +
+            Math.random() * .7;
+          /* el punto en la zona de impacto, y nada más: ni
+             flecha, ni columna, ni texto de aviso */
+          boss.meteorDots.push({
+            x:Math.max(48, Math.min(W - 48,
+              player.x + (Math.random() * 480 - 240))),
+            t:.28});
+        }
+        for(var di = boss.meteorDots.length - 1; di >= 0; di--){
+          var dot = boss.meteorDots[di];
+          dot.t -= dt;
+          if(dot.t <= 0){
+            boss.meteorDots.splice(di, 1);
+            ebullets.push({x:dot.x, y:-46, vx:0,
+              vy:(438 + boss.level * 16) * MEGA_ATK,
+              color:"#2f7bff", r:40, dmg:2,
+              mega:true, meteorito:true});
+            tone({f:1400, to:180, type:"sawtooth", d:.5,
+                  v:.04, cut:2400});
+          }
+        }
       }
       function tryGrabBarrageShield(){
         for(var si = 0; si < boss.barrageShields.length; si++){
@@ -8650,19 +8780,21 @@
         }
       }
       /* paseo de lado a lado, sin tracking: ya no persigue tu
-         x como BREAD DURST. Va y viene con su propio ritmo
-         (más rápido en fase 2) y tú decides dónde pararte. */
+         x como BREAD DURST. Va y viene frenético, x2.5 de
+         rápido (más en fase 2), y tú decides dónde pararte. */
       function normalMove(scale){
         var prevX = boss.x;
-        boss.phase += dt * scale *
+        boss.phase += dt * scale * MEGA_ATK *
           ((phase2 ? .82 : .6) + boss.level * .02);
         var amp = phase2 ? 196 : 188;
         boss.x = Math.max(154, Math.min(W - 154,
           W/2 + Math.sin(boss.phase) * amp +
-          (phase2 ? Math.sin(now / 211) * 14 : 0)));
+          Math.sin(now / (phase2 ? 97 : 141)) *
+            (phase2 ? 16 : 9)));
         boss.vx = dt > 0 ? (boss.x - prevX) / dt : 0;
-        boss.y = boss.baseY + Math.sin(now / (phase2 ? 230 : 300)) * 9 +
-          Math.sin(now / 113) * 3;
+        boss.y = boss.baseY +
+          Math.sin(now / (phase2 ? 118 : 152)) * 11 +
+          Math.sin(now / 57) * 4;
         if(Math.random() < .55)
           particles.push({x:boss.x + (Math.random()*boss.w - boss.w/2),
             y:boss.y + boss.h - 12, vx:-boss.vx * .2 + (Math.random()*44 - 22),
@@ -8686,7 +8818,7 @@
       }
       function startSpecial(){
         if(!boss.specialQueue.length){
-          boss.specialQueue = ["beam", "barrage", "meteor", "lunge"];
+          boss.specialQueue = ["beam", "barrage", "lunge", "wall"];
           for(var qi = boss.specialQueue.length - 1; qi > 0; qi--){
             var qj = Math.floor(Math.random() * (qi + 1));
             var qt = boss.specialQueue[qi];
@@ -8696,30 +8828,37 @@
         }
         var type = boss.specialQueue.shift();
         if(type === "beam"){
-          boss.beamState = "charge"; boss.beamT = 1; boss.beamX = boss.x;
-          tone({f:220, to:1560, type:"sawtooth", d:.95, v:.055, cut:3000});
-          say("<b>¡MEGA ISOFOBIA CARGA EL RAYO!</b> El de TAVIO, pero en portada: salte de la línea azul.");
+          /* aviso con piso: 1s / x2.5 sería .4, se deja .55
+             pa que salir de la línea sea posible */
+          boss.beamState = "charge"; boss.beamT = .55;
+          boss.beamX = boss.x;
+          tone({f:220, to:1560, type:"sawtooth", d:.55, v:.055, cut:3000});
+          say("<b>¡MEGA ISOFOBIA CARGA EL RAYO!</b> El de TAVIO, pero en portada, más grande y x2.5: salte de la línea azul.");
         }else if(type === "barrage"){
           boss.barrageState = "warn";
-          boss.barrageT = phase2 ? 1.2 : 1.4;
+          /* piso de .85s: hay que alcanzar un escudo lateral */
+          boss.barrageT = .85;
           boss.barrageShields = [{x:58, y:player.y}, {x:W - 58, y:player.y}];
           tone({f:392, to:784, type:"square", d:.28, v:.06, cut:2400});
-          tone({f:392, to:784, type:"square", d:.28, v:.06, cut:2400, at:.34});
-          say("<b>¡MEGA ISOFOBIA PREPARA LA RÁFAGA!</b> Apareció un <b>escudo a cada lado</b>: agarra uno, que te va a barrer con bolitas azules de izquierda a derecha.");
-        }else if(type === "meteor"){
-          boss.megaWarn = {
-            x:Math.max(56, Math.min(W - 56,
-              player.x + (Math.random() * 220 - 110))),
-            t:.95
-          };
-          tone({f:880, type:"square", d:.14, v:.055, cut:2800});
-          tone({f:880, type:"square", d:.14, v:.055, cut:2800, at:.22});
-          if(!boss.megaAnnounced){
-            boss.megaAnnounced = true;
-            say("<b>¡MEGABOLA DEL CIELO!</b> MEGA ISOFOBIA también trae la de ESE PA NUEVE: cae del cielo donde marca la flecha azul y quita <b>2 corazones</b>. ¡Salte de esa columna!");
-          }
+          tone({f:392, to:784, type:"square", d:.28, v:.06, cut:2400, at:.3});
+          say("<b>¡MEGA ISOFOBIA PREPARA LA RÁFAGA!</b> Apareció un <b>escudo a cada lado</b>: agarra uno, que te va a barrer con bolitas azules x2.5 de izquierda a derecha.");
+        }else if(type === "wall"){
+          /* MURO DE RAYOS: cubre todo el mapa y solo deja un
+             hueco del ancho del avión. El hueco cae a una
+             distancia alcanzable en el aviso (ni pegado a ti
+             ni imposible), y se marca en verde mientras carga. */
+          boss.wallState = "warn"; boss.wallT = .85;
+          boss.wallGapW = MEGA_PLANE_W;
+          var gapOff = (90 + Math.random() * 210) *
+            (Math.random() < .5 ? -1 : 1);
+          boss.wallGapX = Math.max(64, Math.min(W - 64,
+            player.x + gapOff));
+          announceFx("¡MURO DE RAYOS!", "#ffd21e");
+          tone({f:196, to:1174, type:"sawtooth", d:.8, v:.06, cut:3000});
+          noise({d:.7, f:2800, ftype:"highpass", v:.05});
+          say("<b>¡MURO DE RAYOS!</b> MEGA ISOFOBIA va a cubrir <b>todo el mapa</b> de rayos y solo deja <b>un hueco del ancho de tu avión</b>: métete justo en el hueco verde.");
         }else{
-          boss.lungeState = "warn"; boss.lungeT = .6;
+          boss.lungeState = "warn"; boss.lungeT = .5;
           boss.lungeFromX = boss.x; boss.lungeFromY = boss.y;
           boss.lungeTargetX = Math.max(154, Math.min(W - 154, player.x));
           boss.lungeTargetY = 112;
@@ -8741,13 +8880,14 @@
       }
 
       /* LA VENTANA: quieto enmedio, aura dorada, vulnerable.
-         5 segundos exactos para agarrar el escudo triple y
-         pegarle; al acabarse, NUKE de 3 corazones. */
+         Solo 2 segundos para agarrar el escudo triple y
+         pegarle; al acabarse, NUKE de 3 corazones. El
+         ambiente (amarillas y meteoritos) se pausa aquí. */
       if(phase2 && boss.nukeState === "charge"){
         boss.x += (W/2 - boss.x) * Math.min(1, dt * 5);
         boss.y = boss.baseY + (reduced ? 0 : Math.sin(now / 180) * 3);
         boss.vx = 0;
-        var chargeK = 1 - Math.max(0, boss.nukeT) / 5;
+        var chargeK = 1 - Math.max(0, boss.nukeT) / MEGA_NUKE_T;
         for(var gi = 0; gi < 3; gi++){
           var ga = now / 240 + gi * 2.09;
           particles.push({
@@ -8767,6 +8907,9 @@
         if(boss.nukeT <= 0) megaNukeBlast();
         return;
       }
+      /* ambiente de todo el combate: también durante los
+         especiales, nomás no en transición ni en la ventana */
+      updateAmbient(dt);
       if(phase2 && !specialActive()){
         boss.nukeCd -= dt;
         if(boss.nukeCd <= 0){ startMegaNukeCharge(); return; }
@@ -8782,8 +8925,8 @@
           boss.barrageT -= dt;
           if(boss.barrageT <= 0){
             boss.barrageState = "fire";
-            boss.barrageSpawnT = phase2 ? 2.0 : 2.2;
-            boss.barrageT = boss.barrageSpawnT + .95;
+            boss.barrageSpawnT = (phase2 ? 2.0 : 2.2) / MEGA_ATK;
+            boss.barrageT = boss.barrageSpawnT + .5;
             boss.barrageSpawnCd = 0;
             boss.barrageSweepX = 30;
             noise({d:.5, f:2600, ftype:"highpass", v:.07});
@@ -8792,26 +8935,26 @@
         }
         boss.barrageT -= dt;
         if(boss.barrageSpawnT > 0){
-          var spawnDur = phase2 ? 2.0 : 2.2;
+          var spawnDur = (phase2 ? 2.0 : 2.2) / MEGA_ATK;
           boss.barrageSpawnT -= dt;
           var sweepProg = 1 - Math.max(0, boss.barrageSpawnT) / spawnDur;
           boss.barrageSweepX = 30 + (W - 60) * sweepProg;
           boss.barrageSpawnCd -= dt;
           while(boss.barrageSpawnCd <= 0){
-            boss.barrageSpawnCd += phase2 ? .052 : .06;
+            boss.barrageSpawnCd += (phase2 ? .052 : .06) / MEGA_ATK;
             var mouthX = boss.x, mouthY = boss.y + boss.h - 30;
             var aimDx = boss.barrageSweepX - mouthX;
             var aimDy = (player.y + 6) - mouthY;
             var aimLen = Math.sqrt(aimDx*aimDx + aimDy*aimDy) || 1;
-            var ballSpeed = phase2 ? 590 : 540;
+            var ballSpeed = (phase2 ? 590 : 540) * MEGA_ATK;
             boss.barrageFlip = !boss.barrageFlip;
-            var off = boss.barrageFlip ? 8 : -8;
+            var off = boss.barrageFlip ? 11 : -11;
             ebullets.push({
               x:mouthX + (-aimDy / aimLen) * off,
               y:mouthY + (aimDx / aimLen) * off,
               vx:(aimDx / aimLen) * ballSpeed,
               vy:(aimDy / aimLen) * ballSpeed,
-              color:"#2f7bff", r:7, barrage:true});
+              color:"#2f7bff", r:11, barrage:true});
             if(Math.random() < .5)
               tone({f:1320, to:700, type:"square", d:.05, v:.018, cut:3200});
           }
@@ -8819,7 +8962,7 @@
         if(boss.barrageT <= 0){
           boss.barrageState = "idle";
           boss.barrageShields = [];
-          boss.shotCd = Math.max(boss.shotCd, .55);
+          boss.shotCd = Math.max(boss.shotCd, .3);
           finishSpecial();
         }
         return;
@@ -8836,18 +8979,18 @@
               color:Math.random() < .65 ? "#a855f7" : "#e9d5ff",
               round:true, grav:-70});
           if(boss.lungeT <= 0){
-            boss.lungeState = "lunge"; boss.lungeT = .3;
+            boss.lungeState = "lunge"; boss.lungeT = .3 / MEGA_ATK;
             boss.lungeFromX = boss.x; boss.lungeFromY = boss.y;
             noise({d:.42, f:760, v:.08, q:.6});
             tone({f:140, to:52, type:"sawtooth", d:.42, v:.1, cut:700});
           }
         }else if(boss.lungeState === "lunge"){
-          var lp = 1 - Math.max(0, boss.lungeT) / .3, le = lp * lp;
+          var lp = 1 - Math.max(0, boss.lungeT) / (.3 / MEGA_ATK), le = lp * lp;
           boss.x = boss.lungeFromX + (boss.lungeTargetX - boss.lungeFromX) * le;
           boss.y = boss.lungeFromY + (boss.lungeTargetY - boss.lungeFromY) * le;
           lungeContact();
           if(boss.lungeT <= 0){
-            boss.lungeState = "hold"; boss.lungeT = .25;
+            boss.lungeState = "hold"; boss.lungeT = .18;
             boss.x = boss.lungeTargetX; boss.y = boss.lungeTargetY;
             burst(boss.x, boss.y + boss.h - 8, "#a855f7", 26);
             noise({d:.28, f:260, v:.09, q:.7});
@@ -8858,17 +9001,17 @@
           boss.y = boss.lungeTargetY;
           lungeContact();
           if(boss.lungeT <= 0){
-            boss.lungeState = "return"; boss.lungeT = .65;
+            boss.lungeState = "return"; boss.lungeT = .65 / MEGA_ATK;
             boss.lungeFromX = boss.x; boss.lungeFromY = boss.y;
           }
         }else if(boss.lungeState === "return"){
-          var rp = 1 - Math.max(0, boss.lungeT) / .65;
+          var rp = 1 - Math.max(0, boss.lungeT) / (.65 / MEGA_ATK);
           var re = 1 - (1 - rp) * (1 - rp);
           boss.x = boss.lungeFromX + (boss.lungeTargetX - boss.lungeFromX) * re;
           boss.y = boss.lungeFromY + (boss.baseY - boss.lungeFromY) * re;
           if(boss.lungeT <= 0){
             boss.lungeState = "idle";
-            boss.shotCd = Math.max(boss.shotCd, .55);
+            boss.shotCd = Math.max(boss.shotCd, .3);
             finishSpecial();
           }
         }
@@ -8881,20 +9024,20 @@
         boss.beamT -= dt;
         if(boss.beamState === "charge"){
           if(boss.beamT <= 0){
-            boss.beamState = "fire"; boss.beamT = .8;
-            noise({d:.75, f:2400, ftype:"highpass", v:.09});
-            tone({f:82, to:41, type:"sawtooth", d:.75, v:.11, cut:600});
+            boss.beamState = "fire"; boss.beamT = .42;
+            noise({d:.5, f:2400, ftype:"highpass", v:.09});
+            tone({f:82, to:41, type:"sawtooth", d:.5, v:.11, cut:600});
           }
         }else if(boss.beamState === "fire"){
-          if(Math.random() < .85)
-            particles.push({x:boss.beamX + (Math.random()*46 - 23),
-              y:player.y - Math.random()*170,
-              vx:Math.random()*60 - 30, vy:-40 - Math.random()*80,
-              life:.3, t:0, s:3, color:"#54e0ff", round:true, grav:-120});
-          if(player.invuln <= 0 && Math.abs(player.x - boss.beamX) < 33)
+          if(Math.random() < .9)
+            particles.push({x:boss.beamX + (Math.random()*70 - 35),
+              y:player.y - Math.random()*190,
+              vx:Math.random()*80 - 40, vy:-50 - Math.random()*90,
+              life:.3, t:0, s:3.5, color:"#54e0ff", round:true, grav:-120});
+          if(player.invuln <= 0 && Math.abs(player.x - boss.beamX) < 44)
             playerHit(2, "megaBeam");
           if(mini.alive && mini.invuln <= 0 &&
-             Math.abs(mini.x - boss.beamX) < 29)
+             Math.abs(mini.x - boss.beamX) < 38)
             miniHit(2);
           if(boss.beamT <= 0){
             boss.beamState = "idle";
@@ -8903,43 +9046,62 @@
         }
         return;
       }
-      if(boss.megaWarn){
-        normalMove(.55);
-        boss.megaWarn.t -= dt;
-        if(boss.megaWarn.t <= 0){
-          ebullets.push({x:boss.megaWarn.x, y:-42, vx:0,
-            vy:438 + boss.level * 16, color:"#2f7bff", r:34,
-            dmg:2, mega:true});
-          boss.megaWarn = null;
-          boss.meteorActive = true;
-          tone({f:1400, to:180, type:"sawtooth", d:.7, v:.055, cut:2400});
-          noise({d:.5, f:1600, ftype:"highpass", v:.05});
-        }
-        return;
-      }
-      if(boss.meteorActive){
-        normalMove(.65);
-        if(!megaInFlight()){
-          boss.meteorActive = false;
-          finishSpecial();
+      if(boss.wallState !== "idle"){
+        /* MURO DE RAYOS: todo el mapa cubierto, un solo hueco
+           del ancho del avión. Pega si tu centro (con el
+           núcleo del avión) queda fuera del hueco. */
+        boss.x += (W/2 - boss.x) * Math.min(1, dt * 3.2);
+        boss.y = boss.baseY + Math.sin(now / 300) * 6;
+        boss.vx = 0;
+        boss.wallT -= dt;
+        if(boss.wallState === "warn"){
+          if(boss.wallT <= 0){
+            boss.wallState = "fire"; boss.wallT = .5;
+            noise({d:.55, f:3200, ftype:"highpass", v:.1});
+            tone({f:147, to:36, type:"sawtooth", d:.55, v:.12, cut:700});
+            sfxGlitch();
+          }
+        }else{
+          if(Math.random() < .9)
+            particles.push({
+              x:Math.random() * W,
+              y:player.y - Math.random() * 220,
+              vx:Math.random()*70 - 35, vy:-60 - Math.random()*80,
+              life:.28, t:0, s:3.5, color:"#ffd21e",
+              round:true, grav:-140});
+          if(player.invuln <= 0 &&
+             Math.abs(player.x - boss.wallGapX) >
+               boss.wallGapW / 2 - 16)
+            playerHit(1, "megaWall");
+          if(mini.alive && mini.invuln <= 0 &&
+             Math.abs(mini.x - boss.wallGapX) >
+               boss.wallGapW / 2 - 12)
+            miniHit(1);
+          if(boss.wallT <= 0){
+            boss.wallState = "idle";
+            boss.shotCd = Math.max(boss.shotCd, .3);
+            finishSpecial();
+          }
         }
         return;
       }
 
-      /* --- básico de ESE PA NUEVE: la doble azul. El abanico
-         de 5 bolitas verdes de TAVIO ya NO lo trae MEGA
-         ISOFOBIA (de TAVIO solo queda su rayo azul, especial) --- */
+      /* --- básico de ESE PA NUEVE: la doble azul, x2.5 y más
+         grande. El abanico de 5 bolitas verdes de TAVIO ya NO
+         lo trae MEGA ISOFOBIA (de TAVIO solo queda su rayo
+         azul, especial) --- */
       normalMove(1);
       var mouthY2 = boss.y + boss.h - 28;
       boss.shotCd -= dt;
       if(boss.shotCd <= 0){
         var tavioInterval = Math.max(1.5, 2.35 - boss.level * .12);
         boss.shotCd = (tavioInterval / 2) * (phase2 ? .72 : 1) /
-          enemyFireMult();
+          MEGA_ATK / enemyFireMult();
         [-1, 1].forEach(function(side){
-          ebullets.push({x:boss.x + side * 62, y:mouthY2 - 6,
-            vx:side * 62, vy:phase2 ? 318 : 292,
-            color:"#2f7bff", r:6});
+          ebullets.push({x:boss.x + side * 68, y:mouthY2 - 6,
+            vx:side * 62 * MEGA_ATK,
+            vy:(phase2 ? 318 : 292) * MEGA_ATK,
+            color:"#2f7bff", r:10});
         });
         tone({f:1040, to:460, type:"square", d:.1, v:.038, cut:2600});
       }
@@ -9299,7 +9461,7 @@
           boss.y = boss.baseY;
           if(boss.kind === "mega"){
             announceFx("MEGA ISOFOBIA", "#ff2e3f");
-            say("<b>¡MEGA ISOFOBIA!</b> El jefe secreto interrumpió la oleada " + wave + ": la portada con <b>" + boss.phase1MaxHp + " de vida</b> en la primera barra y <b>" + boss.phase2MaxHp + "</b> en la segunda (la vida sube con la oleada). Trae el <b>rayo azul de TAVIO</b> —sin su abanico verde— y los ataques de <b>ESE PA NUEVE</b>, sin nada de BREAD DURST. Y ojo con su fase 2: se vuelve rojo e inmune y carga una <b>NUKE de 3 corazones</b>. Si le ganas no te roba nada: te da <b>5 reliquias</b>.");
+            say("<b>¡MEGA ISOFOBIA!</b> El jefe secreto interrumpió la oleada " + wave + ": la portada con <b>" + boss.phase1MaxHp + " de vida</b> en la primera barra y <b>" + boss.phase2MaxHp + "</b> en la segunda (la vida sube con la oleada). Todo va <b>x2.5 y más grande</b> y se mueve frenético: <b>bolas amarillas</b> a lo largo del mapa directo hacia ti y <b>meteoritos</b> sin aviso —solo el punto en la zona de impacto— durante todo el combate, más el <b>muro de rayos</b> con un solo hueco del ancho de tu avión. Y ojo con su fase 2: se vuelve rojo e <b>INMORTAL</b> y carga una <b>NUKE de 3 corazones</b> con solo <b>2 segundos</b> de reacción. Si le ganas no te roba nada: te da <b>5 reliquias</b>.");
           }else if(boss.kind === "bread"){
             say("<i>introducing, the chocolate starfish</i> — <b>¡BREAD DURST!</b> " +
               (boss.solo ? "Directo, sin mini rush de por medio" : "El último jefe del mini rush") +
@@ -9918,6 +10080,12 @@
         /* vy:0 es velocidad válida (horizontal): solo sin vy se usa la caída por defecto */
         b.y += (b.vy === undefined ? (285 - 95 * Math.exp(-(wave - 1) / 10)) : b.vy) * dt; b.x += (b.vx || 0) * dt;
         if(b.star) b.rot += b.vr * dt; /* girando como estrella ninja */
+        if(b.yellow && Math.random() < .8)
+          particles.push({x:b.x + (Math.random()*14 - 7),
+            y:b.y + (Math.random()*14 - 7),
+            vx:-b.vx * .14, vy:-b.vy * .14, life:.3, t:0, s:3.5,
+            color:Math.random() < .6 ? "#ffd21e" : "#fff3c4",
+            round:true, grav:0});
         if(b.star && Math.random() < .7)
           particles.push({x:b.x + (Math.random()*30 - 15), y:b.y + (Math.random()*30 - 15),
             vx:-b.vx * .12, vy:-b.vy * .12, life:.28, t:0, s:3,
@@ -9949,7 +10117,9 @@
         }
         if(player.invuln <= 0 && Math.abs(b.x - player.x) < hitR && b.y > hitTop && b.y < hitBot){
           ebullets.splice(i,1);
-          playerHit(b.dmg || 1, b.mega ? "mega" : b.star ? "star" :
+          playerHit(b.dmg || 1, b.meteorito ? "meteorito" :
+            b.yellow ? "megaYellow" :
+            b.mega ? "mega" : b.star ? "star" :
             b.rainbow ? "arcoiris" : b.rosa ? "rosa" :
             b.sniper ? "sniper" : undefined);
           if(!running) return;
@@ -10706,12 +10876,12 @@
         }
         g.restore();
 
-        /* aura de fase 2: anillo rojo de inmune, o aura dorada
+        /* aura de fase 2: anillo rojo de INMORTAL, o aura dorada
            enorme mientras carga la NUKE y sí se le puede pegar */
         if(isMega && boss.phaseNum === 2 && boss.intro <= 0){
           var megaAuraPulse = reduced ? 0 : Math.sin(now / 85) * 7;
           var megaChargeK = megaCharging
-            ? 1 - Math.max(0, boss.nukeT) / 5 : 0;
+            ? 1 - Math.max(0, boss.nukeT) / MEGA_NUKE_T : 0;
           g.save();
           g.strokeStyle = megaCharging
             ? "rgba(255,210,30,.96)" : "rgba(255,46,63,.78)";
@@ -10843,8 +11013,10 @@
           });
         }
 
-        /* aviso de la megabola: columna y flecha desde el cielo,
-           para que se vea que NO la dispara él: cae de arriba */
+        /* aviso de la megabola de ESE PA NUEVE: columna y flecha
+           desde el cielo, para que se vea que NO la dispara él:
+           cae de arriba. Los meteoritos de MEGA ISOFOBIA no
+           traen este aviso: solo el punto de abajo. */
         if((isEse || isMega) && boss.megaWarn){
           var megaBlink = .35 + .5 * Math.abs(Math.sin(now / 75));
           var mx = boss.megaWarn.x;
@@ -10878,6 +11050,95 @@
         /* de la avalanzada no se dibuja ningún aviso: ni marcador
            ni texto, solo el aura morada de arriba */
 
+        /* punto de impacto de los meteoritos de MEGA ISOFOBIA:
+           solo un punto en el suelo, sin flecha ni columna ni
+           texto. El punto sigue ahí mientras cae el meteorito
+           (lo dibuja la propia megabola, ver ebullets). */
+        if(isMega && boss.meteorDots && boss.meteorDots.length){
+          g.save();
+          boss.meteorDots.forEach(function(dot){
+            g.fillStyle = "#ffd21e";
+            g.shadowColor = "rgba(255,210,30,.95)";
+            g.shadowBlur = 10;
+            g.beginPath();
+            g.arc(dot.x, player.y + 22, 5, 0, 6.29);
+            g.fill();
+          });
+          g.restore();
+        }
+
+        /* MURO DE RAYOS de MEGA ISOFOBIA: cubre todo el mapa y
+           solo deja un hueco del ancho del avión. En aviso se
+           marca la zona que va a caer y el hueco en verde; al
+           disparar, rayos en zigzag de arriba a abajo en todo
+           menos el hueco. */
+        if(isMega && boss.wallState !== "idle"){
+          var gapL = boss.wallGapX - boss.wallGapW / 2;
+          var gapR = boss.wallGapX + boss.wallGapW / 2;
+          g.save();
+          if(boss.wallState === "warn"){
+            var wallBlink = .16 + .14 *
+              Math.abs(Math.sin(now / 80));
+            g.fillStyle = "rgba(255,46,63," + wallBlink + ")";
+            g.fillRect(0, 0, gapL, H);
+            g.fillRect(gapR, 0, W - gapR, H);
+            g.fillStyle = "rgba(55,255,154,.14)";
+            g.fillRect(gapL, 0, boss.wallGapW, H);
+            g.strokeStyle = "rgba(55,255,154,.95)";
+            g.lineWidth = 3; g.setLineDash([12, 8]);
+            g.beginPath(); g.moveTo(gapL, 0);
+            g.lineTo(gapL, H); g.stroke();
+            g.beginPath(); g.moveTo(gapR, 0);
+            g.lineTo(gapR, H); g.stroke();
+            g.setLineDash([]);
+            g.fillStyle = "#37ff9a";
+            g.font = pxFont("700 14px 'IBM Plex Mono', monospace");
+            g.textAlign = "center";
+            g.fillText("HUECO", boss.wallGapX, player.y - 58);
+            g.fillStyle = "#ffd21e";
+            g.font = pxFont("700 16px 'IBM Plex Mono', monospace");
+            g.fillText("¡MURO DE RAYOS!", W/2, 118);
+          }else{
+            g.fillStyle = "rgba(255,210,30,.13)";
+            g.fillRect(0, 0, gapL, H);
+            g.fillRect(gapR, 0, W - gapR, H);
+            g.lineCap = "round"; g.lineJoin = "round";
+            for(var wx = 17; wx < W; wx += 34){
+              if(Math.abs(wx - boss.wallGapX) <
+                 boss.wallGapW / 2 + 8) continue;
+              var seed = reduced ? wx :
+                wx + Math.floor(now / 45) * 37;
+              g.strokeStyle = "rgba(255,170,0,.55)";
+              g.lineWidth = 9;
+              g.shadowColor = "rgba(255,210,30,.9)";
+              g.shadowBlur = 16;
+              g.beginPath();
+              for(var wy = 0; wy <= H; wy += 52){
+                var jx = wx + (((seed + wy * 13) % 23) - 11);
+                if(wy === 0) g.moveTo(jx, wy);
+                else g.lineTo(jx, wy);
+              }
+              g.stroke();
+              g.strokeStyle = "rgba(255,246,200,.95)";
+              g.lineWidth = 3.5; g.shadowBlur = 0;
+              g.beginPath();
+              for(var wy2 = 0; wy2 <= H; wy2 += 52){
+                var jx2 = wx + (((seed + wy2 * 13) % 23) - 11);
+                if(wy2 === 0) g.moveTo(jx2, wy2);
+                else g.lineTo(jx2, wy2);
+              }
+              g.stroke();
+            }
+            g.strokeStyle = "rgba(55,255,154,.8)";
+            g.lineWidth = 2.5;
+            g.beginPath(); g.moveTo(gapL, 0);
+            g.lineTo(gapL, H); g.stroke();
+            g.beginPath(); g.moveTo(gapR, 0);
+            g.lineTo(gapR, H); g.stroke();
+          }
+          g.restore();
+        }
+
         /* rayo azul de TAVIO: aviso punteado y luego el rayo */
         if((boss.kind === "tavio" || isMega) && boss.beamState === "charge"){
           var blink = .35 + .45 * Math.abs(Math.sin(now / 70));
@@ -10890,7 +11151,8 @@
           g.fillStyle = "rgba(120,190,255," + blink + ")";
           g.beginPath(); g.arc(boss.beamX, boss.y + boss.h - 18, 13 + Math.sin(now/60)*3, 0, 6.29); g.fill();
         }else if(boss.beamState === "fire"){
-          var bw = 30 + (reduced ? 0 : Math.random() * 10);
+          var bw = (isMega ? 46 : 30) +
+            (reduced ? 0 : Math.random() * 10);
           var grad = g.createLinearGradient(boss.beamX - bw, 0, boss.beamX + bw, 0);
           grad.addColorStop(0, "rgba(40,110,255,0)");
           grad.addColorStop(.5, "rgba(70,150,255,.85)");
@@ -10898,9 +11160,13 @@
           g.fillStyle = grad;
           g.fillRect(boss.beamX - bw, boss.y + boss.h - 18, bw * 2, H);
           g.fillStyle = "rgba(230,245,255,.95)";
-          g.fillRect(boss.beamX - 5, boss.y + boss.h - 18, 10, H);
+          g.fillRect(boss.beamX - (isMega ? 8 : 5),
+                     boss.y + boss.h - 18, isMega ? 16 : 10, H);
           g.fillStyle = "rgba(150,210,255,.9)";
-          g.beginPath(); g.arc(boss.beamX, boss.y + boss.h - 18, 18, 0, 6.29); g.fill();
+          g.beginPath();
+          g.arc(boss.beamX, boss.y + boss.h - 18,
+                isMega ? 26 : 18, 0, 6.29);
+          g.fill();
         }
 
         /* barras de vida: TAVIO y BREAD DURST traen 1; ESE PA
@@ -10948,18 +11214,18 @@
             g.fillText(megaCharging
               ? "CARGANDO NUKE · VULNERABLE · ¡DISPARA!"
               : boss.phaseNum === 2
-              ? "INMUNE · espera a que cargue la NUKE"
-              : "rayo de TAVIO + ESE PA NUEVE · sin abanico verde",
+              ? "INMORTAL · espera a que cargue la NUKE"
+              : "x2.5 · amarillas + meteoritos sin parar",
               W/2, 86);
             if(boss.transition > 0){
               g.font = pxFont("52px Anton, Impact, sans-serif");
               g.fillStyle = "#ff2e3f";
-              g.fillText("FASE 2 · INMUNE", W/2 + 3, H/2 + 4);
+              g.fillText("FASE 2 · INMORTAL", W/2 + 3, H/2 + 4);
               g.fillStyle = "#ffffff";
-              g.fillText("FASE 2 · INMUNE", W/2, H/2);
+              g.fillText("FASE 2 · INMORTAL", W/2, H/2);
               g.font = pxFont("700 15px 'IBM Plex Mono', monospace");
               g.fillStyle = "#ffd7d7";
-              g.fillText("rojo · " + boss.phase2MaxHp + " de vida · NUKE de 3 corazones", W/2, H/2 + 32);
+              g.fillText("rojo · " + boss.phase2MaxHp + " de vida · NUKE en 2 segundos", W/2, H/2 + 32);
             }
             if(megaCharging){
               g.fillStyle = "rgba(20,12,0,.86)";
@@ -11194,7 +11460,19 @@
         if(b.mega){
           /* LA MEGABOLA: la piedra que mandó gaboo, cayendo del
              cielo y girando, con aura azul, anillo punteado y su
-             insignia roja del 2 (quita 2 corazones) */
+             insignia roja del 2 (quita 2 corazones). Si es
+             meteorito de MEGA ISOFOBIA, en el suelo solo se ve
+             el punto de la zona de impacto, sin más aviso. */
+          if(b.meteorito){
+            g.save();
+            g.fillStyle = "#ffd21e";
+            g.shadowColor = "rgba(255,210,30,.95)";
+            g.shadowBlur = 10;
+            g.beginPath();
+            g.arc(b.x, player.y + 22, 5, 0, 6.29);
+            g.fill();
+            g.restore();
+          }
           g.save();
           g.translate(b.x, b.y);
           var megaAura = g.createRadialGradient(0, 0, 6, 0, 0, b.r + 28);
@@ -11289,6 +11567,28 @@
           return;
         }
         var col = b.color || "#ff2e3f", rr = b.r || 4;
+        if(b.yellow){
+          /* BOLA AMARILLA de MEGA ISOFOBIA: grande, con aura
+             amarilla, lanzada directo hacia ti */
+          g.save();
+          var yAura = g.createRadialGradient(b.x, b.y, 3,
+                                             b.x, b.y, rr + 16);
+          yAura.addColorStop(0, "rgba(255,210,30,.55)");
+          yAura.addColorStop(1, "rgba(255,170,0,0)");
+          g.fillStyle = yAura;
+          g.beginPath(); g.arc(b.x, b.y, rr + 16, 0, 6.29);
+          g.fill();
+          g.shadowColor = "rgba(255,210,30,.95)";
+          g.shadowBlur = 18;
+          g.fillStyle = "#ffd21e";
+          g.beginPath(); g.arc(b.x, b.y, rr, 0, 6.29); g.fill();
+          g.shadowBlur = 0;
+          g.fillStyle = "#fff8dc";
+          g.beginPath(); g.arc(b.x, b.y, rr * .45, 0, 6.29);
+          g.fill();
+          g.restore();
+          return;
+        }
         g.globalAlpha = .35; g.fillStyle = col;
         g.beginPath(); g.arc(b.x, b.y, rr + 4, 0, 6.29); g.fill();
         g.globalAlpha = 1; g.fillStyle = col;
@@ -11863,15 +12163,18 @@
                 : ". suerte jajaa."));
         if(boss && boss.kind === "mega"){
           /* tocó MEGA ISOFOBIA: 3 reliquias a nv.3 antes de
-             pelear, y si estabas en pausa escribiendo en la
-             terminal, en pausa te quedas al terminar */
+             pelear solo si cayó antes de la oleada 10 (desde
+             la 10, adiós reliquias), y si estabas en pausa
+             escribiendo en la terminal, en pausa te quedas */
           var cambioMegaWave = wave;
           offerMegaRelics({
             stayPaused: paused || !running,
             introHtml:"<b>CAMBIO.</b> Oleada " + cambioMegaWave +
               " y trae a <b>MEGA ISOFOBIA</b>.",
             done:function(){
-              termSay("<b>build lista:</b> 3 reliquias a nv.3. a pelear contra <b>MEGA ISOFOBIA</b>.");
+              termSay(cambioMegaWave >= 10
+                ? "<b>sin reliquias:</b> desde la oleada 10 MEGA ISOFOBIA ya no da las 3 a nv.3. a pelear contra <b>MEGA ISOFOBIA</b> con lo que traes jajaa."
+                : "<b>build lista:</b> 3 reliquias a nv.3. a pelear contra <b>MEGA ISOFOBIA</b>.");
               hud();
             }
           });
@@ -12139,7 +12442,7 @@
        sk8/sk9/sk10 te avientan directo contra TAVIO / ESE PA NUEVE /
        BREAD DURST en su oleada de siempre (5/10/20) pero solitos,
        sin cubitos ni mini rush. /MEGAiso te pone en la oleada 2,
-       te deja elegir 3 reliquias a nv.3 y luego directo contra
+       te deja elegir 3 reliquias a nv.3 (antes de la 10 sí) y luego directo contra
        MEGA ISOFOBIA. Y el pantallazo azul pausa la partida mientras
        "reinicia". */
     window.__criddInvaders = {
@@ -12168,7 +12471,7 @@
             done:function(){
               say("<b>CÓDIGO MEGAISO.</b> Oleada 2, build lista con tus 3 reliquias nv.3: directo contra <b>MEGA ISOFOBIA</b>, " +
                 boss.phase1MaxHp + " + " + boss.phase2MaxHp +
-                " de vida, el rayo azul de TAVIO sin su abanico verde y los ataques de ESE PA NUEVE, sin nada de BREAD DURST, y una NUKE en fase 2. Suerte, la vas a necesitar jajaa.");
+                " de vida, todo x2.5 y más grande: bolas amarillas y meteoritos durante todo el combate, muro de rayos con un hueco del ancho de tu avión, y en fase 2 modo <b>inmortal</b> con NUKE de solo <b>2 segundos</b> de reacción. Suerte, la vas a necesitar jajaa.");
               hud();
             }
           });
@@ -12210,7 +12513,9 @@
                     ttl:pu.ttl === undefined ? null : pu.ttl};
           }),
           megaEncounter:{chance:MEGA_CHANCE,
-            cooldownUntilWave:megaCooldownUntilWave},
+            cooldownUntilWave:megaCooldownUntilWave,
+            relicsAllowed:megaRelicsAllowed(),
+            atkMult:MEGA_ATK, nukeT:MEGA_NUKE_T},
           trophies:{count:trophyCount(),
             unlocked:TROPHIES.filter(function(t){
               return trophiesUnlocked[t.id];
@@ -12237,7 +12542,8 @@
           invadersAlive:(invaders || []).filter(function(v){ return v.alive; }).length,
           ebullets:ebullets.map(function(b){
             return {rosa:!!b.rosa, rainbow:!!b.rainbow, sniper:!!b.sniper,
-              star:!!b.star, mega:!!b.mega, color:b.color || null,
+              star:!!b.star, mega:!!b.mega, yellow:!!b.yellow,
+              meteorito:!!b.meteorito, color:b.color || null,
               red:isRedBall(b), dmg:b.dmg || 1, r:b.r || 4};
           }),
           bullets:(bullets || []).map(function(b){
@@ -12258,6 +12564,10 @@
             beamState:boss.beamState || null,
             barrageState:boss.barrageState || null,
             lungeState:boss.lungeState || null,
+            wallState:boss.wallState || null,
+            wallGapX:boss.wallGapX || null,
+            wallGapW:boss.wallGapW || null,
+            meteorDots:boss.meteorDots ? boss.meteorDots.length : 0,
             megaWarn:!!boss.megaWarn,
             x:boss.x, y:boss.y, w:boss.w, h:boss.h} : null};
       },
@@ -13482,7 +13792,7 @@
       say("<b>/sk8</b> — directo contra TAVIO en ISOFOBIA INVADERS.");
       say("<b>/sk9</b> — directo contra ESE PA NUEVE.");
       say("<b>/sk10</b> — directo contra BREAD DURST.");
-      say("<b>/MEGAiso</b> — te pone en la oleada 2, eliges 3 reliquias a nv.3 y directo contra MEGA ISOFOBIA, el jefe secreto: 500 + 100 de vida en la oleada 2 (la vida de todos los jefes sube con la oleada), el rayo azul de TAVIO sin su abanico de 5 bolitas verdes y los ataques de ESE PA NUEVE, sin nada de BREAD DURST, fase 2 roja e inmune con NUKE de 3 corazones y escudo triple. También puede interrumpir al azar desde la oleada 2, y cada vez que toque eliges 3 reliquias a nv.3 antes de pelear. Si le ganas no roba reliquias: te da 5.");
+      say("<b>/MEGAiso</b> — te pone en la oleada 2, eliges 3 reliquias a nv.3 y directo contra MEGA ISOFOBIA, el jefe secreto: 500 + 100 de vida en la oleada 2 (la vida de todos los jefes sube con la oleada), todo x2.5 y más grande, bolas amarillas y meteoritos sin aviso durante todo el combate, muro de rayos con un hueco del ancho de tu avión, fase 2 roja e <b>inmortal</b> con NUKE de 3 corazones y solo 2 segundos de reacción. También puede interrumpir al azar desde la oleada 2, pero las 3 reliquias nv.3 solo te las da antes de la oleada 10: desde la 10, adiós. Si le ganas no roba reliquias: te da 5.");
       say("&nbsp;");
       say("— <b>mini terminal de ISOFOBIA INVADERS</b> (solo en pantalla completa, panel izquierdo, junto al botón de pausa; picarle pausa la partida, ESC o ▶ seguir pa volver) —");
       say("<b>/inmortal</b> — no pierdes corazones. otra vez y se apaga.");
