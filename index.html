@@ -586,6 +586,20 @@
   .rogue-build{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
   .rogue-chip{border:1px solid var(--rc,#2c4638);color:var(--rc,#cfe0d5);padding:.32rem .55rem;letter-spacing:.04em}
   .rogue-chip.locura{border-image:linear-gradient(90deg,#ff2e3f,#ffd21e,#37ff9a,#54e0ff,#b26bff) 1;color:#f4fff8}
+  .rogue-chip.reliquia{color:#f4fff8}
+  .rogue-chip.evo{border-color:#ffd21e;color:#ffd21e;font-weight:700}
+  .rogue-chip.evo-locked{border-color:#3a4a40;color:#7d968a}
+  .rogue-card .rc-icon{display:block;font-size:1.7rem;line-height:1;margin-bottom:.35rem;color:var(--rc);
+    text-shadow:0 0 12px var(--rc)}
+  .rogue-card .rc-rarity{display:inline-block;margin-left:.5rem;padding:.08rem .45rem;border:1px solid currentColor;
+    font-size:.66rem;font-weight:700;letter-spacing:.18em;vertical-align:.12em}
+  .rc-rarity.comun{color:#9db8a9}
+  .rc-rarity.rara{color:#54e0ff}
+  .rc-rarity.epica{color:#ff6ec7}
+  .rc-rarity.legendaria{color:#ffd21e}
+  .rogue-card.epica{box-shadow:5px 5px 0 rgba(255,110,199,.55)}
+  .rogue-card.legendaria{border-color:#ffd21e;box-shadow:5px 5px 0 rgba(255,210,30,.65)}
+  .rogue-card .rc-evo{display:block;margin-top:.6rem;font-size:.78rem;line-height:1.5;color:#ffd21e}
   .rogue-synergies{flex-basis:100%;color:#ffd21e;letter-spacing:.04em}
   .nuke-btn{margin-left:auto;min-height:44px;padding:.55rem 1rem;cursor:pointer;
     font-family:var(--mono);font-size:.85rem;font-weight:700;letter-spacing:.1em;color:#fff;
@@ -3559,24 +3573,40 @@
             <li>Es <b>infinito</b>: limpias la oleada y se rellena otra, cada vez peor.</li>
             <li>Muévete con <b>← →</b> o <b>A / D</b> (o arrastra en el celular) y dispara con <b>↑</b>, <b>W</b>, <b>ESPACIO</b> o <b>¡FUEGO!</b></li>
             <li>Si te pegan pierdes un <b>corazón</b>. Sin corazones: <b>CRIDD OVER</b>.</li>
-            <li>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 reliquias</b>. Cada <b>5 oleadas</b> llega un jefe… y al caer te roba reliquias al azar.</li>
+            <li>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 mejoras</b> (stats, reliquias o locuras). Cada <b>5 oleadas</b> llega un jefe… al caer te roba niveles al azar, pero también te ofrece <b>1 de 2 mejoras</b> de recompensa.</li>
             <li>Botón <b>⛶ pantalla completa</b> (o tecla <b>F</b>): el juego se agranda con <b>bordes verdes</b> y la info —vida, power-ups, reliquias— queda <b>afuera del cuadro</b>, pa que la pantalla quede limpia. Ahí también hay <b>botón de pausa</b> y una <b>mini terminal</b> con comandos del juego: escribe <b>/help iso</b> y te los lista todos.</li>
           </ul>
         </section>
         <section class="gr-sec">
           <h4>Reliquias</h4>
-          <p>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 reliquias</b>. Se acumulan toda la partida y son de <b>4 categorías</b>:</p>
+          <p>Cada <b>2 oleadas</b> limpias eliges <b>1 de 2 mejoras</b>. Se acumulan toda la partida y vienen en tres sabores: <b>stats</b> comunes (velocidad, daño, vida), <b>reliquias</b> pasivas de hasta <b>nv.5</b> y <b>locuras</b> arcoíris de hasta <b>nv.3</b> que cambian cómo juega tu nave. La tarjeta dice su rareza: común, rara, épica (activa sinergia) o legendaria (desbloquea evolución).</p>
           <ul>
-            <li><span class="gr-cat" style="--cc:#4da3ff"></span><b>Velocidad</b> (azul): disparas más rápido.</li>
-            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>Daño</b> (rojo): <b>+15% de daño por nivel</b> a jefes y enemigos, y ya no sube la vida de los jefes. Con <b>nv.2</b> los enemigos que aguantaban 2 golpes caen de 1, con <b>nv.3</b> los de 3, y así.</li>
-            <li><span class="gr-cat" style="--cc:#54e0ff"></span><b>Vida</b> (cian): un corazón extra permanente.</li>
-            <li><span class="gr-cat rainbow"></span><b>Locuras</b> (arcoíris): mini nave, doble disparo diagonal, NUKE, PHANTOM SHIELD, ORBITAL CHAOS, GHOST BULLETS, OVERCHARGE y AFTERIMAGE.</li>
+            <li><span class="gr-cat" style="--cc:#54e0ff"></span><b>Velocidad</b> (común): disparas más rápido, +2% por nivel.</li>
+            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>Daño</b> (común): +15% de daño por nivel; desde nv.2 tu disparo principal tumba de un golpe a los que aguantaban 2, con nv.3 a los de 3, y así.</li>
+            <li><span class="gr-cat" style="--cc:#54e0ff"></span><b>Vida</b> (común): +1 corazón máximo permanente por nivel, y te lo llena al elegirla.</li>
+            <li><span class="gr-cat" style="--cc:#b8f7ff"></span><b>ERROR 404</b> (reliquia): probabilidad de que un impacto simplemente no exista (4% → 12%).</li>
+            <li><span class="gr-cat" style="--cc:#ffd21e"></span><b>ESTRELLA MUERTA</b> (reliquia): con 2 corazones o menos, tu puntuación sube (+5% → +25%).</li>
+            <li><span class="gr-cat" style="--cc:#ff2e3f"></span><b>CORAZÓN DE ISOFOBIA</b> (reliquia): recibir daño te acelera el disparo unos segundos (+5%/3s → +20%/7s).</li>
+            <li><span class="gr-cat" style="--cc:#ff6ec7"></span><b>FLOR AUTISTA</b> (reliquia): cada cierta cantidad de bajas (20 → 8) florece una explosión que daña a los enemigos cercanos.</li>
+            <li><span class="gr-cat" style="--cc:#54e0ff"></span><b>ARCHIVO FANTASMA</b> (reliquia): cada cierto tiempo (20s → 10s) todos los enemigos se mueven en cámara lenta unos segundos. Sus bolitas no, esas siguen igual.</li>
+            <li><span class="gr-cat" style="--cc:#f4fff8"></span><b>PAPEL CARBÓN</b> (reliquia): bajas seguidas sin que te peguen suben tu multiplicador de puntos (hasta x1.5 → x3). Recibir daño reinicia la cadena.</li>
+            <li><span class="gr-cat" style="--cc:#37ff9a"></span><b>CINTA DE EMERGENCIA</b> (reliquia): al derrotar a un jefe, probabilidad de recuperar un corazón extra (10% → 35%), sin pasar tu máximo.</li>
+            <li><span class="gr-cat" style="--cc:#b26bff"></span><b>ÚLTIMO PIXEL</b> (reliquia): entre menos enemigos queden, más daño haces (hasta +10% → +35% con un solo enemigo).</li>
+            <li><span class="gr-cat rainbow"></span><b>Mini nave</b> (locura): vuela a tu lado, dispara contigo y es tu nave de reserva. En nv.3 dispara más rápido.</li>
+            <li><span class="gr-cat rainbow"></span><b>Doble disparo diagonal</b> (locura): un segundo disparo diagonal permanente, 50% → 65% → 80% de daño.</li>
+            <li><span class="gr-cat rainbow"></span><b>NUKE</b> (locura): cargas que limpian la pantalla y explotan contra jefes. Cada nivel da más cargas y más daño de explosión.</li>
+            <li><span class="gr-cat rainbow"></span><b>PHANTOM SHIELD</b> (locura): bloquea 1 impacto completo por carga y se recarga solo. En nv.3 recarga más rápido.</li>
+            <li><span class="gr-cat rainbow"></span><b>ORBITAL CHAOS</b> (locura): dos navecitas orbitan y disparan solas, +15% de daño por nivel. En nv.3 disparan más seguido.</li>
+            <li><span class="gr-cat rainbow"></span><b>GHOST BULLETS</b> (locura): tus balas atraviesan 1, 2 y hasta 3 enemigos extra.</li>
+            <li><span class="gr-cat rainbow"></span><b>OVERCHARGE</b> (locura): cada 15 disparos (14 y 12 al subir) el siguiente sale eléctrico, 250% → 300%.</li>
+            <li><span class="gr-cat rainbow"></span><b>AFTERIMAGE</b> (locura): un clon fantasma repite tus movimientos y disparos, cada nivel con menos retraso y más daño.</li>
           </ul>
         </section>
         <section class="gr-sec">
           <h4>Sinergias</h4>
-          <p>Combinaciones secretas entre reliquias: si juntas las dos correctas, se activa sola un efecto extra. Cuáles son no te decimos, descúbrelas jajaa.</p>
-          <p>Y ojo: los jefes <b>ya no regalan reliquia</b>. Al caer te bajan reliquias <b>al azar</b>: si una va en <b>nv.3</b> baja a <b>nv.2</b>, y si va en <b>nv.1</b> se va definitivamente. Puede pegarle dos veces a la misma, así de caótico.</p>
+          <p>Combinaciones secretas entre mejoras: si juntas las dos correctas, se activa sola un efecto extra. Hay <b>16 sinergias</b> entre locuras y reliquias —como GLITCH PROTECTION (ERROR 404 + PHANTOM SHIELD) o ESTRELLA MUERTA + CORAZÓN DE ISOFOBIA con poca vida—. Cuáles son todas no te decimos, descúbrelas jajaa (la tarjeta te avisa cuando una elección activaría una, y sale marcada <b>épica</b>).</p>
+          <p>Y hay <b>3 evoluciones legendarias</b> que se desbloquean solas al cumplir sus requisitos, sin perder las mejoras originales: <b>OVERDRIVE</b> (OVERCHARGE nv.3 + VELOCIDAD nv.3: cada 10 disparos, un proyectil eléctrico enorme), <b>AFTERLIFE</b> (AFTERIMAGE nv.3 + GHOST BULLETS: el clon atraviesa enemigos) y <b>MINI ARMADA</b> (MINI NAVE nv.3 + ORBITAL CHAOS: la mini nave gana su propio satélite). En la barra de build ves cuáles traes y qué te falta pa las demás. Ojo: si un jefe te roba niveles y dejas de cumplir el requisito, la evolución se apaga hasta que lo recuperes.</p>
+          <p>Y ojo con los jefes: al caer te bajan niveles <b>al azar</b> (TAVIO 1, ESE PA NUEVE 2, BREAD DURST 3; puede pegarle dos veces a la misma, así de caótico), pero a cambio siempre te ofrecen <b>exactamente 2 mejoras y eliges 1</b> de recompensa. El ??? es la excepción: no roba nada y te deja elegir 5 veces, 1 de 2 cada vez.</p>
         </section>
         <section class="gr-sec">
           <h4>Power-ups</h4>
@@ -5696,13 +5726,15 @@
      (persigue a la nave con giro limitado y se compromete al
      final, así que se puede esquivar) y la arcoíris, más grande
      y de 2 corazones. Cada 2 oleadas limpias el juego se pausa y
-     ofrece 2 mejoras roguelike al azar para elegir 1: velocidad azul
-     (+2% disparo), daño rojo (+15% de daño por nivel a jefes
-     y enemigos, sin subir la vida de los jefes; con nv.2 los
-     enemigos de 2 golpes caen de 1, con nv.3 los de 3, y así), vida
-     cian (+1 corazón permanente) y locuras arcoíris (mini nave
-     auxiliar/reserva, doble disparo diagonal permanente desde
-     50% de daño +2 por nivel, y NUKE por cargas con X, ESPACIO o botón), con sinergias automáticas entre pares.
+     ofrece 2 mejoras al azar para elegir 1 (desde el veriso 2.7
+     RELIQUIAS UPDATE: stats comunes
+     velocidad/daño/vida nv.5, 8 reliquias pasivas nv.5 —ERROR
+     404, ESTRELLA MUERTA, CORAZÓN DE ISOFOBIA, FLOR AUTISTA,
+     ARCHIVO FANTASMA, PAPEL CARBÓN, CINTA DE EMERGENCIA y
+     ÚLTIMO PIXEL— y las 8 locuras arcoíris de siempre
+     evolucionando hasta nv.3), con 16 sinergias automáticas
+     y 3 evoluciones legendarias (OVERDRIVE, AFTERLIFE y
+     MINI ARMADA).
      Manden sus récords. */
   (function(){
     var canvas = document.getElementById("gameCanvas");
@@ -6006,14 +6038,14 @@
     }
     function fmtMult(x){ return "x" + x.toFixed(1); }
     /* cadencia total de power-ups: metralleta acumulada,
-       RAMBO MODE x4 y PIERCE 0.5x se multiplican entre sí,
-       más la reliquia de velocidad. Con el rayo activo todo
-       eso está en pausa y no cuenta. */
+       RAMBO MODE x4, /isoinvaders x3 y PIERCE 0.5x se
+       multiplican entre sí. Con el rayo activo todo eso está
+       en pausa y no cuenta. */
     function isoOn(){ return isoTimer > 0 && !beamActive(); }
     function powerFireRateMult(){
       return (gunOn() ? gunSpeedMult() : 1) * (ramboOn() ? 4 : 1) *
         (isoOn() ? 3 : 1) *
-        (pierceOn() ? .5 : 1) * fireRateMult();
+        (pierceOn() ? .5 : 1);
     }
     /* /x3: cada baja cuenta triple hacia el próximo drop, así
        caen 3 power-ups por cada 5 bajas en vez de 1 */
@@ -6058,45 +6090,35 @@
        regalan nada: al caer te bajan reliquias al azar (TAVIO 1,
        ESE PA NUEVE 2, BREAD DURST 3; nv.3 baja a nv.2 y nv.1 se
        va definitivamente; puede tocarle dos veces a la misma).
-       velocidad (azul) +2% de disparo por nivel, daño (rojo)
-       +15% por nivel a jefes y enemigos (ya no sube la vida de
-       los jefes; contra enemigos tu nivel manda: nv.2 tumba de
-       1 golpe a los de 2, nv.3 a los de 3, y así), vida
-       (cian) +1 corazón permanente, y las LOCURAS (arcoíris):
-       mini nave auxiliar/reserva, doble disparo diagonal
-       permanente (el segundo disparo arranca al 50% de daño y
-       gana +2 puntos por nivel extra) y NUKE (cargas que limpian
-       la pantalla). Sinergias automáticas: velocidad+diagonal =
-       cobertura por ambos lados, daño+NUKE = explosión más
-       fuerte, vida+mini nave = mini nave reforzada.
-     CONTENT UPDATE (veriso 2): cinco locuras más en la
-       categoría arcoíris — PHANTOM SHIELD (bloquea 1 impacto,
-       recarga 25s, 2s de invulnerabilidad), ORBITAL CHAOS (dos
-       satélites que disparan solos, +15% daño por nivel),
-       GHOST BULLETS (atraviesa 1 enemigo extra por nivel),
-       OVERCHARGE (cada 15 disparos, eléctrico al 250%) y
-       AFTERIMAGE (clon con 0.5s de retraso al 40%) — con 8
-       sinergias nuevas automáticas. Power-ups nuevos VIDA (+1
-       corazón) y MAGNET (8s atrayendo power-ups y CP), y
-       balanceo por probabilidades (metralleta 16, doble 14,
-       escudo 14, pierce 14, vida 5, magnet 11, rayo 8,
-       repelente de mosquitos 8, otros 9 y RAMBO MODE 1;
-       máx. 5 en pantalla, mín. 2s entre
-       apariciones, máx.
-       1 drop por cada 5 bajas normales, rayo máx. 2 por
-       activación). Enemigos nuevos, con fotos de nosotros de
-       sprite: ARMORED (la cara pintada de blanco, escudo de
-       exactamente 3 impactos), SPLITTER (los dos en el piso con
-       baño morado, se parte en dos cubitos al 35% de vida, sin
-       drops) y SNIPER (el ojo en la oscuridad con baño rojo, a
-       distancia, aviso visual y disparo esquivable). Al
-       terminar, BUILD HISTORY con
-       mejoras, sinergias, power-ups, enemigos, jefes y CP. */
-    var rogue = {speed:0, damage:0, life:0, mini:0, diag:0, nuke:0,
+       Veriso 2.7 RELIQUIAS UPDATE: volvieron las stats comunes
+       (velocidad +2%/nivel, daño +15%/nivel, vida +1 corazón
+       máximo, todas nv.5), entraron 8 reliquias pasivas nv.5
+       (ERROR 404 evita impactos, ESTRELLA MUERTA da puntos con
+       poca vida, CORAZÓN DE ISOFOBIA acelera al recibir daño,
+       FLOR AUTISTA explota cada N bajas, ARCHIVO FANTASMA pone
+       a los enemigos en cámara lenta, PAPEL CARBÓN multiplica
+       puntos por cadena, CINTA DE EMERGENCIA puede devolver un
+       corazón al caer un jefe y ÚLTIMO PIXEL da daño con pocos
+       enemigos) y las 8 locuras arcoíris evolucionan hasta
+       nv.3 (mini nave, diagonal 50/65/80%, NUKE con más cargas
+       y daño, PHANTOM SHIELD, ORBITAL CHAOS, GHOST BULLETS,
+       OVERCHARGE cada 15/14/12 y AFTERIMAGE con menos retraso).
+       16 SINERGIAS automáticas (ver SYNERGIES) y 3 EVOLUCIONES
+       legendarias derivadas del nivel (OVERDRIVE, AFTERLIFE,
+       MINI ARMADA). Rarezas: común stats, rara reliquias y
+       locuras, épica si la tarjeta activa sinergia, legendaria
+       si desbloquea evolución; los pesos favorecen armar la
+       combinación sin volverla imposible. */
+    /* categorías: stats comunes (velocidad/daño/vida, nv.5),
+       reliquias pasivas (8, nv.5) y locuras arcoíris (8, nv.3) */
+    var rogue = {velocidad:0, dano:0, vida:0,
+                 error404:0, estrella:0, corazon:0, flor:0,
+                 archivo:0, papel:0, cinta:0, pixel:0,
+                 mini:0, diag:0, nuke:0,
                  phantom:0, orbital:0, ghost:0, overcharge:0, afterimage:0};
-    var maxLives = 5; /* el tope de vidas extra de siempre; la mejora de vida lo sube */
+    var maxLives = 5; /* el tope de corazones de siempre */
     var nukeCharges = 0, nukeCd = 0, nukeFxAt = -9999;
-    var diagSide = 1;
+    var diagSide = 1, miniDiagSide = 1;
     /* PHANTOM SHIELD: cargas listas + recarga; el temporal de la
        sinergia con NUKE vive aparte (3s sin consumirse) */
     var phantomCharges = 0, phantomRechargeT = 0, phantomTempT = 0;
@@ -6106,8 +6128,19 @@
     /* OVERCHARGE: disparos normales acumulados hacia el eléctrico */
     var overchargeCount = 0;
     /* AFTERIMAGE: historial de posiciones y disparos del jugador
-       para repetirlos con retraso (0.5s, o 0.25s con velocidad) */
+       para repetirlos con 0.5s de retraso */
     var afterHistory = [], afterShots = [], afterPos = null;
+    /* estado de las reliquias (veriso 2.7): CORAZÓN DE ISOFOBIA
+       (reloj de cadencia), FLOR AUTISTA (bajas hacia la
+       explosión), ARCHIVO FANTASMA (reloj + cámara lenta con su
+       propio reloj pa la formación), PAPEL CARBÓN (cadena),
+       OVERDRIVE (disparos hacia el proyectil enorme), MINI
+       ARMADA (satélite de la mini) y los anillos de explosión */
+    var corazonT = 0, florCount = 0, florBusy = false;
+    var archivoCd = 0, slowT = 0, slowClock = 0;
+    var papelChain = 0, overdriveCount = 0;
+    var miniSatAngle = 0, miniSatCd = 0, miniSatPos = null;
+    var fxRings = [];
     /* BUILD HISTORY: lo que pasó en la partida */
     var runStats = null;
     function freshStats(){
@@ -6270,85 +6303,247 @@
        mejora y el CRIDD OVER con tu build. */
     var fxTime = 0, fxCurrent = null;
     var fxLiveEl = document.getElementById("gameFxLive");
-    /* RELIQUIA DE DAÑO (veriso 2.1): +15% de daño por nivel
-       contra jefes y enemigos, y ya NO sube la vida de los
-       jefes. Contra enemigos además tu nivel manda: tu disparo
-       principal pega como tu nivel, así que con nv.2 los que
-       aguantaban 2 golpes caen de 1, con nv.3 los de 3, y así.
-       Los disparos parciales (diagonal, mini nave, orbitales,
-       clon) escalan en la misma proporción, y el eléctrico de
-       OVERCHARGE también. Contra jefes manda el +15% por nivel
-       (damageMult), no el nivel pelón, pa que no se derritan.
-       El escudo del ARMORED sigue contando impactos, no daño. */
-    function damageMult(){ return 1 + .15 * rogue.damage; }
-    function enemyDamage(dmg, source){
-      if(rogue.damage < 2 || source === "beam") return dmg;
-      return Math.max(dmg, rogue.damage * dmg / damageMult());
+    /* ---- RELIQUIAS (veriso 2.7): 8 pasivas de nv.5, con sus
+       tablas por nivel en un solo lugar. Las stats comunes
+       (velocidad/daño/vida) volvieron como categoría común y
+       las locuras evolucionan hasta nv.3. ---- */
+    var RELIC_TABLES = {
+      error404:[4, 6, 8, 10, 12],          /* % de evitar un impacto */
+      estrella:[5, 10, 15, 20, 25],        /* % puntos con poca vida */
+      corazonPct:[5, 8, 12, 16, 20],       /* % cadencia al recibir daño */
+      corazonDur:[3, 4, 5, 6, 7],          /* segundos de ese bono */
+      flor:[20, 16, 13, 10, 8],            /* bajas por explosión */
+      archivo:[20, 17, 15, 12, 10],        /* segundos entre cámaras lentas */
+      papel:[1.5, 1.8, 2, 2.5, 3],         /* multiplicador máximo */
+      cinta:[10, 15, 20, 25, 35],          /* % corazón al caer un jefe */
+      pixel:[10, 15, 20, 27, 35]           /* % daño máximo, pocos enemigos */
+    };
+    function relicVal(table, lvl){
+      return lvl > 0 ? RELIC_TABLES[table][Math.min(5, lvl) - 1] : 0;
     }
-    function damageLabel(){
-      return "DAÑO nv." + rogue.damage + " · +" + (rogue.damage * 15) + "%" +
-        (rogue.damage >= 2
-          ? " · tumba de 1 a los de " + rogue.damage + " golpes"
-          : " a jefes y enemigos");
+    function lowLife(){ return lives <= 2; }
+    /* ESTRELLA MUERTA + PAPEL CARBÓN: multiplicador de puntos.
+       La sinergia estrella+corazón sube el bono de la estrella
+       un 50% extra cuando la vida está baja. */
+    function estrellaBonus(){
+      if(rogue.estrella <= 0 || !lowLife()) return 0;
+      var b = relicVal("estrella", rogue.estrella) / 100;
+      if(synEstrellaCorazon()) b *= 1.5;
+      return b;
     }
-    function fireRateMult(){ return 1 + .02 * rogue.speed; }
-    function diagFactor(){ return Math.min(1, .5 + .02 * Math.max(0, rogue.diag - 1)); }
-    function synSpeedDiag(){ return rogue.speed > 0 && rogue.diag > 0; }
-    function synDamageNuke(){ return rogue.damage > 0 && rogue.nuke > 0; }
-    function synLifeMini(){ return rogue.life > 0 && rogue.mini > 0; }
-    /* SINERGIAS NUEVAS (automáticas al poseer el par). "Doble
-       disparo" aquí es la locura diagonal permanente, igual que
-       en la sinergia de velocidad de siempre; el power-up de
-       disparo doble igual aprovecha GHOST BULLETS en sus balas. */
-    function synSpeedOvercharge(){ return rogue.speed > 0 && rogue.overcharge > 0; }
-    function synDiagGhost(){ return rogue.diag > 0 && rogue.ghost > 0; }
+    function papelMult(){
+      if(rogue.papel <= 0) return 1;
+      var max = relicVal("papel", rogue.papel);
+      /* la cadena llena el multiplicador en 30 bajas seguidas */
+      return 1 + (max - 1) * Math.min(1, papelChain / 30);
+    }
+    function scoreMult(){ return (1 + estrellaBonus()) * papelMult(); }
+    function addScore(points){
+      var gained = Math.round(points * scoreMult());
+      score += gained;
+      return gained;
+    }
+    /* CORAZÓN DE ISOFOBIA: cadencia extra mientras corazonT corre;
+       con la sinergia y poca vida, el bono crece 50% */
+    function corazonFireMult(){
+      if(corazonT <= 0 || rogue.corazon <= 0) return 1;
+      var b = relicVal("corazonPct", rogue.corazon) / 100;
+      if(synEstrellaCorazon() && lowLife()) b *= 1.5;
+      return 1 + b;
+    }
+    /* ÚLTIMO PIXEL: escala con los enemigos que quedan; máximo
+       con 1 solo, nada con 12 o más. Contra un jefe cuenta como
+       6 enemigos (bono parcial, no el máximo regalado). */
+    function pixelBonus(){
+      if(rogue.pixel <= 0) return 0;
+      var n;
+      if(boss) n = 6;
+      else{
+        n = 0;
+        if(invaders) invaders.forEach(function(v){ if(v.alive) n++; });
+      }
+      if(n <= 0) return 0;
+      var t = Math.max(0, Math.min(1, (12 - n) / 11));
+      return relicVal("pixel", rogue.pixel) / 100 * t;
+    }
+    /* daño total: stat de daño (+15%/nivel) por ÚLTIMO PIXEL.
+       Se aplica al nacer cada bala (addBullet) y al rayo. */
+    function damageMult(){
+      return (1 + .15 * rogue.dano) * (1 + pixelBonus());
+    }
+    /* contra enemigos, el disparo principal manda por nivel de
+       daño: nv.2 tumba de un golpe a los de 2 de vida, nv.3 a
+       los de 3, y así (los disparos parciales no) */
+    function enemyDamage(dmg, kind){
+      if((!kind || kind === "main") && dmg >= 1 && rogue.dano >= 2)
+        return Math.max(dmg, rogue.dano);
+      return dmg;
+    }
+    function diagFactor(){
+      return rogue.diag >= 3 ? .8 : rogue.diag === 2 ? .65 : .5;
+    }
+    /* ARCHIVO FANTASMA: factor de movimiento enemigo en cámara
+       lenta (solo enemigos; sus proyectiles van igual) */
+    function enemySlowFactor(){ return slowT > 0 ? .45 : 1; }
+    /* ---- SINERGIAS: 12 pares de locuras, automáticas al poseer
+       las dos. Cada locura combina con 2 a 5 compañeras:
+       mini nave: diagonal, orbital, phantom.
+       diagonal: mini nave, ghost, orbital, overcharge, afterimage.
+       NUKE: phantom, overcharge.
+       PHANTOM SHIELD: mini nave, NUKE, afterimage.
+       ORBITAL CHAOS: mini nave, diagonal, ghost.
+       GHOST BULLETS: diagonal, orbital, overcharge.
+       OVERCHARGE: diagonal, NUKE, ghost.
+       AFTERIMAGE: phantom, diagonal.
+       a/b son las dos locuras del par y note es lo que avisa la
+       tarjeta cuando elegir esa locura activaría la sinergia. */
+    function synMiniDiag(){ return rogue.mini > 0 && rogue.diag > 0; }
     function synMiniOrbital(){ return rogue.mini > 0 && rogue.orbital > 0; }
-    function synNukePhantom(){ return rogue.nuke > 0 && rogue.phantom > 0; }
-    function synDamageAfter(){ return rogue.damage > 0 && rogue.afterimage > 0; }
-    function synSpeedAfter(){ return rogue.speed > 0 && rogue.afterimage > 0; }
-    function synLifePhantom(){ return rogue.life > 0 && rogue.phantom > 0; }
+    function synMiniPhantom(){ return rogue.mini > 0 && rogue.phantom > 0; }
+    function synDiagGhost(){ return rogue.diag > 0 && rogue.ghost > 0; }
     function synDiagOrbital(){ return rogue.diag > 0 && rogue.orbital > 0; }
+    function synDiagOvercharge(){ return rogue.diag > 0 && rogue.overcharge > 0; }
+    function synDiagAfter(){ return rogue.diag > 0 && rogue.afterimage > 0; }
+    function synNukePhantom(){ return rogue.nuke > 0 && rogue.phantom > 0; }
+    function synNukeOvercharge(){ return rogue.nuke > 0 && rogue.overcharge > 0; }
+    function synPhantomAfter(){ return rogue.phantom > 0 && rogue.afterimage > 0; }
+    function synOrbitalGhost(){ return rogue.orbital > 0 && rogue.ghost > 0; }
+    function synGhostOvercharge(){ return rogue.ghost > 0 && rogue.overcharge > 0; }
+    /* sinergias de la veriso 2.7 (reliquias + locuras). La de
+       OVERCHARGE + GHOST BULLETS ya existía: es synGhostOvercharge,
+       el eléctrico atraviesa a todos. */
+    function synGlitch(){ return rogue.error404 > 0 && rogue.phantom > 0; }
+    function synFlorNuke(){ return rogue.flor > 0 && rogue.nuke > 0; }
+    function synAfterMini(){ return rogue.afterimage > 0 && rogue.mini > 0; }
+    function synEstrellaCorazon(){ return rogue.estrella > 0 && rogue.corazon > 0; }
     var SYNERGIES = [
-      {id:"speedDiag", name:"velocidad + diagonal", desc:"cobertura diagonal por ambos lados", test:synSpeedDiag},
-      {id:"damageNuke", name:"daño + NUKE", desc:"NUKE potenciado", test:synDamageNuke},
-      {id:"lifeMini", name:"vida + mini nave", desc:"mini nave reforzada", test:synLifeMini},
-      {id:"speedOvercharge", name:"velocidad + OVERCHARGE", desc:"OVERCHARGE cada 12 disparos", test:synSpeedOvercharge},
-      {id:"diagGhost", name:"doble disparo + GHOST BULLETS", desc:"tus balas atraviesan hasta 3 enemigos extra", test:synDiagGhost},
-      {id:"miniOrbital", name:"mini nave + ORBITAL CHAOS", desc:"la mini nave gana un disparo orbital", test:synMiniOrbital},
-      {id:"nukePhantom", name:"NUKE + PHANTOM SHIELD", desc:"la NUKE activa un escudo temporal de 3s", test:synNukePhantom},
-      {id:"damageAfter", name:"daño + AFTERIMAGE", desc:"el clon hace 60% de daño", test:synDamageAfter},
-      {id:"speedAfter", name:"velocidad + AFTERIMAGE", desc:"el clon retrasa solo 0.25s", test:synSpeedAfter},
-      {id:"lifePhantom", name:"vida + PHANTOM SHIELD", desc:"PHANTOM SHIELD recarga en 20s", test:synLifePhantom},
-      {id:"diagOrbital", name:"doble disparo + ORBITAL CHAOS", desc:"los satélites disparan doble, más chiquito", test:synDiagOrbital}
+      {id:"miniDiag", a:"mini", b:"diag", name:"mini nave + diagonal",
+       desc:"la mini nave también dispara en diagonal",
+       note:"SINERGIA con la mini nave y el doble disparo diagonal: la mini nave también disparará en diagonal.",
+       test:synMiniDiag},
+      {id:"miniOrbital", a:"mini", b:"orbital", name:"mini nave + ORBITAL CHAOS",
+       desc:"la mini nave gana un disparo orbital",
+       note:"SINERGIA con la mini nave y ORBITAL CHAOS: la mini nave gana un disparo orbital adicional.",
+       test:synMiniOrbital},
+      {id:"miniPhantom", a:"mini", b:"phantom", name:"mini nave + PHANTOM SHIELD",
+       desc:"mini nave reforzada: +2 de vida, regeneración y regresa más rápido",
+       note:"SINERGIA con la mini nave y PHANTOM SHIELD: la mini nave nace reforzada (+2 de vida, regeneración y regresa más rápido).",
+       test:synMiniPhantom},
+      {id:"diagGhost", a:"diag", b:"ghost", name:"diagonal + GHOST BULLETS",
+       desc:"tus balas atraviesan hasta 3 enemigos extra",
+       note:"SINERGIA con el doble disparo diagonal y GHOST BULLETS: tus proyectiles atraviesan hasta 3 enemigos adicionales.",
+       test:synDiagGhost},
+      {id:"diagOrbital", a:"diag", b:"orbital", name:"diagonal + ORBITAL CHAOS",
+       desc:"los satélites disparan doble, más chiquito",
+       note:"SINERGIA con el doble disparo diagonal y ORBITAL CHAOS: los satélites disparan dos proyectiles más pequeños.",
+       test:synDiagOrbital},
+      {id:"diagOvercharge", a:"diag", b:"overcharge", name:"diagonal + OVERCHARGE",
+       desc:"el disparo diagonal también sale eléctrico",
+       note:"SINERGIA con el doble disparo diagonal y OVERCHARGE: cuando salga el disparo eléctrico, el diagonal también saldrá eléctrico.",
+       test:synDiagOvercharge},
+      {id:"diagAfter", a:"diag", b:"afterimage", name:"diagonal + AFTERIMAGE",
+       desc:"el clon también dispara en diagonal",
+       note:"SINERGIA con el doble disparo diagonal y AFTERIMAGE: el clon también repetirá tu disparo diagonal.",
+       test:synDiagAfter},
+      {id:"nukePhantom", a:"nuke", b:"phantom", name:"NUKE + PHANTOM SHIELD",
+       desc:"la NUKE activa un escudo temporal de 3s",
+       note:"SINERGIA con la NUKE y PHANTOM SHIELD: usar la NUKE activa un escudo temporal de 3 segundos.",
+       test:synNukePhantom},
+      {id:"nukeOvercharge", a:"nuke", b:"overcharge", name:"NUKE + OVERCHARGE",
+       desc:"NUKE con +50% de daño y deja OVERCHARGE cargado",
+       note:"SINERGIA con la NUKE y OVERCHARGE: la explosión hace +50% de daño a jefes y deja OVERCHARGE cargado pa tu siguiente disparo.",
+       test:synNukeOvercharge},
+      {id:"phantomAfter", a:"phantom", b:"afterimage", name:"PHANTOM SHIELD + AFTERIMAGE",
+       desc:"PHANTOM SHIELD recarga en 20s",
+       note:"SINERGIA con PHANTOM SHIELD y AFTERIMAGE: el escudo fantasma recarga en 20 segundos en vez de 25.",
+       test:synPhantomAfter},
+      {id:"orbitalGhost", a:"orbital", b:"ghost", name:"ORBITAL CHAOS + GHOST BULLETS",
+       desc:"los satélites también atraviesan enemigos",
+       note:"SINERGIA con ORBITAL CHAOS y GHOST BULLETS: los disparos de los satélites también atraviesan enemigos.",
+       test:synOrbitalGhost},
+      {id:"ghostOvercharge", a:"ghost", b:"overcharge", name:"GHOST BULLETS + OVERCHARGE",
+       desc:"el disparo eléctrico atraviesa a todos los enemigos",
+       note:"SINERGIA con GHOST BULLETS y OVERCHARGE: el disparo eléctrico atraviesa a todos los enemigos que se le crucen.",
+       test:synGhostOvercharge},
+      {id:"glitch", a:"error404", b:"phantom", name:"GLITCH PROTECTION",
+       desc:"ERROR 404 + PHANTOM SHIELD: evitar un impacto recorta la recarga del escudo",
+       note:"SINERGIA GLITCH PROTECTION con ERROR 404 y PHANTOM SHIELD: cada impacto que ERROR 404 evite le quita 3 segundos a la recarga del escudo fantasma.",
+       test:synGlitch},
+      {id:"florNuke", a:"flor", b:"nuke", name:"FLOR AUTISTA + NUKE",
+       desc:"la explosión de la flor crece, pega más fuerte y se come las bolitas cercanas",
+       note:"SINERGIA con FLOR AUTISTA y NUKE: la explosión de la flor tiene más alcance, más daño y limpia las bolitas enemigas cercanas.",
+       test:synFlorNuke},
+      {id:"afterMini", a:"afterimage", b:"mini", name:"AFTERIMAGE + MINI NAVE",
+       desc:"el clon también reproduce los disparos de la mini nave",
+       note:"SINERGIA con AFTERIMAGE y la mini nave: el clon también repetirá los disparos de la mini nave.",
+       test:synAfterMini},
+      {id:"estrellaCorazon", a:"estrella", b:"corazon", name:"ESTRELLA MUERTA + CORAZÓN DE ISOFOBIA",
+       desc:"con poca vida, ambas reliquias pegan 50% más fuerte",
+       note:"SINERGIA con ESTRELLA MUERTA y CORAZÓN DE ISOFOBIA: con 2 corazones o menos, el bono de puntos y el de cadencia crecen 50% extra.",
+       test:synEstrellaCorazon}
     ];
+    /* ---- EVOLUCIONES legendarias: se desbloquean solas al
+       cumplir el requisito y conservan las mejoras originales.
+       Son derivadas del nivel actual: si un jefe te roba niveles
+       y dejas de cumplir, se apagan sin duplicar efectos. ---- */
+    function evoOverdrive(){ return rogue.overcharge >= 3 && rogue.velocidad >= 3; }
+    function evoAfterlife(){ return rogue.afterimage >= 3 && rogue.ghost > 0; }
+    function evoMiniArmada(){ return rogue.mini >= 3 && rogue.orbital > 0; }
+    var EVOLUTIONS = [
+      {id:"overdrive", name:"OVERDRIVE", test:evoOverdrive,
+       req:"OVERCHARGE nv.3 + VELOCIDAD nv.3",
+       desc:"cada 10 disparos, un proyectil eléctrico de gran potencia",
+       have:function(){ return "OVERCHARGE nv." + rogue.overcharge +
+         "/3 · VELOCIDAD nv." + rogue.velocidad + "/3"; }},
+      {id:"afterlife", name:"AFTERLIFE", test:evoAfterlife,
+       req:"AFTERIMAGE nv.3 + GHOST BULLETS",
+       desc:"el clon dispara proyectiles que atraviesan enemigos",
+       have:function(){ return "AFTERIMAGE nv." + rogue.afterimage +
+         "/3 · GHOST BULLETS nv." + rogue.ghost + "/1"; }},
+      {id:"miniArmada", name:"MINI ARMADA", test:evoMiniArmada,
+       req:"MINI NAVE nv.3 + ORBITAL CHAOS",
+       desc:"la mini nave obtiene un satélite adicional",
+       have:function(){ return "MINI NAVE nv." + rogue.mini +
+         "/3 · ORBITAL CHAOS nv." + rogue.orbital + "/1"; }}
+    ];
+    function activeEvolutions(){
+      return EVOLUTIONS.filter(function(e){ return e.test(); });
+    }
     function activeSynergies(){
       return SYNERGIES.filter(function(syn){ return syn.test(); });
     }
-    /* parámetros de las locuras nuevas, en un solo lugar */
-    function phantomRechargeSecs(){ return synLifePhantom() ? 20 : 25; }
+    /* parámetros de las locuras, en un solo lugar */
+    function phantomRechargeSecs(){
+      var base = synPhantomAfter() ? 20 : 25;
+      return rogue.phantom >= 3 ? base - 5 : base; /* nv.3: recarga rápida */
+    }
     function orbitalDamage(){
-      return .5 * (1 + .15 * Math.max(0, rogue.orbital - 1)) * damageMult();
+      return .5 * (1 + .15 * Math.max(0, rogue.orbital - 1));
     }
     function ghostAllowance(){
       if(rogue.ghost <= 0) return 0;
       return synDiagGhost() ? Math.max(3, rogue.ghost) : rogue.ghost;
     }
-    function overchargeThreshold(){ return synSpeedOvercharge() ? 12 : 15; }
+    function overchargeThreshold(){
+      return rogue.overcharge >= 3 ? 12 : rogue.overcharge === 2 ? 14 : 15;
+    }
     function overchargeFactor(){
       return 2.5 + .25 * Math.max(0, rogue.overcharge - 1);
     }
-    function afterDelay(){ return synSpeedAfter() ? .25 : .5; }
+    function afterDelay(){
+      return rogue.afterimage >= 3 ? .4 : rogue.afterimage === 2 ? .45 : .5;
+    }
     function afterFactor(){
-      return Math.min(.85, (synDamageAfter() ? .6 : .4) +
-        .05 * Math.max(0, rogue.afterimage - 1));
+      return rogue.afterimage >= 3 ? .7 : rogue.afterimage === 2 ? .55 : .4;
     }
     function nukeDamage(){
-      var d = (40 + wave * 4) * damageMult(); /* escala con la oleada: no se queda corta */
-      if(synDamageNuke()) d *= 1 + .20 * rogue.damage; /* sinergia: explosión más fuerte */
+      var d = 40 + wave * 4; /* escala con la oleada: no se queda corta */
+      d *= 1 + .25 * Math.max(0, rogue.nuke - 1); /* nv.2 +25%, nv.3 +50% */
+      if(synNukeOvercharge()) d *= 1.5; /* sinergia: explosión más fuerte */
       return Math.round(d);
     }
-    function miniMaxHp(){ return 2 + rogue.mini + (synLifeMini() ? 2 : 0); }
-    function miniDamage(){ return Math.min(1.2, .55 + .15 * Math.max(0, rogue.mini - 1)) * damageMult(); }
+    function miniMaxHp(){ return 2 + rogue.mini + (synMiniPhantom() ? 2 : 0); }
+    function miniDamage(){ return Math.min(1.2, .55 + .15 * Math.max(0, rogue.mini - 1)); }
     /* JEFES: cada 5 oleadas llega uno en vez de la formación y
        se alternan: TAVIO en la 5, ESE PA NUEVE en la 10, TAVIO
        en la 15… y en la 20 hay MINI RUSH: TAVIO, ESE PA NUEVE y
@@ -6506,11 +6701,38 @@
        captura junto con el récord */
     function buildList(){
       var list = [];
-      if(rogue.speed) list.push({color:"#4da3ff",
-        label:"VELOCIDAD nv." + rogue.speed + " · disparo +" + (rogue.speed * 2) + "%"});
-      if(rogue.damage) list.push({color:"#ff2e3f", label:damageLabel()});
-      if(rogue.life) list.push({color:"#54e0ff",
-        label:"VIDA nv." + rogue.life + " · ♥ máx " + maxLives});
+      if(rogue.velocidad) list.push({color:"#54e0ff",
+        label:"VELOCIDAD nv." + rogue.velocidad + " · cadencia +" +
+          (2 * rogue.velocidad) + "%"});
+      if(rogue.dano) list.push({color:"#ff2e3f",
+        label:"DAÑO nv." + rogue.dano + " · +" + (15 * rogue.dano) + "%"});
+      if(rogue.vida) list.push({color:"#54e0ff",
+        label:"VIDA nv." + rogue.vida + " · máximo ♥" + maxLives});
+      if(rogue.error404) list.push({color:"#b8f7ff",
+        label:"ERROR 404 nv." + rogue.error404 + " · " +
+          relicVal("error404", rogue.error404) + "% evitar impacto"});
+      if(rogue.estrella) list.push({color:"#ffd21e",
+        label:"ESTRELLA MUERTA nv." + rogue.estrella + " · +" +
+          relicVal("estrella", rogue.estrella) + "% puntos con poca vida"});
+      if(rogue.corazon) list.push({color:"#ff2e3f",
+        label:"CORAZÓN DE ISOFOBIA nv." + rogue.corazon + " · +" +
+          relicVal("corazonPct", rogue.corazon) + "% cadencia " +
+          relicVal("corazonDur", rogue.corazon) + "s al recibir daño"});
+      if(rogue.flor) list.push({color:"#ff6ec7",
+        label:"FLOR AUTISTA nv." + rogue.flor + " · explosión cada " +
+          relicVal("flor", rogue.flor) + " bajas"});
+      if(rogue.archivo) list.push({color:"#54e0ff",
+        label:"ARCHIVO FANTASMA nv." + rogue.archivo + " · cámara lenta cada " +
+          relicVal("archivo", rogue.archivo) + "s"});
+      if(rogue.papel) list.push({color:"#f4fff8",
+        label:"PAPEL CARBÓN nv." + rogue.papel + " · multiplicador hasta x" +
+          relicVal("papel", rogue.papel)});
+      if(rogue.cinta) list.push({color:"#37ff9a",
+        label:"CINTA DE EMERGENCIA nv." + rogue.cinta + " · " +
+          relicVal("cinta", rogue.cinta) + "% corazón al caer un jefe"});
+      if(rogue.pixel) list.push({color:"#b26bff",
+        label:"ÚLTIMO PIXEL nv." + rogue.pixel + " · hasta +" +
+          relicVal("pixel", rogue.pixel) + "% daño con pocos enemigos"});
       if(rogue.mini) list.push({color:"#ff6ec7",
         label:"MINI NAVE nv." + rogue.mini +
           (mini.alive ? " · seguía viva" : " · destruida") +
@@ -6536,6 +6758,10 @@
       if(rogue.afterimage) list.push({color:"#ff6ec7",
         label:"AFTERIMAGE nv." + rogue.afterimage + " · clon " +
           Math.round(afterFactor() * 100) + "% · retraso " + afterDelay() + "s"});
+      activeEvolutions().forEach(function(e){
+        list.push({color:"#ffd21e",
+          label:"EVOLUCIÓN " + e.name + " · " + e.desc});
+      });
       return list;
     }
     function synergyList(){
@@ -6546,9 +6772,34 @@
     function updateRogueBar(){
       if(!rogueBar || !rogueBuild) return;
       var chips = [];
-      if(rogue.speed) chips.push('<span class="rogue-chip" style="--rc:#4da3ff">VELOCIDAD nv.' + rogue.speed + ' · disparo +' + (rogue.speed * 2) + '%</span>');
-      if(rogue.damage) chips.push('<span class="rogue-chip" style="--rc:#ff2e3f">' + damageLabel() + '</span>');
-      if(rogue.life) chips.push('<span class="rogue-chip" style="--rc:#54e0ff">VIDA nv.' + rogue.life + ' · ♥ máx ' + maxLives + '</span>');
+      function chip(id, extra){
+        var def = ROGUE_DEFS[id];
+        chips.push('<span class="rogue-chip' +
+          (def.locura ? " locura" : def.cat === "Reliquias" ? " reliquia" : "") +
+          '" style="--rc:' + def.color + '">' + def.icon + " " +
+          def.name.toUpperCase() + " nv." + rogue[id] + "/" + def.max +
+          (extra ? " · " + extra : "") + "</span>");
+      }
+      if(rogue.velocidad) chip("velocidad", "+" + (2 * rogue.velocidad) + "% cadencia");
+      if(rogue.dano) chip("dano", "+" + (15 * rogue.dano) + "%");
+      if(rogue.vida) chip("vida", "máx ♥" + maxLives);
+      if(rogue.error404) chip("error404", relicVal("error404", rogue.error404) + "% evitar");
+      if(rogue.estrella) chip("estrella",
+        estrellaBonus() > 0 ? "ACTIVA +" + Math.round(estrellaBonus() * 100) + "%"
+          : "+" + relicVal("estrella", rogue.estrella) + "% con ♥≤2");
+      if(rogue.corazon) chip("corazon",
+        corazonT > 0 ? "ACTIVO " + Math.ceil(corazonT) + "s"
+          : "+" + relicVal("corazonPct", rogue.corazon) + "% al recibir daño");
+      if(rogue.flor) chip("flor", florCount + "/" + relicVal("flor", rogue.flor) + " bajas");
+      if(rogue.archivo) chip("archivo",
+        slowT > 0 ? "CÁMARA LENTA " + Math.ceil(slowT) + "s"
+          : "en " + Math.max(0, Math.ceil(archivoCd)) + "s");
+      if(rogue.papel) chip("papel",
+        "x" + papelMult().toFixed(2) + " · cadena " + papelChain);
+      if(rogue.cinta) chip("cinta", relicVal("cinta", rogue.cinta) + "% corazón/jefe");
+      if(rogue.pixel) chip("pixel",
+        pixelBonus() > .005 ? "ACTIVO +" + Math.round(pixelBonus() * 100) + "%"
+          : "hasta +" + relicVal("pixel", rogue.pixel) + "%");
       if(rogue.mini) chips.push('<span class="rogue-chip locura">MINI NAVE nv.' + rogue.mini + ' · ' +
         (mini.alive ? '♥' + Math.ceil(mini.hp) + '/' + miniMaxHp() : 'vuelve en ' + Math.max(0, Math.ceil(mini.respawnT)) + 's') +
         (mini.shield > 0 ? ' · escudo x' + mini.shield : '') + '</span>');
@@ -6567,6 +6818,12 @@
           : overchargeCount + '/' + overchargeThreshold()) + '</span>');
       if(rogue.afterimage) chips.push('<span class="rogue-chip locura">AFTERIMAGE nv.' + rogue.afterimage +
         ' · clon ' + Math.round(afterFactor() * 100) + '%</span>');
+      EVOLUTIONS.forEach(function(e){
+        chips.push(e.test()
+          ? '<span class="rogue-chip evo">★ EVOLUCIÓN ' + e.name + " · " + e.desc + "</span>"
+          : '<span class="rogue-chip evo-locked">EVOLUCIÓN ' + e.name +
+            " bloqueada · pide " + e.req + " · traes " + e.have() + "</span>");
+      });
       var syns = activeSynergies().map(function(syn){ return syn.desc; });
       rogueBar.hidden = !chips.length;
       rogueBuild.innerHTML = chips.join("") +
@@ -6750,8 +7007,9 @@
         tone({f:147, to:73, type:"square", d:.6, v:.06, cut:700, at:.18});
         noise({d:.5, f:500, v:.05, q:.6});
       }
-      /* la reliquia de daño ya no infla la vida de los jefes:
-         +15% por nivel contra ellos y ya (veriso 2.1) */
+      /* la vida de los jefes escala con la oleada y ya: sin
+         reliquia de daño, tu daño contra ellos es el de tus
+         locuras y power-ups */
       boss.solo = !!solo;
       enemyCd = 1.4; diveCd = 2.8;
     }
@@ -6898,7 +7156,9 @@
     }
     /* Cada cuadrado se mueve por su lado alrededor de su lugar en la formación */
     function placeInvaders(now){
-      var t = now / 1000;
+      /* la oscilación corre con slowClock: en cámara lenta del
+         ARCHIVO FANTASMA también se mueve despacito */
+      var t = slowClock;
       invaders.forEach(function(inv){
         if(inv.state === "dive" || inv.state === "child") return;
         var fx = ox + inv.gx, fy = oy + inv.gy;
@@ -6921,9 +7181,17 @@
       powerups = []; scorePops = []; lastHudSec = -1; boss = null; bossRush = [];
       megaCooldownUntilWave = 0;
       announcedRosa = false; announcedArcoiris = false; announcedExtra = false;
-      rogue = {speed:0, damage:0, life:0, mini:0, diag:0, nuke:0,
+      rogue = {velocidad:0, dano:0, vida:0,
+               error404:0, estrella:0, corazon:0, flor:0,
+               archivo:0, papel:0, cinta:0, pixel:0,
+               mini:0, diag:0, nuke:0,
                phantom:0, orbital:0, ghost:0, overcharge:0, afterimage:0};
-      maxLives = 5; nukeCharges = 0; nukeCd = 0; diagSide = 1;
+      corazonT = 0; florCount = 0; florBusy = false;
+      archivoCd = 0; slowT = 0; slowClock = 0;
+      papelChain = 0; overdriveCount = 0;
+      miniSatAngle = 0; miniSatCd = 0; miniSatPos = null;
+      fxRings = [];
+      maxLives = 5; nukeCharges = 0; nukeCd = 0; diagSide = 1; miniDiagSide = 1;
       phantomCharges = 0; phantomRechargeT = 0; phantomTempT = 0;
       orbitalAngle = 0; orbitalCds = [0.3, 0.75]; orbitalPos = []; miniOrbitalCd = 0;
       overchargeCount = 0;
@@ -6973,12 +7241,14 @@
     }
 
     /* cadencia combinada: metralleta acumulable (x1.5, x2.0,
-       x2.5…), RAMBO MODE x4, PIERCE THE VEIL 0.5x y la mejora
-       de velocidad se multiplican entre sí, sin que ninguno
-       cancele al otro. Con el rayo activo los power-ups están
-       en pausa: no cuentan. */
+       x2.5…), RAMBO MODE x4 y PIERCE THE VEIL 0.5x se
+       multiplican entre sí, sin que ninguno cancele al otro.
+       Con el rayo activo los power-ups están en pausa: no
+       cuentan. */
     function fireInterval(){
-      return .19 / powerFireRateMult();
+      /* power-ups × VELOCIDAD (+2%/nivel) × CORAZÓN DE ISOFOBIA */
+      return .19 / (powerFireRateMult() *
+        (1 + .02 * rogue.velocidad) * corazonFireMult());
     }
     function bulletCap(){
       var cap = 4;
@@ -6987,10 +7257,10 @@
          y el x4 no se sentía de verdad */
       cap = Math.max(cap, Math.ceil(5 * powerFireRateMult()) - 1);
       if(doubleOn()) cap = Math.max(cap, 10);
-      if(rogue.diag > 0) cap += synSpeedDiag() ? 2 : 1;
-      if(mini.alive) cap += 2;
+      if(rogue.diag > 0) cap += 1;
+      if(mini.alive) cap += synMiniDiag() ? 3 : 2;
       if(rogue.orbital > 0) cap += synDiagOrbital() ? 6 : 4;
-      if(rogue.afterimage > 0) cap += 2;
+      if(rogue.afterimage > 0) cap += synDiagAfter() ? 3 : 2;
       return cap;
     }
     function addBullet(x, y, vx, vy, dmg, kind, opts){
@@ -7000,36 +7270,44 @@
          y el clon) atraviesan enemigos extra según el nivel; con
          PIERCE THE VEIL activo la perforación es total, como antes. */
       opts = opts || {};
-      var ghosty = !kind || kind === "diag" || kind === "after";
-      bullets.push({x:x, y:y, vx:vx, vy:vy, dmg:dmg, pierce:pierceOn(),
-        ghostLeft: ghosty ? ghostAllowance() : 0,
-        electric:!!opts.electric, small:!!opts.small,
-        diag:kind === "diag", mini:kind === "mini",
+      /* GHOST BULLETS aplica a tu disparo, el diagonal y el clon;
+         con la sinergia orbital+ghost también a los satélites, y
+         con ghost+overcharge el eléctrico atraviesa a TODOS */
+      var ghosty = !kind || kind === "diag" || kind === "after" ||
+        (kind === "orbital" && synOrbitalGhost());
+      var ghostLeft = ghosty ? ghostAllowance() : 0;
+      if(opts.electric && synGhostOvercharge()) ghostLeft = 99;
+      /* AFTERLIFE: los proyectiles del clon atraviesan enemigos */
+      if(kind === "after" && evoAfterlife()) ghostLeft = 99;
+      bullets.push({x:x, y:y, vx:vx, vy:vy,
+        dmg:dmg * damageMult(), /* stat de daño + ÚLTIMO PIXEL */
+        pierce:pierceOn(),
+        ghostLeft: ghostLeft, kind:kind || "main",
+        electric:!!opts.electric, small:!!opts.small, big:!!opts.big,
+        diag:kind === "diag" || !!opts.diag, mini:kind === "mini",
         orbital:kind === "orbital", after:kind === "after", hits:{}});
     }
-    function shootDiag(){
+    function shootDiag(electric){
       /* doble disparo diagonal permanente (locura): el segundo
-         disparo va diagonal, alternando lado; con la sinergia de
-         velocidad sale por AMBOS lados y más abierto: cobertura */
+         disparo va diagonal, alternando lado. Con la sinergia
+         diagonal+overcharge, cuando el disparo principal sale
+         eléctrico el diagonal también sale eléctrico. */
       if(rogue.diag <= 0) return;
-      var dmg = damageMult() * diagFactor();
-      if(synSpeedDiag()){
-        addBullet(player.x - 16, player.y - 24, -245, -495, dmg, "diag");
-        addBullet(player.x + 16, player.y - 24, 245, -495, dmg, "diag");
-      }else{
-        addBullet(player.x + diagSide * 16, player.y - 24, diagSide * 205, -505, dmg, "diag");
-        diagSide *= -1;
-      }
+      var zap = !!(electric && synDiagOvercharge());
+      var dmg = diagFactor() * (zap ? overchargeFactor() : 1);
+      addBullet(player.x + diagSide * 16, player.y - 24, diagSide * 205, -505,
+                dmg, "diag", {electric:zap});
+      diagSide *= -1;
     }
     function shoot(diagOnly){
       var electric = false;
       if(!diagOnly){
-        /* OVERCHARGE: cada 15 disparos normales (12 con velocidad)
-           el siguiente proyectil sale eléctrico al 250% */
+        /* OVERCHARGE: cada 15 disparos normales el siguiente
+           proyectil sale eléctrico al 250% */
         if(rogue.overcharge > 0 && overchargeCount >= overchargeThreshold()){
           electric = true; overchargeCount = 0;
         }
-        var dmg = damageMult() * (electric ? overchargeFactor() : 1);
+        var dmg = electric ? overchargeFactor() : 1;
         if(doubleOn()){ /* disparo doble: diagonal pa' los dos lados */
           addBullet(player.x - 14, player.y - 26, -185, -505, dmg, null, {electric:electric});
           addBullet(player.x + 14, player.y - 26, 185, -505, dmg, null, {electric:electric});
@@ -7040,10 +7318,24 @@
           overchargeCount++;
           if(overchargeCount === overchargeThreshold()) hud();
         }
-        /* AFTERIMAGE: el clon repetirá este disparo con retraso */
+        /* OVERDRIVE: cada 10 disparos, un proyectil eléctrico
+           enorme además del disparo normal */
+        if(evoOverdrive()){
+          overdriveCount++;
+          if(overdriveCount >= 10){
+            overdriveCount = 0;
+            addBullet(player.x, player.y - 40, 0, -520, 4, null,
+                      {electric:true, big:true});
+            burst(player.x, player.y - 40, "#ffd21e", 18);
+            popText(player.x, player.y - 64, "OVERDRIVE", "#ffd21e", 16);
+            tone({f:196, to:1568, type:"sawtooth", d:.22, v:.07, cut:3600});
+          }
+        }
+        /* AFTERIMAGE: el clon repetirá este disparo con retraso
+           (diagSide es el lado que shootDiag está por usar) */
         if(rogue.afterimage > 0)
           afterShots.push({at:gameTime + afterDelay(), electric:electric,
-                           double:doubleOn()});
+                           double:doubleOn(), diagSide:diagSide});
         if(ramboOn())
           burst(player.x, player.y - 36, "#ff2e3f", 3);
         if(electric){
@@ -7052,7 +7344,7 @@
           noise({d:.09, f:4200, ftype:"highpass", v:.04});
         }
       }
-      shootDiag(); /* la locura diagonal se suma, no reemplaza */
+      shootDiag(electric); /* la locura diagonal se suma, no reemplaza */
       shots++;
       if(pierceOn()) /* disparo pesado, más grave: va a 0.5x */
         tone({f:340 + (shots % 3)*60, to:85, type:"sawtooth", d:.16, v:.06, cut:1600});
@@ -7387,8 +7679,9 @@
        suben por nivel) y si la principal es destruida se
        convierte en tu nave de reserva: vuelves con 1 vida. Si la
        tumban a ella, regresa sola tras unos segundos (más rápido
-       con la sinergia de vida, que además le da +2 de vida y
-       regeneración). */
+       con la sinergia mini+phantom, que además le da +2 de vida
+       y regeneración; con mini+diagonal también dispara en
+       diagonal). */
     function spawnMini(heal){
       mini.alive = true;
       mini.hp = heal ? miniMaxHp() : Math.max(mini.hp, 1);
@@ -7415,7 +7708,7 @@
       tone({f:640, to:240, type:"square", d:.12, v:.05, cut:2000});
       if(mini.hp <= 0){
         mini.alive = false; mini.hp = 0;
-        mini.respawnT = synLifeMini() ? 8 : 15;
+        mini.respawnT = synMiniPhantom() ? 8 : 15;
         burst(mini.x, mini.y, "#ff2e3f", 30);
         burst(mini.x, mini.y, "#54e0ff", 20);
         sfxGlitch();
@@ -7425,7 +7718,7 @@
     function tryReserve(){
       if(!mini.alive) return false;
       mini.alive = false; mini.hp = 0;
-      mini.respawnT = synLifeMini() ? 10 : 20;
+      mini.respawnT = synMiniPhantom() ? 10 : 20;
       lives = 1; combo = 0; player.invuln = 3;
       ebullets = [];
       burst(player.x, player.y, "#ff6ec7", 34);
@@ -7457,7 +7750,7 @@
       mini.x += (tx - mini.x) * Math.min(1, dt * 7);
       mini.y += (ty - mini.y) * Math.min(1, dt * 9);
       if(mini.invuln > 0) mini.invuln -= dt;
-      if(synLifeMini() && mini.hp < miniMaxHp()){
+      if(synMiniPhantom() && mini.hp < miniMaxHp()){
         mini.regenT += dt;
         if(mini.regenT >= 12){
           mini.regenT = 0; mini.hp = Math.min(miniMaxHp(), mini.hp + 1);
@@ -7468,9 +7761,33 @@
       mini.fireCd -= dt;
       if(keys.fire && mini.fireCd <= 0 && bullets.length < bulletCap() + 2){
         addBullet(mini.x, mini.y - 20, 0, -545, miniDamage(), "mini");
-        mini.fireCd = .36 / powerFireRateMult();
+        /* sinergia mini nave + diagonal: la mini también suelta
+           su disparo diagonal, alternando lado como tú */
+        if(synMiniDiag()){
+          addBullet(mini.x + miniDiagSide * 12, mini.y - 16,
+                    miniDiagSide * 195, -500,
+                    miniDamage() * diagFactor(), "diag");
+          miniDiagSide *= -1;
+        }
+        mini.fireCd = (rogue.mini >= 3 ? .28 : .36) / powerFireRateMult();
         tone({f:980 + (shots % 3) * 90, to:320, type:"square", d:.05, v:.02, cut:3000});
       }
+      /* MINI ARMADA: la mini nave trae su propio satélite que
+         la orbita y dispara solo al enemigo más cercano */
+      if(evoMiniArmada()){
+        miniSatAngle += dt * 3.1;
+        miniSatPos = {x:mini.x + Math.cos(miniSatAngle) * 40,
+                      y:mini.y - 4 + Math.sin(miniSatAngle) * 28};
+        miniSatCd -= dt;
+        if(miniSatCd <= 0){
+          var satTgt = nearestTarget(miniSatPos.x, miniSatPos.y);
+          if(satTgt){
+            miniSatCd = .95;
+            fireOrbitalBullet(miniSatPos.x, miniSatPos.y, satTgt,
+                              orbitalDamage() * .8, true);
+          }else miniSatCd = .2;
+        }
+      }else miniSatPos = null;
       /* sinergia mini nave + ORBITAL CHAOS: la mini gana un
          disparo orbital propio que apunta solo */
       if(synMiniOrbital()){
@@ -7523,7 +7840,7 @@
         if(orbitalCds[i] > 0) return;
         var tgt = nearestTarget(sat.x, sat.y);
         if(!tgt){ orbitalCds[i] = .18; return; }
-        orbitalCds[i] = .88;
+        orbitalCds[i] = rogue.orbital >= 3 ? .7 : .88;
         if(synDiagOrbital()){
           /* sinergia con doble disparo: dos proyectiles más
              chiquitos en abanico, en vez de uno */
@@ -7554,7 +7871,7 @@
       while(afterShots.length && afterShots[0].at <= gameTime){
         var ev = afterShots.shift();
         if(!afterPos) continue;
-        var dmg = damageMult() * afterFactor() *
+        var dmg = afterFactor() *
           (ev.electric ? overchargeFactor() : 1);
         if(ev.double){
           addBullet(afterPos.x - 14, afterPos.y - 26, -185, -505, dmg, "after",
@@ -7565,6 +7882,23 @@
           addBullet(afterPos.x, afterPos.y - 34, 0, -560, dmg, "after",
                     {electric:ev.electric});
         }
+        /* sinergia AFTERIMAGE + MINI NAVE: el clon también
+           reproduce el disparo de la mini nave, a su lado */
+        if(synAfterMini() && mini.alive){
+          addBullet(afterPos.x + mini.side * 58, afterPos.y - 4,
+                    0, -545, miniDamage() * afterFactor(), "after");
+        }
+        /* sinergia diagonal + AFTERIMAGE: el clon también repite
+           tu disparo diagonal, del mismo lado que salió el tuyo */
+        if(synDiagAfter()){
+          var side = ev.diagSide || 1;
+          var zap = !!(ev.electric && synDiagOvercharge());
+          addBullet(afterPos.x + side * 16, afterPos.y - 24,
+                    side * 205, -505,
+                    afterFactor() * diagFactor() *
+                      (zap ? overchargeFactor() : 1),
+                    "after", {electric:zap, diag:true});
+        }
       }
     }
 
@@ -7574,7 +7908,8 @@
        sigues disparando); sin cargas, ESPACIO dispara como
        siempre, y ↑ / W / ¡FUEGO! disparan siempre. Limpia todos
        los enemigos de la pantalla y a los jefes les hace daño
-       de explosión (por eso la sinergia daño+NUKE lo sube). */
+       de explosión (la sinergia NUKE+overcharge lo sube +50% y
+       deja OVERCHARGE cargado). */
     function activateNuke(manual){
       if(!running || choosing || over) return;
       if(nukeCharges <= 0){
@@ -7600,6 +7935,9 @@
       nukeCharges--; nukeCd = 1; nukeFxAt = performance.now();
       /* sinergia NUKE + PHANTOM SHIELD: escudo temporal de 3s */
       if(synNukePhantom()) phantomTempT = Math.max(phantomTempT, 3);
+      /* sinergia NUKE + OVERCHARGE: tu siguiente disparo sale
+         eléctrico, ya cargado por la explosión */
+      if(synNukeOvercharge()) overchargeCount = overchargeThreshold();
       ebullets = [];
       noise({d:.9, f:180, v:.16, q:.5});
       tone({f:160, to:32, type:"sawtooth", d:.9, v:.14, cut:700});
@@ -7618,7 +7956,7 @@
       }
       say("<b>¡NUKE!</b> " + (cleared ? "Pantalla limpia: <b>" + cleared + " cubitos</b> explotaron. " : "") +
           (bossDmg ? "La explosión le hizo <b>" + bossDmg + " de daño</b> al jefe" +
-            (synDamageNuke() ? " (sinergia daño+NUKE activa)" : "") + ". " : "") +
+            (synNukeOvercharge() ? " (sinergia NUKE+OVERCHARGE activa)" : "") + ". " : "") +
           "Te quedan <b>" + nukeCharges + (nukeCharges === 1 ? " carga" : " cargas") + "</b>.");
       hud();
       draw(performance.now());
@@ -7629,33 +7967,120 @@
        Al limpiar una oleada par (2, 4, 6…; también la 10 o la
        20, aunque ahí el jefe te haya robado primero) el juego se
        pausa por completo (los relojes de power-ups también) y
-       hay que elegir 1 de 2 mejoras al azar, de categorías
-       distintas, antes de seguir. Los jefes ya no dan reliquia:
+       hay que elegir 1 de 2 locuras distintas al azar antes de
+       seguir. Los jefes ya no dan reliquia:
        al caer te bajan reliquias al azar (ver stealRelics). */
+    /* Categorías y rarezas (veriso 2.7): stats comunes nv.5,
+       reliquias raras nv.5 y locuras raras nv.3. Una tarjeta
+       que activaría sinergia se presenta ÉPICA y una que
+       desbloquearía evolución, LEGENDARIA (ver cardRarity). */
     var ROGUE_DEFS = {
-      speed:  {cat:"Velocidad", color:"#4da3ff", name:"Velocidad"},
-      damage: {cat:"Daño", color:"#ff2e3f", name:"Daño"},
-      life:   {cat:"Vida", color:"#54e0ff", name:"Vida"},
-      mini:   {cat:"Locuras", color:"#ff6ec7", name:"Mini nave", locura:true},
-      diag:   {cat:"Locuras", color:"#b26bff", name:"Doble disparo diagonal", locura:true},
-      nuke:   {cat:"Locuras", color:"#ffd21e", name:"NUKE", locura:true},
-      phantom:{cat:"Locuras", color:"#b8f7ff", name:"PHANTOM SHIELD", locura:true},
-      orbital:{cat:"Locuras", color:"#ffd21e", name:"ORBITAL CHAOS", locura:true},
-      ghost:  {cat:"Locuras", color:"#e9d5ff", name:"GHOST BULLETS", locura:true},
-      overcharge:{cat:"Locuras", color:"#54e0ff", name:"OVERCHARGE", locura:true},
-      afterimage:{cat:"Locuras", color:"#ff6ec7", name:"AFTERIMAGE", locura:true}
+      velocidad:{cat:"Stats", rarity:"comun", max:5, icon:"»",
+        color:"#54e0ff", name:"Velocidad"},
+      dano:   {cat:"Stats", rarity:"comun", max:5, icon:"✦",
+        color:"#ff2e3f", name:"Daño"},
+      vida:   {cat:"Stats", rarity:"comun", max:5, icon:"♥",
+        color:"#54e0ff", name:"Vida"},
+      error404:{cat:"Reliquias", rarity:"rara", max:5, icon:"404",
+        color:"#b8f7ff", name:"ERROR 404"},
+      estrella:{cat:"Reliquias", rarity:"rara", max:5, icon:"★",
+        color:"#ffd21e", name:"ESTRELLA MUERTA"},
+      corazon:{cat:"Reliquias", rarity:"rara", max:5, icon:"♥",
+        color:"#ff2e3f", name:"CORAZÓN DE ISOFOBIA"},
+      flor:   {cat:"Reliquias", rarity:"rara", max:5, icon:"✿",
+        color:"#ff6ec7", name:"FLOR AUTISTA"},
+      archivo:{cat:"Reliquias", rarity:"rara", max:5, icon:"≋",
+        color:"#54e0ff", name:"ARCHIVO FANTASMA"},
+      papel:  {cat:"Reliquias", rarity:"rara", max:5, icon:"▦",
+        color:"#f4fff8", name:"PAPEL CARBÓN"},
+      cinta:  {cat:"Reliquias", rarity:"rara", max:5, icon:"✚",
+        color:"#37ff9a", name:"CINTA DE EMERGENCIA"},
+      pixel:  {cat:"Reliquias", rarity:"rara", max:5, icon:"▪",
+        color:"#b26bff", name:"ÚLTIMO PIXEL"},
+      mini:   {cat:"Locuras", rarity:"rara", max:3, icon:"▲",
+        color:"#ff6ec7", name:"Mini nave", locura:true},
+      diag:   {cat:"Locuras", rarity:"rara", max:3, icon:"↗",
+        color:"#b26bff", name:"Doble disparo diagonal", locura:true},
+      nuke:   {cat:"Locuras", rarity:"rara", max:3, icon:"☢",
+        color:"#ffd21e", name:"NUKE", locura:true},
+      phantom:{cat:"Locuras", rarity:"rara", max:3, icon:"◐",
+        color:"#b8f7ff", name:"PHANTOM SHIELD", locura:true},
+      orbital:{cat:"Locuras", rarity:"rara", max:3, icon:"◎",
+        color:"#ffd21e", name:"ORBITAL CHAOS", locura:true},
+      ghost:  {cat:"Locuras", rarity:"rara", max:3, icon:"≫",
+        color:"#e9d5ff", name:"GHOST BULLETS", locura:true},
+      overcharge:{cat:"Locuras", rarity:"rara", max:3, icon:"⚡",
+        color:"#54e0ff", name:"OVERCHARGE", locura:true},
+      afterimage:{cat:"Locuras", rarity:"rara", max:3, icon:"◍",
+        color:"#ff6ec7", name:"AFTERIMAGE", locura:true},
+      /* respaldo si ya traes todo al máximo: siempre hay 2 opciones */
+      curacion:{cat:"Stats", rarity:"comun", max:99, icon:"✚",
+        color:"#37ff9a", name:"Corazón extra"}
     };
+    function lvlOf(id){ return rogue[id] || 0; }
+    function maxOf(id){ return ROGUE_DEFS[id].max; }
+    /* ¿elegir esto (al nivel destino) activaría sinergia o
+       desbloquearía evolución? Pa la rareza y el aviso */
+    function wouldActivate(id, target){
+      var before = rogue[id];
+      rogue[id] = target;
+      var syns = SYNERGIES.filter(function(syn){
+        return (syn.a === id || syn.b === id) && syn.test();
+      });
+      var evos = EVOLUTIONS.filter(function(e){ return e.test(); });
+      rogue[id] = before;
+      var synBefore = SYNERGIES.filter(function(syn){
+        return (syn.a === id || syn.b === id) && syn.test();
+      }).length;
+      var evoBefore = EVOLUTIONS.filter(function(e){
+        return e.test();
+      }).length;
+      return {syn: syns.length > synBefore, evo: evos.length > evoBefore,
+              evos: evos};
+    }
+    function cardRarity(id, target){
+      var act = wouldActivate(id, target);
+      if(act.evo) return "legendaria";
+      if(act.syn) return "epica";
+      return ROGUE_DEFS[id].rarity;
+    }
+    /* descripción de stats y reliquias: números del nivel que
+       sigue, directo de RELIC_TABLES */
+    function relicDesc(id, target){
+      var cur = lvlOf(id), next = target || cur + 1;
+      if(id === "velocidad") return "Disparas <b>más rápido</b>: cadencia <b>+" +
+        (2 * cur) + "% → +" + (2 * next) + "%</b> permanente (+2% por nivel)." +
+        (next === 3 ? " En nv.3, con OVERCHARGE nv.3, desbloquea la evolución <b>OVERDRIVE</b>." : "");
+      if(id === "dano") return "<b>+15% de daño</b> por nivel contra jefes y enemigos (<b>+" +
+        (15 * cur) + "% → +" + (15 * next) + "%</b>). " +
+        (next >= 2 ? "Tu disparo principal tumba de un golpe a los enemigos de <b>" +
+          next + " de vida</b> o menos." : "Desde nv.2 tu disparo principal tumba de un golpe a los que aguantan 2.");
+      if(id === "vida") return "<b>+1 corazón máximo</b> permanente (máximo " +
+        maxLives + " → " + (maxLives + (next - cur)) + ") y te lo llena al elegirla.";
+      if(id === "curacion") return lives < maxLives
+        ? "Recuperas <b>1 corazón</b> ahorita mismo. Ya traes todo lo demás al máximo, máquina."
+        : "Traes los corazones llenos y todo al máximo: te llevas <b>+250 criddpoints</b>.";
+      if(id === "error404") return "Probabilidad de que un impacto <b>simplemente no exista</b>: <b>" +
+        relicVal("error404", cur) + "% → " + relicVal("error404", next) + "%</b> de evitar el golpe completo.";
+      if(id === "estrella") return "Con <b>2 corazones o menos</b>, tu puntuación sube <b>+" +
+        relicVal("estrella", cur) + "% → +" + relicVal("estrella", next) + "%</b>. Morir da puntos, jajaa.";
+      if(id === "corazon") return "Recibir daño te acelera el disparo: <b>+" +
+        relicVal("corazonPct", next) + "% de cadencia durante " +
+        relicVal("corazonDur", next) + " segundos</b> cada que te peguen.";
+      if(id === "flor") return "Cada <b>" + relicVal("flor", next) +
+        " bajas</b> florece una <b>explosión</b> en el último enemigo que tumbaste y daña a los cercanos.";
+      if(id === "archivo") return "Cada <b>" + relicVal("archivo", next) +
+        " segundos</b>, todos los enemigos en pantalla se mueven en <b>cámara lenta</b> por 2.5 segundos. Sus bolitas siguen a su velocidad normal.";
+      if(id === "papel") return "Bajas seguidas sin que te peguen suben tu <b>multiplicador de puntos</b> hasta <b>x" +
+        relicVal("papel", next) + "</b> (se llena en 30 bajas). Recibir daño reinicia la cadena.";
+      if(id === "cinta") return "Al derrotar a un jefe, <b>" +
+        relicVal("cinta", next) + "%</b> de probabilidad de recuperar <b>un corazón extra</b>, sin pasar tu máximo de " + maxLives + ".";
+      if(id === "pixel") return "Entre menos enemigos queden, más daño haces: hasta <b>+" +
+        relicVal("pixel", next) + "%</b> cuando queda <b>un solo enemigo</b>. Contra jefes da un bono parcial.";
+      return "";
+    }
     function rogueDesc(id){
-      if(id === "speed") return "Velocidad de disparo <b>+2% permanente</b>. Ahora vas en +" +
-        (rogue.speed * 2) + "% y pasarías a <b>+" + ((rogue.speed + 1) * 2) + "%</b>.";
-      if(id === "damage") return "Daño <b>+15% permanente por nivel</b> contra jefes y enemigos, y ya <b>no sube la vida de los jefes</b>. " +
-        "Daño: +" + (rogue.damage * 15) + "% → <b>+" + ((rogue.damage + 1) * 15) + "%</b>. " +
-        (rogue.damage + 1 >= 2
-          ? "Y contra enemigos tu nivel manda: con <b>nv." + (rogue.damage + 1) + "</b> los que aguantaban <b>" + (rogue.damage + 1) + " golpes</b> caen de <b>1</b>. "
-          : "Y desde <b>nv.2</b>, los enemigos que aguantaban 2 golpes caen de 1 (nv.3 tumba de 1 a los de 3, y así). ") +
-        "El escudo del ARMORED sigue contando impactos.";
-      if(id === "life") return "Un <b>corazoncito extra permanente</b>: +1 de vida máxima y te curas 1 ahora mismo. " +
-        "Vidas: " + lives + " → <b>" + (lives + 1) + "</b> (máx " + (maxLives + 1) + ").";
+      if(!ROGUE_DEFS[id].locura) return relicDesc(id);
       if(id === "mini") return rogue.mini === 0
         ? "Una <b>mini nave auxiliar</b> que vuela a tu lado y dispara contigo. Si la principal es destruida, " +
           "ella se convierte en tu <b>nave de reserva</b> y vuelves con 1 vida. " +
@@ -7663,17 +8088,17 @@
         : "La mini nave sube a nivel " + (rogue.mini + 1) + ": más vida, más daño y se repara al completo. " +
           "Sigue siendo tu nave de reserva.";
       if(id === "diag") return rogue.diag === 0
-        ? "<b>Doble disparo diagonal permanente</b>: un segundo disparo diagonal que arranca haciendo " +
-          "<b>50% de daño</b> y gana +2 puntos por cada nivel extra de esta mejora."
+        ? "<b>Doble disparo diagonal permanente</b>: un segundo disparo diagonal al <b>50% de daño</b> " +
+          "(65% en nv.2, 80% en nv.3)."
         : "El disparo diagonal permanente pasa de <b>" + Math.round(diagFactor() * 100) + "%</b> a <b>" +
-          Math.min(100, Math.round(diagFactor() * 100) + 2) + "%</b> de daño (+2 puntos por nivel).";
+          (rogue.diag === 1 ? 65 : 80) + "%</b> de daño.";
       if(id === "phantom") return rogue.phantom === 0
         ? "Un <b>escudo fantasma</b> que bloquea <b>1 impacto</b> completo y te da " +
           "<b>2 segundos de invulnerabilidad</b> al activarse. Se recarga cada <b>" +
           phantomRechargeSecs() + " segundos</b>."
         : "PHANTOM SHIELD sube a nivel " + (rogue.phantom + 1) + ": guardas <b>" +
-          (rogue.phantom + 1) + " cargas</b> listas, cada una bloquea 1 impacto y " +
-          "recarga en " + phantomRechargeSecs() + " segundos.";
+          (rogue.phantom + 1) + " cargas</b> listas, cada una bloquea 1 impacto" +
+          (rogue.phantom === 2 ? " y en nv.3 la recarga baja 5 segundos" : "") + ".";
       if(id === "orbital") return rogue.orbital === 0
         ? "<b>Dos navecitas orbitan</b> alrededor de ti y disparan solas al enemigo " +
           "más cercano. Cada nivel extra sube su daño <b>+15%</b>."
@@ -7685,100 +8110,80 @@
         : "GHOST BULLETS sube a nivel " + (rogue.ghost + 1) + ": tus balas atraviesan " +
           "<b>" + (ghostAllowance() + 1) + " enemigos extra</b> antes de gastarse.";
       if(id === "overcharge") return rogue.overcharge === 0
-        ? "Cada <b>" + overchargeThreshold() + " disparos normales</b>, el siguiente " +
-          "proyectil sale <b>eléctrico</b> e inflige <b>250% del daño</b> normal."
+        ? "Cada <b>15 disparos normales</b>, el siguiente proyectil sale <b>eléctrico</b> " +
+          "e inflige <b>250% del daño</b> normal. Al subir: cada 14 y luego cada 12, hasta 300%."
         : "OVERCHARGE sube a nivel " + (rogue.overcharge + 1) + ": el proyectil " +
           "eléctrico pasa a <b>" + Math.round((overchargeFactor() + .25) * 100) +
-          "% de daño</b> cada " + overchargeThreshold() + " disparos.";
+          "% de daño</b> cada <b>" + (rogue.overcharge === 1 ? 14 : 12) + " disparos</b>." +
+          (rogue.overcharge === 2 ? " Con VELOCIDAD nv.3 desbloquea <b>OVERDRIVE</b>." : "");
       if(id === "afterimage") return rogue.afterimage === 0
-        ? "Un <b>clon fantasma</b> de tu nave repite tus movimientos con <b>" +
-          afterDelay() + " segundos de retraso</b> y dispara contigo al <b>" +
-          Math.round(afterFactor() * 100) + "% de daño</b>."
-        : "AFTERIMAGE sube a nivel " + (rogue.afterimage + 1) + ": el clon pasa a " +
-          "<b>" + Math.min(85, Math.round(afterFactor() * 100) + 5) + "% de daño</b>.";
-      var nd = rogue.nuke > 0 ? nukeDamage()
-        : Math.round((40 + wave * 4) * damageMult() * (rogue.damage > 0 ? 1 + .20 * rogue.damage : 1));
-      return "<b>NUKE ×1 carga</b> (tendrías " + (nukeCharges + 1) + "). Limpia <b>todos los enemigos</b> de la " +
+        ? "Un <b>clon fantasma</b> de tu nave repite tus movimientos con <b>0.5 segundos " +
+          "de retraso</b> y dispara contigo al <b>40% de daño</b>. Al subir: menos retraso, más daño."
+        : "AFTERIMAGE sube a nivel " + (rogue.afterimage + 1) + ": el clon pasa a <b>" +
+          (rogue.afterimage === 1 ? "55% de daño con 0.45s de retraso" :
+           "70% de daño con 0.4s de retraso") + "." +
+          (rogue.afterimage === 2 ? " Con GHOST BULLETS desbloquea <b>AFTERLIFE</b>." : "");
+      /* si traes OVERCHARGE, elegir NUKE activa la sinergia y la
+         explosión ya nace con el +50% */
+      var gain = rogue.nuke + 1; /* nv.1 da 1 carga, nv.2 da 2, nv.3 da 3 */
+      var nd = Math.round((40 + wave * 4) * (1 + .25 * rogue.nuke) *
+        (rogue.overcharge > 0 ? 1.5 : 1));
+      return "<b>NUKE +" + gain + (gain === 1 ? " carga" : " cargas") +
+        "</b> (tendrías " + (nukeCharges + gain) + "). Limpia <b>todos los enemigos</b> de la " +
         "pantalla y a los jefes les hace <b>" + nd + " de daño</b> de explosión. Se activa con " +
         "<b>ESPACIO</b> o con el botón NUKE (con cargas, ESPACIO es NUKE; dispara con ↑, W o ¡FUEGO!).";
     }
     function rogueSynergyNote(id){
-      if(id === "speed" && rogue.diag > 0 && rogue.speed === 0)
-        return "SINERGIA con tu doble disparo diagonal: saldrá por ambos lados, más cobertura de proyectiles.";
-      if(id === "diag" && rogue.speed > 0 && rogue.diag === 0)
-        return "SINERGIA con tu velocidad: el disparo diagonal saldrá por ambos lados, más cobertura.";
-      if(id === "damage" && rogue.nuke > 0 && rogue.damage === 0)
-        return "SINERGIA con tu NUKE: la explosión hará todavía más daño.";
-      if(id === "nuke" && rogue.damage > 0 && rogue.nuke === 0)
-        return "SINERGIA con tu daño: la explosión hará más daño (" +
-          Math.round((40 + wave * 4) * damageMult() * (1 + .20 * rogue.damage)) + " a jefes).";
-      if(id === "life" && rogue.mini > 0 && rogue.life === 0)
-        return "SINERGIA con tu mini nave: +2 de vida, regeneración y regresa más rápido.";
-      if(id === "mini" && rogue.life > 0 && rogue.mini === 0)
-        return "SINERGIA con tu vida extra: la mini nave nace reforzada (+2 de vida y regeneración).";
-      if(id === "overcharge" && rogue.speed > 0 && rogue.overcharge === 0)
-        return "SINERGIA con tu velocidad: OVERCHARGE se activa cada 12 disparos en vez de 15.";
-      if(id === "speed" && rogue.overcharge > 0 && rogue.speed === 0)
-        return "SINERGIA con tu OVERCHARGE: se activará cada 12 disparos en vez de 15.";
-      if(id === "ghost" && rogue.diag > 0 && rogue.ghost === 0)
-        return "SINERGIA con tu doble disparo: ambos proyectiles atraviesan hasta 3 enemigos adicionales.";
-      if(id === "diag" && rogue.ghost > 0 && rogue.diag === 0)
-        return "SINERGIA con tus GHOST BULLETS: tus proyectiles atravesarán hasta 3 enemigos adicionales.";
-      if(id === "orbital" && rogue.mini > 0 && rogue.orbital === 0)
-        return "SINERGIA con tu mini nave: ella gana un disparo orbital adicional.";
-      if(id === "mini" && rogue.orbital > 0 && rogue.mini === 0)
-        return "SINERGIA con tu ORBITAL CHAOS: la mini nave gana un disparo orbital adicional.";
-      if(id === "phantom" && rogue.nuke > 0 && rogue.phantom === 0)
-        return "SINERGIA con tu NUKE: usarla activa un escudo temporal de 3 segundos.";
-      if(id === "nuke" && rogue.phantom > 0 && rogue.nuke === 0)
-        return "SINERGIA con tu PHANTOM SHIELD: la NUKE activará un escudo temporal de 3 segundos.";
-      if(id === "afterimage" && rogue.damage > 0 && rogue.afterimage === 0)
-        return "SINERGIA con tu daño: el clon hace 60% de daño en vez de 40%.";
-      if(id === "damage" && rogue.afterimage > 0 && rogue.damage === 0)
-        return "SINERGIA con tu AFTERIMAGE: el clon sube de 40% a 60% de daño.";
-      if(id === "afterimage" && rogue.speed > 0 && rogue.afterimage === 0)
-        return "SINERGIA con tu velocidad: el retraso del clon baja a 0.25 segundos.";
-      if(id === "speed" && rogue.afterimage > 0 && rogue.speed === 0)
-        return "SINERGIA con tu AFTERIMAGE: el retraso del clon baja a 0.25 segundos.";
-      if(id === "phantom" && rogue.life > 0 && rogue.phantom === 0)
-        return "SINERGIA con tu vida: PHANTOM SHIELD recarga en 20 segundos en vez de 25.";
-      if(id === "life" && rogue.phantom > 0 && rogue.life === 0)
-        return "SINERGIA con tu PHANTOM SHIELD: su recarga baja a 20 segundos.";
-      if(id === "orbital" && rogue.diag > 0 && rogue.orbital === 0)
-        return "SINERGIA con tu doble disparo: los satélites disparan dos proyectiles más pequeños.";
-      if(id === "diag" && rogue.orbital > 0 && rogue.diag === 0)
-        return "SINERGIA con tu ORBITAL CHAOS: los satélites dispararán dos proyectiles más pequeños.";
-      return "";
+      /* avisa TODAS las sinergias que esta elección activaría:
+         solo cuando la mejora es nueva y ya traes a su pareja */
+      if(lvlOf(id) > 0) return "";
+      return SYNERGIES.filter(function(syn){
+        return (syn.a === id && lvlOf(syn.b) > 0) ||
+               (syn.b === id && lvlOf(syn.a) > 0);
+      }).map(function(syn){ return syn.note; }).join(" ");
     }
     function rollRewardChoices(){
-      var cats = ["speed", "damage", "life", "locura"];
-      for(var i = cats.length - 1; i > 0; i--){
-        var j = Math.floor(Math.random() * (i + 1)), t = cats[i]; cats[i] = cats[j]; cats[j] = t;
-      }
-      return cats.slice(0, 2).map(function(c){
-        if(c !== "locura") return c;
-        var locuras = ["mini", "diag", "nuke", "phantom", "orbital",
-                       "ghost", "overcharge", "afterimage"];
-        return locuras[Math.floor(Math.random() * locuras.length)];
+      /* 2 opciones distintas, siempre. Pesos por rareza: las
+         stats comunes salen más seguido que reliquias/locuras
+         raras; lo que ya traes pesa un poco más (pa armar la
+         build por niveles) y lo que activaría sinergia o
+         desbloquearía evolución pesa el triple, pa que las
+         combinaciones sí se puedan construir. Lo que ya va al
+         máximo (reliquias nv.5, locuras nv.3) ya no sale. */
+      var pool = Object.keys(ROGUE_DEFS).filter(function(id){
+        return id !== "curacion" && lvlOf(id) < maxOf(id);
       });
+      var picks = [];
+      while(picks.length < 2 && pool.length){
+        var weights = pool.map(function(id){
+          var w = ROGUE_DEFS[id].rarity === "comun" ? 3 : 2;
+          if(lvlOf(id) > 0) w *= 1.6;
+          var act = wouldActivate(id, lvlOf(id) + 1);
+          if(act.syn || act.evo) w *= 3;
+          return w;
+        });
+        var total = weights.reduce(function(a, b){ return a + b; }, 0);
+        var roll = Math.random() * total, idx = 0;
+        while(idx < pool.length - 1 && roll > weights[idx]){
+          roll -= weights[idx]; idx++;
+        }
+        picks.push(pool[idx]);
+        pool.splice(idx, 1);
+      }
+      while(picks.length < 2) picks.push("curacion");
+      return picks;
     }
     /* descripción cortita cuando la reliquia va directo a un
        nivel (las 3 a nv.3 de antes de MEGA ISOFOBIA): los
        números son los del nivel destino, no los de +1 */
     function rogueDescTarget(id, target){
+      if(!ROGUE_DEFS[id].locura)
+        return relicDesc(id, target) + " <b>Directo a nv." + target + ".</b>";
       var gain = target - rogue[id];
-      if(id === "speed") return "Velocidad de disparo <b>+" +
-        (target * 2) + "% permanente</b> en total, directo a nv." + target + ".";
-      if(id === "damage") return "Daño <b>+" + (target * 15) +
-        "% permanente</b> contra jefes y enemigos, y con nv." + target +
-        " los que aguantaban <b>" + target + " golpes</b> caen de <b>1</b>.";
-      if(id === "life") return "<b>+" + gain + (gain === 1 ? " corazón" : " corazones") +
-        "</b> de vida máxima permanente y te curas " + gain + " ahora mismo (máx " +
-        (maxLives + gain) + ").";
       if(id === "mini") return "Mini nave auxiliar <b>nv." + target +
         "</b>: vuela a tu lado, dispara contigo, es tu nave de reserva y cada escudo que agarres genera otro igualito para ella.";
       if(id === "diag") return "Doble disparo diagonal permanente al <b>" +
-        Math.min(100, 50 + 2 * (target - 1)) + "% de daño</b>, directo a nv." + target + ".";
+        (target >= 3 ? 80 : target === 2 ? 65 : 50) + "% de daño</b>, directo a nv." + target + ".";
       if(id === "phantom") return "PHANTOM SHIELD <b>nv." + target +
         "</b>: guardas <b>" + target + " cargas</b> listas, cada una bloquea 1 impacto completo y recarga en " +
         phantomRechargeSecs() + " segundos.";
@@ -7792,8 +8197,10 @@
         Math.round((2.5 + .25 * (target - 1)) * 100) + "% de daño</b>.";
       if(id === "afterimage") return "AFTERIMAGE <b>nv." + target +
         "</b>: un clon fantasma repite tus movimientos y dispara contigo, directo a nv." + target + ".";
-      return "<b>NUKE +" + gain + (gain === 1 ? " carga" : " cargas") +
-        "</b> (tendrías " + (nukeCharges + gain) +
+      var nukeGain = 0;
+      for(var nl = rogue.nuke + 1; nl <= target; nl++) nukeGain += nl;
+      return "<b>NUKE +" + nukeGain + (nukeGain === 1 ? " carga" : " cargas") +
+        "</b> (tendrías " + (nukeCharges + nukeGain) +
         "): limpia la pantalla y a los jefes les hace daño de explosión. Se activa con <b>ESPACIO</b> o el botón NUKE.";
     }
     /* sube la reliquia nivel por nivel hasta el destino, pa que
@@ -7866,21 +8273,34 @@
         var def = ROGUE_DEFS[id];
         var btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "rogue-card" + (def.locura ? " locura" : "");
+        var target = Math.min(maxOf(id), rewardTargetLevel
+          ? Math.max(rewardTargetLevel, lvlOf(id) + 1)
+          : lvlOf(id) + 1);
+        var rarity = cardRarity(id, target);
+        btn.className = "rogue-card" + (def.locura ? " locura" : "") +
+          (rarity === "epica" || rarity === "legendaria" ? " " + rarity : "");
         btn.style.setProperty("--rc", def.color);
         var syn = rogueSynergyNote(id);
-        var target = rewardTargetLevel
-          ? Math.max(rewardTargetLevel, rogue[id] + 1)
-          : rogue[id] + 1;
+        var act = wouldActivate(id, target);
+        var evoNote = act.evo
+          ? "EVOLUCIÓN LEGENDARIA: esta elección desbloquea " +
+            act.evos.filter(function(e){ return !e.test(); })
+              .map(function(e){ return e.name + " (" + e.desc + ")"; })
+              .join(" · ") + "."
+          : "";
         btn.innerHTML =
-          '<span class="rc-cat">' + def.cat + '</span>' +
+          '<span class="rc-icon" aria-hidden="true">' + def.icon + '</span>' +
+          '<span class="rc-cat">' + def.cat +
+          '<span class="rc-rarity ' + rarity + '">' + rarity + '</span></span>' +
           '<span class="rc-name">' + def.name + '</span>' +
-          '<span class="rc-level">nivel ' + rogue[id] + ' → ' + target +
+          '<span class="rc-level">nivel ' + lvlOf(id) + ' → ' + target +
+          ' de ' + (id === "curacion" ? "∞" : maxOf(id)) +
           (rewardTargetLevel ? ' · directo a nv.' + target : '') + '</span>' +
           '<span class="rc-desc">' +
           (rewardTargetLevel ? rogueDescTarget(id, target) : rogueDesc(id)) +
           '</span>' +
           (syn ? '<span class="rc-syn">' + syn + '</span>' : "") +
+          (evoNote ? '<span class="rc-evo">' + evoNote + '</span>' : "") +
           '<span class="rc-key">tecla ' + (idx + 1) + '</span>';
         btn.addEventListener("click", function(){ chooseReward(idx); });
         rogueCards.appendChild(btn);
@@ -7891,54 +8311,54 @@
       draw(performance.now());
     }
     function applyUpgrade(id){
-      var synBefore = {};
+      var synBefore = {}, evoBefore = {};
       SYNERGIES.forEach(function(syn){ synBefore[syn.id] = syn.test(); });
+      EVOLUTIONS.forEach(function(e){ evoBefore[e.id] = e.test(); });
       var label = "";
-      if(id === "speed"){
-        rogue.speed++;
-        label = "velocidad nv." + rogue.speed;
-      }else if(id === "damage"){
-        rogue.damage++;
-        label = "daño nv." + rogue.damage;
-      }else if(id === "life"){
-        rogue.life++; maxLives++; lives++;
-        if(mini.alive) mini.hp = miniMaxHp();
-        label = "vida nv." + rogue.life;
-      }else if(id === "mini"){
-        rogue.mini++;
-        spawnMini(true);
-        label = "mini nave nv." + rogue.mini;
-      }else if(id === "diag"){
-        rogue.diag++;
-        label = "diagonal nv." + rogue.diag;
-      }else if(id === "nuke"){
-        rogue.nuke++; nukeCharges++;
-        label = "nuke nv." + rogue.nuke;
-      }else if(id === "phantom"){
-        rogue.phantom++;
-        phantomCharges = Math.min(rogue.phantom, phantomCharges + 1);
-        label = "phantom shield nv." + rogue.phantom;
-      }else if(id === "orbital"){
-        rogue.orbital++;
-        label = "orbital chaos nv." + rogue.orbital;
-      }else if(id === "ghost"){
-        rogue.ghost++;
-        label = "ghost bullets nv." + rogue.ghost;
-      }else if(id === "overcharge"){
-        rogue.overcharge++;
-        label = "overcharge nv." + rogue.overcharge;
-      }else if(id === "afterimage"){
-        rogue.afterimage++;
-        label = "afterimage nv." + rogue.afterimage;
+      if(id === "curacion"){
+        if(lives < maxLives){ lives++; label = "corazón extra ♥" + lives; }
+        else{ score += 250; label = "+250 criddpoints"; }
+      }else if(lvlOf(id) >= maxOf(id)){
+        /* al máximo ya no sube (las locuras paran en nv.3 y las
+           reliquias/stats en nv.5); la NUKE al máximo regala
+           una carga, pa que /hack y /cambio no desperdicien */
+        if(id === "nuke"){ nukeCharges++; label = "nuke +1 carga"; }
+        else label = ROGUE_DEFS[id].name.toLowerCase() + " nv." + lvlOf(id) + " (máx)";
+      }else{
+        rogue[id]++;
+        if(id === "vida"){
+          maxLives++; lives = Math.min(maxLives, lives + 1);
+        }else if(id === "mini"){
+          spawnMini(true);
+        }else if(id === "nuke"){
+          nukeCharges += rogue.nuke; /* nv.1: +1, nv.2: +2, nv.3: +3 */
+        }else if(id === "phantom"){
+          phantomCharges = Math.min(rogue.phantom, phantomCharges + 1);
+          /* si esta elección activó mini+phantom, la mini se
+             repara al completo con su vida nueva */
+          if(rogue.phantom === 1 && mini.alive) mini.hp = miniMaxHp();
+        }else if(id === "archivo" && rogue.archivo === 1){
+          archivoCd = relicVal("archivo", 1);
+        }
+        label = ROGUE_DEFS[id].name.toLowerCase() + " nv." + rogue[id];
       }
       runStats.upgradesTaken.push(label);
-      /* sinergias que se acaban de activar: se muestran en el
-         anuncio de oleada limpia + mejora y quedan en el historial */
+      /* sinergias y evoluciones que se acaban de activar: se
+         muestran en el anuncio y quedan en el historial */
       SYNERGIES.forEach(function(syn){
         if(syn.test() && !synBefore[syn.id]){
           label += " · sinergia: " + syn.name;
           if(runStats.synergiesActivated.indexOf(syn.name) < 0)
             runStats.synergiesActivated.push(syn.name);
+        }
+      });
+      EVOLUTIONS.forEach(function(e){
+        if(e.test() && !evoBefore[e.id]){
+          label += " · ¡EVOLUCIÓN " + e.name + "!";
+          if(runStats.synergiesActivated.indexOf("EVOLUCIÓN " + e.name) < 0)
+            runStats.synergiesActivated.push("EVOLUCIÓN " + e.name);
+          announceFx("¡EVOLUCIÓN " + e.name + "!", "#ffd21e");
+          sfxArp(1046.5);
         }
       });
       return label;
@@ -7950,10 +8370,10 @@
        nv.3 baja a nv.2, nv.2 a nv.1 y nv.1 se va definitivamente.
        Si traes menos niveles que robos, te quedas sin nada y ya.
        Al bajar un nivel se ajusta todo lo que dependía de él
-       para que nada quede roto: vida máxima y corazones, mini
-       nave (si se va, desaparece con su escudo), cargas de NUKE
-       y de PHANTOM SHIELD, clon, satélites y OVERCHARGE. Las
-       sinergias se recalculan solas porque dependen del nivel. */
+       para que nada quede roto: mini nave (si se va, desaparece
+       con su escudo), cargas de NUKE y de PHANTOM SHIELD, clon,
+       satélites y OVERCHARGE. Las sinergias se recalculan solas
+       porque dependen del nivel. */
     function relicShortName(id){
       return ROGUE_DEFS[id].name.toLowerCase();
     }
@@ -7961,22 +8381,32 @@
       if(!rogue[id]) return null;
       var before = rogue[id];
       rogue[id]--;
-      if(id === "life"){
-        maxLives = 5 + rogue.life;
-        if(lives > maxLives) lives = maxLives;
-        if(mini.alive) mini.hp = Math.min(mini.hp, miniMaxHp());
-      }else if(id === "mini"){
+      if(id === "mini"){
         if(rogue.mini === 0){
           mini.alive = false; mini.hp = 0;
           mini.respawnT = 0; mini.shield = 0;
         }else if(mini.alive){
           mini.hp = Math.min(mini.hp, miniMaxHp());
         }
+      }else if(id === "vida"){
+        maxLives = Math.max(3, maxLives - 1);
+        if(lives > maxLives) lives = Math.max(1, maxLives);
       }else if(id === "nuke"){
-        nukeCharges = Math.min(nukeCharges, rogue.nuke);
+        nukeCharges = Math.max(0, nukeCharges - before);
+      }else if(id === "corazon"){
+        if(rogue.corazon === 0) corazonT = 0;
+      }else if(id === "flor"){
+        florCount = 0;
+      }else if(id === "archivo"){
+        if(rogue.archivo === 0){ archivoCd = 0; slowT = 0; }
+      }else if(id === "papel"){
+        if(rogue.papel === 0) papelChain = 0;
       }else if(id === "phantom"){
         phantomCharges = Math.min(phantomCharges, rogue.phantom);
         if(rogue.phantom === 0){ phantomRechargeT = 0; phantomTempT = 0; }
+        /* si se cayó la sinergia mini+phantom, la mini pierde el
+           +2 de vida máxima y se recorta a lo que le queda */
+        if(mini.alive) mini.hp = Math.min(mini.hp, miniMaxHp());
       }else if(id === "orbital"){
         if(rogue.orbital === 0) orbitalPos = [];
       }else if(id === "overcharge"){
@@ -8028,7 +8458,8 @@
       rogueOverlay.hidden = true;
       var label = rewardTargetLevel
         ? applyUpgradeToLevel(id,
-            Math.max(rewardTargetLevel, rogue[id] + 1))
+            Math.min(maxOf(id),
+              Math.max(rewardTargetLevel, lvlOf(id) + 1)))
         : applyUpgrade(id);
       rewardTargetLevel = 0;
       sfxArp(523.25);
@@ -8123,9 +8554,26 @@
         hud();
         return;
       }
+      /* ERROR 404: el impacto simplemente no existe. Va antes
+         del escudo fantasma, así no gasta su carga; con GLITCH
+         PROTECTION además recorta 3s la recarga del escudo. */
+      if(rogue.error404 > 0 &&
+         Math.random() * 100 < relicVal("error404", rogue.error404)){
+        player.invuln = Math.max(player.invuln, .8);
+        burst(player.x, player.y, "#b8f7ff", 26);
+        burst(player.x, player.y, "#ff2e3f", 10);
+        popText(player.x, player.y - 54, "ERROR 404", "#b8f7ff", 17);
+        tone({f:1568, to:2093, type:"square", d:.12, v:.06, cut:3600});
+        noise({d:.08, f:3000, ftype:"highpass", v:.04});
+        if(synGlitch() && phantomCharges < rogue.phantom &&
+           phantomRechargeT > 0)
+          phantomRechargeT = Math.max(.1, phantomRechargeT - 3);
+        hud();
+        return;
+      }
       /* PHANTOM SHIELD: bloquea 1 impacto completo (aunque quite
          2) y al activarse da 2s de invulnerabilidad; la carga
-         recarga en 25s (20s con la sinergia de vida) */
+         recarga en 25s (20s con la sinergia phantom+afterimage) */
       if(phantomCharges > 0){
         phantomCharges--;
         if(phantomRechargeT <= 0) phantomRechargeT = phantomRechargeSecs();
@@ -8157,7 +8605,16 @@
         /* el rayo de TAVIO y la megabola pegan más fuerte que el
            escudo: absorbe 1 y el otro corazón sí se va */
       }
-      lives -= dmg; combo = 0; player.invuln = 2; hud();
+      lives -= dmg; combo = 0; player.invuln = 2;
+      /* PAPEL CARBÓN: recibir daño reinicia la cadena.
+         CORAZÓN DE ISOFOBIA: el golpe acelera tu disparo. */
+      papelChain = 0;
+      if(rogue.corazon > 0 && lives > 0){
+        corazonT = relicVal("corazonDur", rogue.corazon) +
+          (synEstrellaCorazon() && lowLife() ? 2 : 0);
+        popText(player.x, player.y - 54, "CORAZÓN DE ISOFOBIA", "#ff2e3f", 14);
+      }
+      hud();
       burst(player.x, player.y, "#ff2e3f", 26);
       sfxGlitch();
       if(lives <= 0 && tryReserve()) return;
@@ -8191,11 +8648,9 @@
     }
     /* Daño a un cubito: los normales traen 1 de vida y caen de
        un disparo, como siempre; los extra de Gabriel/Yafte
-       traen 2 y aguantan dos disparos normales (la diagonal al
-       50% y la mini nave les hacen daño parcial). Con la
-       reliquia de daño en nv.2 tu disparo principal pega 2 y
-       los de 2 golpes caen de 1; en nv.3 pega 3 y caen de 1
-       hasta los de 3, y así (ver enemyDamage). ARMORED trae un escudo que
+       traen 2 y aguantan dos disparos normales; los disparos
+       parciales de las locuras (diagonal, mini nave, satélites,
+       clon) les hacen menos. ARMORED trae un escudo que
        soporta exactamente 3 impactos (cuenta impactos, no daño:
        ni el eléctrico lo salta) y luego queda vulnerable con 2
        de vida. SPLITTER trae 3 y al morir se parte en dos.
@@ -8273,15 +8728,15 @@
       if(byBullet){
         runStats.enemiesKilled++;
         trophyStats.kills++;
-        score += inv.points; combo++;
-        popScore(inv.points, inv.color);
+        var gained = addScore(inv.points); combo++;
+        papelChain++; /* PAPEL CARBÓN: la cadena sigue */
+        popScore(gained, inv.color);
         hitSound();
         /* el bono de fila completa es de las filas de cubitos;
            las filas extra y los hijos del splitter no lo dan */
         if(!inv.extra && inv.row >= 0 && inv.row < P.rows &&
            rowAlive[inv.row] === 0){
-          score += 40;
-          popScore(40, "#ffd21e", .14);
+          popScore(addScore(40), "#ffd21e", .14);
           sfxArp(196 * Math.pow(2, (P.rows - 1 - inv.row) * 2 / 12), inv.row === 0);
           say(inv.mtts
             ? "<b>FILA MTTS DESTRUIDA.</b> El material sellado no sobrevivió. +40 criddpoints de bono."
@@ -8312,6 +8767,51 @@
          (menos si la NUKE lo vaporizó o si se estrelló contigo) */
       if(inv.kind === "splitter" && byBullet && source !== "nuke")
         spawnSplitterChildren(inv);
+      /* FLOR AUTISTA: cada N bajas florece una explosión en el
+         último enemigo tumbado. Las bajas de la propia explosión
+         no cuentan pa la siguiente (nada de cadenas infinitas). */
+      if(byBullet && source !== "flor" && rogue.flor > 0){
+        florCount++;
+        if(florCount >= relicVal("flor", rogue.flor)){
+          florCount = 0;
+          florExplosion(inv.x + inv.s/2, inv.y + inv.s/2);
+        }
+      }
+      hud();
+    }
+    function florExplosion(cx, cy){
+      if(florBusy) return;
+      florBusy = true;
+      var syn = synFlorNuke();
+      var radius = syn ? 165 : 110;
+      var dmg = syn ? 3 : 2;
+      fxRings.push({x:cx, y:cy, r:8, maxR:radius, t:0, life:.45,
+                    color:"#ff6ec7"});
+      burst(cx, cy, "#ff6ec7", 34);
+      burst(cx, cy, "#ffd21e", 18);
+      burst(cx, cy, "#37ff9a", 12);
+      popText(cx, cy - 26, "FLOR AUTISTA", "#ff6ec7", 16);
+      noise({d:.35, f:900, v:.09, q:.6});
+      tone({f:880, to:220, type:"triangle", d:.3, v:.08, cut:2400});
+      invaders.slice().forEach(function(v){
+        if(!v.alive) return;
+        var dx = v.x + v.s/2 - cx, dy = v.y + v.s/2 - cy;
+        if(dx*dx + dy*dy <= radius*radius)
+          damageInvader(v, dmg, true, false, "flor");
+      });
+      if(boss && boss.hp > 0 && boss.intro <= 0){
+        var bdx = boss.x - cx, bdy = boss.y + boss.h/2 - cy;
+        if(bdx*bdx + bdy*bdy <= (radius + boss.w/2) * (radius + boss.w/2))
+          damageBoss(6 * (1 + .25 * Math.max(0, rogue.flor - 1)));
+      }
+      if(syn){
+        /* con NUKE, la flor también se come las bolitas cercanas */
+        ebullets = ebullets.filter(function(b){
+          var dx = b.x - cx, dy = b.y - cy;
+          return dx*dx + dy*dy > radius*radius;
+        });
+      }
+      florBusy = false;
       hud();
     }
 
@@ -8336,8 +8836,8 @@
         return;
       }
       boss.hp -= dmg; boss.flash = .09;
-      if(dmg >= .99) score += 2;
-      else if(dmg >= .4) score += 1; /* diagonal/mini nave: daño parcial, punto parcial */
+      if(dmg >= .99) addScore(2);
+      else if(dmg >= .4) addScore(1); /* diagonal/mini nave: daño parcial, punto parcial */
       if(dmg >= 1 || Math.random() < .35)
         burst(boss.x + (Math.random()*90 - 45), boss.y + 40 + Math.random()*(boss.h - 60),
               boss.kind === "mega"
@@ -8449,10 +8949,20 @@
       runStats.bossesDefeated++;
       trophyStats.bossesDefeated++;
       trophyStats.wavesCleared++;
-      score += bonus; combo = 0;
-      popScore(bonus, "#ffd21e");
+      var gainedBonus = addScore(bonus); combo = 0;
+      popScore(gainedBonus, "#ffd21e");
       var extraLife = false;
       if(lives < maxLives){ lives++; extraLife = true; }
+      /* CINTA DE EMERGENCIA: probabilidad de un corazón extra
+         al caer el jefe, sin pasar el máximo de corazones */
+      var cintaNote = "";
+      if(rogue.cinta > 0 && lives < maxLives &&
+         Math.random() * 100 < relicVal("cinta", rogue.cinta)){
+        lives++;
+        cintaNote = " <b>CINTA DE EMERGENCIA</b> te devolvió un corazón (♥" +
+          lives + ").";
+        popText(player.x, player.y - 54, "CINTA DE EMERGENCIA", "#37ff9a", 15);
+      }
       sfxArp(523.25); sfxGlitch();
       if(kind === "mega") removeTripleShieldPowerup();
       burst(bx, by, kind === "mega" ? "#ffd21e" : kind === "ese" ? "#4da3ff" : kind === "bread" ? "#a855f7" : "#37ff9a", 60);
@@ -8472,13 +8982,13 @@
         : kind === "bread" ? 3 : kind === "ese" ? 2 : 1;
       var stolen = stealCount ? stealRelics(stealCount) : [];
       var stolenText = stolenSummary(stolen);
-      var theftHtml = kind === "mega"
+      var theftHtml = cintaNote + (kind === "mega"
         ? " Y no te robó ninguna reliquia: <b>te da 5</b>."
         : stolen.length
         ? " Pero te robó <b>" + stolenText + "</b>."
-        : " Quiso robarte " + stealCount +
+          : " Quiso robarte " + stealCount +
           (stealCount === 1 ? " reliquia" : " reliquias") +
-          ", pero no traías ninguna jajaa.";
+          ", pero no traías ninguna jajaa.");
       if(stolen.length) sfxGlitch();
       hud();
       var clearedWave = wave;
@@ -8596,28 +9106,18 @@
             megaRewardStep);
         };
         megaRewardStep();
-      }else if(!bossRush.length && clearedWave % 2 === 0){
-        /* oleada par limpia: primero el robo, luego eliges 1 de 2 */
-        openReward("¡" + bossName + " CAYÓ!",
-          "oleada " + clearedWave + " limpia",
+      }else{
+        /* recompensa de jefe (veriso 2.7): al caer un jefe el
+           juego ofrece exactamente 2 mejoras y eliges 1, siempre
+           (también entre jefes del mini rush). El robo de niveles
+           se queda como estaba: primero te roba, luego eliges. */
+        openReward("¡" + bossName + " CAYÓ! · ELIGE 1 DE 2",
+          bossName.toLowerCase() + " cayó",
           "<b>¡" + bossName + " CAYÓ!</b> Bono de +" + bonus + " criddpoints" +
             (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
-            " Como limpiaste la oleada " + clearedWave +
-            ", elige <b>1 de 2 reliquias</b> para seguir.",
+            " Recompensa de jefe: elige <b>1 de estas 2 mejoras</b> para seguir" +
+            (bossRush.length ? ", que el mini rush no ha terminado." : "."),
           advance);
-      }else{
-        /* sin elección esta vez: anuncio chiquito de lo robado y
-           el detalle queda en el texto verde de abajo */
-        announceFx(bossName.toLowerCase() + " cayó · " +
-          (stolen.length ? "te robó " + stolenText
-                         : "sin reliquias que robar"), "#ff2e3f");
-        advance();
-        statusEl.innerHTML = "<b>¡" + bossName + " CAYÓ!</b> Bono de +" +
-          bonus + " criddpoints" +
-          (extraLife ? " y <b>VIDA EXTRA</b>" : "") + "." + theftHtml +
-          (bossRush.length || boss
-            ? " Sigue el mini rush, suerte jajaa."
-            : " Oleada " + wave + ": a seguir.");
       }
     }
 
@@ -9612,6 +10112,28 @@
         }
       }
       if(nukeCd > 0) nukeCd -= dt;
+      /* relojes de reliquias: CORAZÓN DE ISOFOBIA, ARCHIVO
+         FANTASMA (dispara la cámara lenta cada N segundos) y
+         los anillos de la FLOR AUTISTA */
+      if(corazonT > 0) corazonT -= dt;
+      if(slowT > 0) slowT -= dt;
+      slowClock += dt * enemySlowFactor();
+      if(rogue.archivo > 0){
+        archivoCd -= dt;
+        if(archivoCd <= 0){
+          archivoCd = relicVal("archivo", rogue.archivo);
+          slowT = 2.5;
+          fxRings.push({x:W/2, y:H/2 - 60, r:20, maxR:340, t:0,
+                        life:.6, color:"#54e0ff"});
+          popText(W/2, 92, "ARCHIVO FANTASMA · CÁMARA LENTA", "#54e0ff", 16);
+          tone({f:880, to:220, type:"sine", d:.5, v:.06, cut:1800});
+          hud();
+        }
+      }
+      for(var ri = fxRings.length - 1; ri >= 0; ri--){
+        fxRings[ri].t += dt;
+        if(fxRings[ri].t >= fxRings[ri].life) fxRings.splice(ri, 1);
+      }
       /* PHANTOM SHIELD: recarga de cargas y escudo temporal.
          Es mejora roguelike, no power-up: el rayo no lo pausa. */
       if(phantomTempT > 0) phantomTempT -= dt;
@@ -9632,7 +10154,8 @@
           Math.max(gunTimer, ramboTimer, doubleTimer, pierceTimer, magnetTimer, repelenteTimer, isoTimer),
         mini.alive ? 0 : mini.respawnT,
         phantomCharges < rogue.phantom ? phantomRechargeT : 0,
-        phantomTempT));
+        phantomTempT, corazonT, slowT,
+        rogue.archivo > 0 ? archivoCd : 0));
       if(hudSec !== lastHudSec){ lastHudSec = hudSec; hud(); }
       updateMini(dt, now);
       updateOrbital(dt, now);
@@ -9683,17 +10206,19 @@
         updateBoss(dt, now);
         if(!running) return; /* el rayo te apagó */
       }else{
-      /* La formación avanza, rebota, cae… y nunca deja de bajar */
-      var dx = dir * invSpeed * dt;
+      /* La formación avanza, rebota, cae… y nunca deja de bajar.
+         En cámara lenta todo esto va al 45% (las bolitas no). */
+      var sdt = dt * enemySlowFactor();
+      var dx = dir * invSpeed * sdt;
       if((dir > 0 && ox + gridW + P.ampX + dx > W - 14) ||
          (dir < 0 && ox - P.ampX + dx < 14)){
         dir *= -1; invSpeed = Math.min(P.speed * 1.35, invSpeed + 1.5 + wave * .2);
-        oy += P.drop;
+        oy += P.drop * enemySlowFactor();
         noise({d:.08, f:420, v:.04, q:.8});
       }else{
         ox += dx;
       }
-      oy += P.descend * dt;
+      oy += P.descend * sdt;
       placeInvaders(now);
 
       /* Picadas kamikaze desde la oleada 2 */
@@ -9718,10 +10243,10 @@
       for(var di = 0; di < invaders.length; di++){
         var dv = invaders[di];
         if(!dv.alive || dv.state !== "dive") continue;
-        dv.vy += 190 * dt;
-        dv.vx += Math.max(-1, Math.min(1, (player.x - (dv.x + dv.s/2)) / 140)) * 130 * dt;
+        dv.vy += 190 * sdt;
+        dv.vx += Math.max(-1, Math.min(1, (player.x - (dv.x + dv.s/2)) / 140)) * 130 * sdt;
         dv.vx = Math.max(-190, Math.min(190, dv.vx));
-        dv.x += dv.vx * dt; dv.y += dv.vy * dt;
+        dv.x += dv.vx * sdt; dv.y += dv.vy * sdt;
         if(Math.random() < .6)
           particles.push({x:dv.x + dv.s/2, y:dv.y, vx:-dv.vx*.15, vy:-60,
             life:.3, t:0, s:3, color:"#ff2e3f"});
@@ -9754,7 +10279,7 @@
       invaders.forEach(function(v){
         if(!v.alive || v.kind !== "sniper" || v.state !== "formation") return;
         if(v.sniperWarnT > 0){
-          v.sniperWarnT -= dt;
+          v.sniperWarnT -= sdt;
           if(v.sniperWarnT > .35){ v.aimX = player.x; v.aimY = player.y; }
           if(v.sniperWarnT <= 0){
             var sx = v.x + v.s/2, sy = v.y + v.s/2;
@@ -9768,7 +10293,7 @@
             noise({d:.06, f:3000, ftype:"highpass", v:.04});
           }
         }else{
-          v.sniperCd -= dt;
+          v.sniperCd -= sdt;
           if(v.sniperCd <= 0 && v.y > -6){
             v.sniperWarnT = .95;
             v.aimX = player.x; v.aimY = player.y;
@@ -9782,10 +10307,10 @@
       for(var ci = 0; ci < invaders.length; ci++){
         var ch = invaders[ci];
         if(!ch.alive || ch.state !== "child") continue;
-        ch.x += ch.vx * dt;
+        ch.x += ch.vx * sdt;
         if(ch.x < 16){ ch.x = 16; ch.vx = Math.abs(ch.vx); }
         if(ch.x + ch.s > W - 16){ ch.x = W - 16 - ch.s; ch.vx = -Math.abs(ch.vx); }
-        if(ch.y < ch.targetY) ch.y = Math.min(ch.targetY, ch.y + ch.vy * dt);
+        if(ch.y < ch.targetY) ch.y = Math.min(ch.targetY, ch.y + ch.vy * sdt);
         else ch.y = ch.targetY + (reduced ? 0 : Math.sin(now / 340 + ch.phase) * 7);
         if(player.invuln <= 0 &&
            Math.abs(ch.x + ch.s/2 - player.x) < ch.s/2 + 24 &&
@@ -9838,7 +10363,7 @@
                varios frames (si no, fundiría a los de doble vida) */
             if((b.pierce || b.ghostLeft > 0) && b.hits && b.hits[inv.id]) continue;
             if(b.hits) b.hits[inv.id] = true;
-            damageInvader(inv, b.dmg || 1, true);
+            damageInvader(inv, b.dmg || 1, true, false, b.kind || "main");
             if(b.pierce){
               burst(b.x, b.y, "#ff2e3f", 6); /* astillas al atravesarlo */
               continue;
@@ -9908,8 +10433,8 @@
       if(!boss && alive === 0){
         var cleared = wave, bonus = 100 * wave;
         trophyStats.wavesCleared++;
-        score += bonus; wave++; combo = 0;
-        popScore(bonus, "#ffd21e");
+        var gainedWave = addScore(bonus); wave++; combo = 0;
+        popScore(gainedWave, "#ffd21e");
         var extraLife = false;
         if(cleared % 5 === 0 && lives < maxLives){ lives++; extraLife = true; }
         hud(); sfxArp(523.25);
@@ -10377,7 +10902,7 @@
       g.save();
       g.translate(mini.x, mini.y);
       if(mini.invuln > 0) g.globalAlpha = .45 + .35 * Math.sin(now / 55);
-      if(synLifeMini()){
+      if(synMiniPhantom()){
         g.strokeStyle = "rgba(84,224,255," + (.5 + .3 * Math.sin(now / 170)) + ")";
         g.lineWidth = 2;
         g.beginPath(); g.ellipse(0, -3, 30, 27, 0, 0, 6.29); g.stroke();
@@ -10514,6 +11039,46 @@
 
     /* vidas y puntaje también en la esquina inferior izquierda
        del canvas, sin tocar la interfaz de arriba */
+    /* HUD de reliquias en canvas: multiplicador de PAPEL CARBÓN
+       bien visible y efectos temporales activos, arriba a la
+       derecha sin tapar la formación */
+    function drawRelicHud(){
+      var lines = [];
+      if(rogue.papel > 0 && papelChain > 0)
+        lines.push({text:"PAPEL CARBÓN x" + papelMult().toFixed(2) +
+          " · cadena " + papelChain, color:"#f4fff8", size:17});
+      if(estrellaBonus() > 0)
+        lines.push({text:"ESTRELLA MUERTA +" +
+          Math.round(estrellaBonus() * 100) + "% puntos", color:"#ffd21e", size:14});
+      if(corazonT > 0)
+        lines.push({text:"CORAZÓN +" +
+          Math.round((corazonFireMult() - 1) * 100) + "% cadencia · " +
+          Math.ceil(corazonT) + "s", color:"#ff2e3f", size:14});
+      if(slowT > 0)
+        lines.push({text:"ARCHIVO FANTASMA · cámara lenta " +
+          Math.ceil(slowT) + "s", color:"#54e0ff", size:14});
+      if(pixelBonus() > .005)
+        lines.push({text:"ÚLTIMO PIXEL +" +
+          Math.round(pixelBonus() * 100) + "% daño", color:"#b26bff", size:14});
+      if(!lines.length) return;
+      g.save();
+      g.textAlign = "right"; g.textBaseline = "middle";
+      var y = 22;
+      lines.forEach(function(line){
+        g.font = pxFont("700 " + line.size + "px 'IBM Plex Mono', monospace");
+        var w = g.measureText(line.text).width;
+        g.fillStyle = "rgba(2,10,7,.72)";
+        g.fillRect(W - w - 26, y - 13, w + 16, 26);
+        g.strokeStyle = line.color; g.lineWidth = 1;
+        g.strokeRect(W - w - 25.5, y - 12.5, w + 15, 25);
+        g.fillStyle = line.color;
+        g.shadowColor = line.color; g.shadowBlur = 7;
+        g.fillText(line.text, W - 18, y + 1);
+        g.shadowBlur = 0;
+        y += 31;
+      });
+      g.restore();
+    }
     function drawBottomHud(){
       var filled = "", empty = "", hi;
       if(lives > 10) filled = "♥×" + lives;
@@ -11627,6 +12192,17 @@
       drawAfterimage(now);
       drawOrbital(now);
       drawMiniShip(now);
+      if(miniSatPos && mini.alive){
+        g.save();
+        g.translate(miniSatPos.x, miniSatPos.y);
+        g.rotate(now / 160);
+        g.fillStyle = "#ffd21e";
+        g.shadowColor = "rgba(255,210,30,.9)"; g.shadowBlur = 10;
+        g.beginPath();
+        g.moveTo(0, -9); g.lineTo(7, 6); g.lineTo(-7, 6);
+        g.closePath(); g.fill();
+        g.restore();
+      }
       drawShip(now);
 
       /* destello de la NUKE */
@@ -11866,7 +12442,7 @@
             g.fillText("ninguna todavía · limpiar 2 oleadas da a elegir 1", W/2, by);
             by += 26;
           }else{
-            build.forEach(function(item){
+            build.slice(0, 11).forEach(function(item){
               var tw = g.measureText(item.label).width;
               g.fillStyle = item.color;
               g.fillRect(W/2 - tw/2 - 18, by - 11, 9, 9);
@@ -11874,6 +12450,12 @@
               g.fillText(item.label, W/2 + 4, by);
               by += 26;
             });
+          }
+          if(build.length > 11){
+            g.font = pxFont("500 13px 'IBM Plex Mono', monospace");
+            g.fillStyle = "#9db8a9";
+            g.fillText("…y " + (build.length - 11) + " mejoras más en tu build", W/2, by);
+            by += 24;
           }
           if(syns.length){
             by += 4;
@@ -11892,9 +12474,33 @@
           g.fillText("toca «Jugar» para empezar", W/2, H/2 + 52);
         }
       }
+      /* anillos de explosión (FLOR AUTISTA / ARCHIVO FANTASMA) */
+      fxRings.forEach(function(ring){
+        var t = ring.t / ring.life;
+        g.save();
+        g.globalAlpha = .85 * (1 - t);
+        g.strokeStyle = ring.color;
+        g.lineWidth = 5 * (1 - t) + 1;
+        g.shadowColor = ring.color; g.shadowBlur = 16;
+        g.beginPath();
+        g.arc(ring.x, ring.y, 8 + (ring.maxR - 8) * t, 0, 6.29);
+        g.stroke();
+        g.globalAlpha = .35 * (1 - t);
+        g.beginPath();
+        g.arc(ring.x, ring.y, (8 + (ring.maxR - 8) * t) * .72, 0, 6.29);
+        g.stroke();
+        g.restore();
+      });
+      if(slowT > 0){
+        g.save();
+        g.fillStyle = "rgba(84,224,255,.07)";
+        g.fillRect(0, 0, W, H);
+        g.restore();
+      }
       /* en pantalla completa la vida, los criddpoints y los
          power-ups viven afuera de los bordes: canvas limpio */
       if(!fsOn){ drawBottomHud(); drawActivePowers(now); }
+      drawRelicHud();
       pixelate(g); /* código 8 BITS: el frame entero a modo cartucho */
     }
 
@@ -12068,7 +12674,10 @@
       fsTermLog.scrollTop = fsTermLog.scrollHeight;
     }
     function randomRelicId(){
-      var ids = Object.keys(ROGUE_DEFS);
+      var ids = Object.keys(ROGUE_DEFS).filter(function(id){
+        return id !== "curacion" && lvlOf(id) < maxOf(id);
+      });
+      if(!ids.length) return "curacion";
       return ids[Math.floor(Math.random() * ids.length)];
     }
     function runIsoCommand(raw){
@@ -12127,7 +12736,9 @@
           termSay("<b>x3 apagado.</b> los power-ups vuelven a su probabilidad normal.");
         }
       }else if(code === "hack"){
-        var hackNames = Object.keys(ROGUE_DEFS).map(function(id){
+        var hackNames = Object.keys(ROGUE_DEFS).filter(function(id){
+          return id !== "curacion";
+        }).map(function(id){
           applyUpgrade(id);
           return ROGUE_DEFS[id].name + " nv." + rogue[id];
         });
@@ -13428,6 +14039,28 @@
        número, nombre y cambios: /veriso toma el primero
        como actual y /veriso history lo suma solo. */
     var CRIDD_VERSION_HISTORY = [
+      { version:"2.7", name:"RELIQUIAS UPDATE", changes:[
+        "ISOFOBIA INVADERS: expansión del sistema de mejoras. Volvieron las stats comunes (velocidad, daño y vida, nv.5) y entraron 8 reliquias pasivas nv.5: ERROR 404, ESTRELLA MUERTA, CORAZÓN DE ISOFOBIA, FLOR AUTISTA, ARCHIVO FANTASMA, PAPEL CARBÓN, CINTA DE EMERGENCIA y ÚLTIMO PIXEL, cada una con su icono.",
+        "Las 8 locuras de siempre ahora evolucionan hasta nv.3: diagonal 50/65/80%, NUKE da más cargas y daño por nivel, OVERCHARGE eléctrico cada 15/14/12 disparos, AFTERIMAGE con menos retraso y más daño, y la mini nave, PHANTOM SHIELD y ORBITAL CHAOS también mejoran en nv.3.",
+        "Sinergias nuevas: GLITCH PROTECTION (ERROR 404 + PHANTOM SHIELD), FLOR AUTISTA + NUKE, AFTERIMAGE + MINI NAVE y ESTRELLA MUERTA + CORAZÓN DE ISOFOBIA. OVERCHARGE + GHOST BULLETS ya existía. Van 16 en total.",
+        "3 evoluciones legendarias que se desbloquean solas: OVERDRIVE (OVERCHARGE nv.3 + VELOCIDAD nv.3), AFTERLIFE (AFTERIMAGE nv.3 + GHOST BULLETS) y MINI ARMADA (MINI NAVE nv.3 + ORBITAL CHAOS). La barra de build muestra las desbloqueadas y qué te falta pa las demás.",
+        "Rarezas en las tarjetas: común, rara, épica (activa sinergia) y legendaria (desbloquea evolución). Cada elección sigue siendo 1 de 2, los jefes siguen robando niveles al caer y el multiplicador de PAPEL CARBÓN se ve en pantalla."
+      ]},
+      { version:"2.6", name:"SOLO LOCURAS", changes:[
+        "ISOFOBIA INVADERS: las reliquias ahora son solo locuras. Se fueron velocidad, daño y vida: cada elección es 1 de 2 locuras distintas, de las 8 de siempre.",
+        "12 sinergias entre locuras, automáticas al juntar el par correcto: cada locura combina con varias compañeras y la tarjeta te avisa cuando una elección activaría una.",
+        "Sinergias nuevas: la mini nave también dispara en diagonal, el disparo diagonal y el clon se contagian entre sí, la NUKE deja OVERCHARGE cargado, los satélites atraviesan enemigos y el disparo eléctrico atraviesa a todos.",
+        "Las sinergias que dependían de velocidad, daño o vida se mudaron a pares de locuras: mini nave reforzada con PHANTOM SHIELD, recarga fantasma rápida con AFTERIMAGE y NUKE potenciado con OVERCHARGE."
+      ]},
+      { version:"2.5", name:"MEGA FRENÉTICO", changes:[
+        "ISOFOBIA INVADERS: MEGA ISOFOBIA frenético. Desde la oleada 10 ya no te da las 3 reliquias nv.3 antes de la pelea: peleas con tu build tal cual.",
+        "Nuevo ataque durante todo el combate: genera bolas amarillas a lo largo del mapa que se lanzan directo hacia ti.",
+        "Nuevo ataque: meteoritos durante todo el combate, sin aviso de dónde caerán: solo aparece un punto en la zona de impacto.",
+        "Nuevo ataque: muro de rayos que cubre todo el mapa y solo deja un hueco del ancho de tu avión para esquivarlo.",
+        "Sus ataques van x2.5 de rápido y son más grandes, y él se mueve más rápido, frenético.",
+        "La fase 2 ya no se llama inmune: ahora es modo inmortal.",
+        "La NUKE ahora solo da 2 segundos de reacción, en vez de 5."
+      ]},
       { version:"2.4", name:"TROFEOS", changes:[
         "ISOFOBIA INVADERS: cada que te toque un MEGA ISOFOBIA, eliges 3 reliquias a nv.3 antes de empezar la pelea.",
         "MEGA ISOFOBIA ya no trae el abanico de 5 bolitas verdes de TAVIO: de él solo le queda el rayo azul.",
